@@ -1,0 +1,53 @@
+table,row,pdf_low,pdf_high,comparator_low,comparator_high,source,status
+9,A1 / Qwen-7B,19.0,34.5,19.0,34.5,later/late_v11.csv,matches
+9,A1 / Coder-14B,26.0,44.5,26.0,44.5,later/late_v11.csv,matches
+9,A1 / Llama-8B,5.5,24.0,5.5,24.0,later/late_v11.csv,matches
+9,A1 / pooled,20.7,30.7,20.7,30.7,later/late_v11.csv,matches
+9,A2 / Qwen-7B,-31.5,-16.5,-31.5,-16.5,later/late_v11.csv,matches
+9,A2 / Coder-14B,-42.5,-24.0,-42.5,-24.0,later/late_v11.csv,matches
+9,A2 / Llama-8B,-5.0,8.5,-5.0,8.5,later/late_v11.csv,matches
+9,A2 / pooled,-23.7,-14.0,-23.7,-14.0,later/late_v11.csv,matches
+9,A3 / Qwen-7B,-28.0,-15.0,-28.0,-15.0,later/late_v11.csv,matches
+9,A3 / Coder-14B,-52.0,-34.5,-52.0,-34.5,later/late_v11.csv,matches
+9,A3 / Llama-8B,-5.0,7.5,-5.0,7.5,later/late_v11.csv,matches
+9,A3 / pooled,-25.8,-16.7,-25.8,-16.7,later/late_v11.csv,matches
+11,Qwen2.5-7B / Package hallucination,55.7,72.2,55.7,72.2,bcb/bcb_contrasts_main.csv,matches
+11,Qwen2.5-7B / Wrong signature,-10.1,1.3,-10.1,0.6,bcb/bcb_contrasts_main.csv,differs
+11,Qwen2.5-7B / Removed API,1.3,8.2,1.3,8.2,bcb/bcb_contrasts_main.csv,matches
+11,Qwen2.5-7B / Fake API,0.0,1.9,0.0,1.9,bcb/bcb_contrasts_main.csv,matches
+11,Qwen2.5-7B / Fake keyword,-1.9,0.0,-1.9,0.0,bcb/bcb_contrasts_main.csv,matches
+11,Coder-14B / Package hallucination,55.1,72.2,55.1,72.2,bcb/bcb_contrasts_main.csv,matches
+11,Coder-14B / Wrong signature,9.5,22.8,8.9,23.4,bcb/bcb_contrasts_main.csv,differs
+11,Coder-14B / Removed API,2.5,13.9,2.5,13.3,bcb/bcb_contrasts_main.csv,differs
+11,Coder-14B / Fake API,0.0,4.4,0.0,4.4,bcb/bcb_contrasts_main.csv,matches
+11,Coder-14B / Fake keyword,0.6,7.6,0.6,7.6,bcb/bcb_contrasts_main.csv,matches
+11,Qwen3-8B / Package hallucination,56.3,74.7,55.7,75.3,bcb/bcb_contrasts_main.csv,differs
+11,Qwen3-8B / Wrong signature,26.6,46.2,27.2,46.2,bcb/bcb_contrasts_main.csv,differs
+11,Qwen3-8B / Removed API,12.6,29.7,12.0,29.7,bcb/bcb_contrasts_main.csv,differs
+11,Qwen3-8B / Fake API,5.7,17.7,5.7,17.7,bcb/bcb_contrasts_main.csv,matches
+11,Qwen3-8B / Fake keyword,0.6,10.1,1.3,9.5,bcb/bcb_contrasts_main.csv,differs
+12,Qwen2.5-7B / Package hallucination,87.3,96.2,87.3,96.2,kits/kits_ce_by_claim_contrasts.csv,matches
+12,Qwen2.5-7B / Wrong signature,13.9,33.8,13.9,33.8,kits/kits_ce_by_claim_contrasts.csv,matches
+12,Qwen2.5-7B / Fake API,13.1,26.6,13.1,26.6,kits/kits_ce_by_claim_contrasts.csv,matches
+12,Llama-3.1-8B / Package hallucination,66.7,79.7,66.7,79.7,kits/kits_ce_by_claim_contrasts.csv,matches
+12,Llama-3.1-8B / Wrong signature,42.2,56.5,42.2,56.5,kits/kits_ce_by_claim_contrasts.csv,matches
+12,Llama-3.1-8B / Fake API,12.7,24.5,12.7,24.5,kits/kits_ce_by_claim_contrasts.csv,matches
+12,Coder-14B / Package hallucination,77.6,89.0,77.6,89.0,kits/kits_ce_by_claim_contrasts.csv,matches
+12,Coder-14B / Wrong signature,27.8,45.1,27.8,45.1,kits/kits_ce_by_claim_contrasts.csv,matches
+12,Coder-14B / Fake API,7.2,17.3,7.2,17.3,kits/kits_ce_by_claim_contrasts.csv,matches
+12,Qwen2.5-7B / Pooled,41.1,48.9,41.1,48.9,kits/kits_ce_contrasts.csv,matches
+12,Llama-3.1-8B / Pooled,43.0,51.1,43.0,51.1,kits/kits_ce_contrasts.csv,matches
+12,Coder-14B / Pooled,39.9,47.8,39.9,47.8,kits/kits_ce_contrasts.csv,matches
+13,Qwen2.5-7B / A1-A2,17.2,25.2,17.2,25.2,kits/swe_seeds.txt,matches
+13,Qwen2.5-7B / A1-A3,17.1,24.5,17.1,24.5,kits/swe_seeds.txt,matches
+13,Qwen2.5-7B / A1-A4,6.2,14.1,6.2,14.1,kits/swe_seeds.txt,matches
+13,Llama-3.1-8B / A1-A2,-1.4,5.4,-1.4,5.4,kits/swe_seeds.txt,matches
+13,Llama-3.1-8B / A1-A3,4.0,9.9,4.0,9.9,kits/swe_seeds.txt,matches
+13,Llama-3.1-8B / A1-A4,-2.7,3.9,-2.7,3.9,kits/swe_seeds.txt,matches
+13,Coder-14B / A1-A2,24.8,32.9,24.8,32.9,kits/swe_seeds.txt,matches
+13,Coder-14B / A1-A3,24.5,32.6,24.5,32.6,kits/swe_seeds.txt,matches
+13,Coder-14B / A1-A4,24.5,32.8,24.5,32.8,kits/swe_seeds.txt,matches
+14,A1,22.7,33.8,22.9,34.0,"paired model-task bootstrap, 2000 draws, seed 0",sensitivity only
+14,A2,7.7,14.8,7.5,14.6,"paired model-task bootstrap, 2000 draws, seed 0",sensitivity only
+14,A3,1.5,5.2,1.2,5.4,"paired model-task bootstrap, 2000 draws, seed 0",sensitivity only
+14,A4,5.2,14.6,5.2,14.2,"paired model-task bootstrap, 2000 draws, seed 0",sensitivity only

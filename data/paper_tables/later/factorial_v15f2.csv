@@ -1,0 +1,21 @@
+label,a,b,surv_a,surv_b,diff,lo,hi,n_pairs,n_tasks,model
+late A1 -hs [pooled],A1/late,A1/late_hs,30.666666666666664,19.0,11.666666666666666,6.666666666666667,17.0,300,300,pooled
+late A1 -hs,A1/late,A1/late_hs,23.0,20.0,3.0,-3.0,10.0,100,100,Coder-14B
+late A1 -hs,A1/late,A1/late_hs,46.0,26.0,20.0,10.0,30.0,100,100,Llama-8B
+late A1 -hs,A1/late,A1/late_hs,23.0,11.0,12.0,4.0,21.0,100,100,Qwen-7B
+late A1 -slot+hs [pooled],A1/late,A1/late_slot_hs,30.666666666666664,8.0,22.666666666666664,18.0,27.666666666666668,300,300,pooled
+late A1 -slot+hs,A1/late,A1/late_slot_hs,23.0,7.000000000000001,16.0,9.0,23.0,100,100,Coder-14B
+late A1 -slot+hs,A1/late,A1/late_slot_hs,46.0,13.0,33.0,23.0,43.024999999999864,100,100,Llama-8B
+late A1 -slot+hs,A1/late,A1/late_slot_hs,23.0,4.0,19.0,11.0,28.000000000000004,100,100,Qwen-7B
+late A3t -hs [pooled],A3t/late,A3t/late_hs,25.0,22.0,3.0,-2.0,7.666666666666666,300,300,pooled
+late A3t -hs,A3t/late,A3t/late_hs,45.0,40.0,5.0,-5.0,15.0,100,100,Coder-14B
+late A3t -hs,A3t/late,A3t/late_hs,18.0,14.000000000000002,4.0,-5.0,13.0,100,100,Llama-8B
+late A3t -hs,A3t/late,A3t/late_hs,12.0,12.0,0.0,-7.000000000000001,7.000000000000001,100,100,Qwen-7B
+late A1-A3t [pooled],A1/late,A3t/late,30.666666666666664,25.0,5.666666666666666,0.0,12.0,300,300,pooled
+late A1-A3t,A1/late,A3t/late,23.0,45.0,-22.0,-33.0,-12.0,100,100,Coder-14B
+late A1-A3t,A1/late,A3t/late,46.0,18.0,28.000000000000004,17.975,39.0,100,100,Llama-8B
+late A1-A3t,A1/late,A3t/late,23.0,12.0,11.0,3.0,20.0,100,100,Qwen-7B
+late A1-SLR [pooled],A1/late,SLR/late,30.666666666666664,31.333333333333336,-0.6666666666666667,-5.0,4.0,300,300,pooled
+late A1-SLR,A1/late,SLR/late,23.0,26.0,-3.0,-10.0,4.0,100,100,Coder-14B
+late A1-SLR,A1/late,SLR/late,46.0,46.0,0.0,-9.0,9.0,100,100,Llama-8B
+late A1-SLR,A1/late,SLR/late,23.0,22.0,1.0,-7.000000000000001,8.0,100,100,Qwen-7B

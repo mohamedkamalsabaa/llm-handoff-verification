@@ -1,0 +1,9 @@
+exp16 md5: 546f24d4b872a4e74b2ef2b5c8c5505c
+acct1            t0v16-q7-he      runs=7 notebook=138 kB
+acct2            t0v16-q7-mb      runs=7 notebook=138 kB
+acct3            t0v16-l8-he      runs=7 notebook=138 kB
+acct4            t0v16-l8-mb      runs=7 notebook=138 kB
+acct1            t0v16-c14-he-a   runs=4 notebook=136 kB
+acct2            t0v16-c14-he-b   runs=3 notebook=136 kB
+acct3            t0v16-c14-mb-a   runs=4 notebook=136 kB
+acct4            t0v16-c14-mb-b   runs=3 notebook=136 kB

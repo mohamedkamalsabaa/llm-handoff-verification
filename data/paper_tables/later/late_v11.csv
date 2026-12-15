@@ -1,0 +1,17 @@
+label,a,b,surv_a,surv_b,diff,lo,hi,n_pairs,n_tasks,model
+plain-late A1 [pooled],A1/plain,A1/late,56.666666666666664,31.166666666666664,25.5,20.666666666666668,30.666666666666664,600,300,pooled
+plain-late A1,A1/plain,A1/late,61.0,25.5,35.5,26.0,44.5,200,100,Coder-14B
+plain-late A1,A1/plain,A1/late,61.5,47.0,14.499999999999998,5.5,24.0,200,100,Llama-8B
+plain-late A1,A1/plain,A1/late,47.5,21.0,26.5,19.0,34.5,200,100,Qwen-7B
+plain-late A2 [pooled],A2/plain,A2/late,15.666666666666668,34.333333333333336,-18.666666666666668,-23.666666666666668,-14.000000000000002,600,300,pooled
+plain-late A2,A2/plain,A2/late,17.0,50.5,-33.5,-42.5125,-24.0,200,100,Coder-14B
+plain-late A2,A2/plain,A2/late,25.0,23.5,1.5,-5.0,8.5,200,100,Llama-8B
+plain-late A2,A2/plain,A2/late,5.0,28.999999999999996,-24.0,-31.5,-16.5,200,100,Qwen-7B
+plain-late A3 [pooled],A3/plain,A3/late,12.333333333333334,33.5,-21.166666666666668,-25.833333333333336,-16.666666666666664,600,300,pooled
+plain-late A3,A3/plain,A3/late,10.5,53.5,-43.0,-52.0,-34.5,200,100,Coder-14B
+plain-late A3,A3/plain,A3/late,22.5,21.5,1.0,-5.0,7.5,200,100,Llama-8B
+plain-late A3,A3/plain,A3/late,4.0,25.5,-21.5,-28.000000000000004,-15.0,200,100,Qwen-7B
+late-late_hedged A3 [pooled],A3/late,A3/late_hedged,33.5,28.000000000000004,5.5,1.5,9.666666666666666,600,300,pooled
+late-late_hedged A3,A3/late,A3/late_hedged,53.5,51.0,2.5,-6.0,11.012499999999932,200,100,Coder-14B
+late-late_hedged A3,A3/late,A3/late_hedged,21.5,16.5,5.0,-0.5,10.5,200,100,Llama-8B
+late-late_hedged A3,A3/late,A3/late_hedged,25.5,16.5,9.0,2.0,16.0,200,100,Qwen-7B

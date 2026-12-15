@@ -1,0 +1,52 @@
+# BigCodeBench-Hard: v18 (79 tasks) + v27 extended-package stratum
+old: rows 9480, tasks per model {'Coder-14B': 79, 'Qwen-7B': 79, 'Qwen3-8B': 79}, seeds 2
+new: rows 5160, tasks per model {'Coder-14B': 43, 'Qwen-7B': 43, 'Qwen3-8B': 43}, seeds 2
+
+== deprecated_api
+  A1-A2: old +10.1 [ +6.8,+13.9] HOLDS | new  +6.2 [ +3.1,+10.1] n=129 HOLDS | ALL  +8.7 [ +6.1,+11.5] n=366 HOLDS | old-new  +3.9 [ -1.4, +9.0]
+  A1-A3: old +11.0 [ +7.4,+14.8] HOLDS | new  +6.2 [ +3.1,+10.1] n=129 HOLDS | ALL  +9.3 [ +6.6,+12.2] n=366 HOLDS | old-new  +4.8 [ -0.2, +9.8]
+  A1-A4: old +10.5 [ +7.0,+14.3] HOLDS | new  +6.2 [ +3.1, +9.7] n=129 HOLDS | ALL  +9.0 [ +6.4,+11.7] n=366 HOLDS | old-new  +4.3 [ -0.7, +9.5]
+  family rule A1-A3 (all tasks): 2/3 ['Coder-14B', 'Qwen3-8B']
+
+== fake_api
+  A1-A2: old  +4.4 [ +2.5, +6.5]       | new  +4.3 [ +1.2, +7.8] n=129       | ALL  +4.4 [ +2.7, +6.3] n=366       | old-new  +0.2 [ -3.9, +3.8]
+  A1-A3: old  +4.6 [ +2.5, +7.0]       | new  +5.0 [ +2.3, +8.5] n=129 HOLDS | ALL  +4.8 [ +3.0, +6.7] n=366       | old-new  -0.4 [ -4.4, +3.5]
+  A1-A4: old  +4.4 [ +2.3, +7.0]       | new  +4.7 [ +1.9, +8.1] n=129       | ALL  +4.5 [ +2.7, +6.4] n=366       | old-new  -0.2 [ -4.3, +3.4]
+  family rule A1-A3 (all tasks): 1/3 ['Qwen3-8B']
+
+== fake_kwarg
+  A1-A2: old  +3.0 [ +1.1, +5.1]       | new  +2.3 [ +0.4, +5.0] n=129       | ALL  +2.7 [ +1.4, +4.4] n=366       | old-new  +0.6 [ -2.7, +3.7]
+  A1-A3: old  +2.7 [ +0.8, +4.9]       | new  +2.3 [ +0.4, +5.0] n=129       | ALL  +2.6 [ +1.2, +4.2] n=366       | old-new  +0.4 [ -2.9, +3.3]
+  A1-A4: old  +3.0 [ +1.1, +4.9]       | new  +2.3 [ +0.4, +5.0] n=129       | ALL  +2.7 [ +1.2, +4.2] n=366       | old-new  +0.6 [ -2.6, +3.5]
+  family rule A1-A3 (all tasks): 1/3 ['Qwen3-8B']
+
+== package_hallucination
+  A1-A2: old +62.7 [+57.6,+67.7] HOLDS | new +61.6 [+54.7,+68.2] n=129 HOLDS | ALL +62.3 [+58.1,+66.5] n=366 HOLDS | old-new  +1.0 [ -7.6, +9.3]
+  A1-A3: old +64.6 [+59.5,+69.4] HOLDS | new +63.6 [+56.6,+70.5] n=129 HOLDS | ALL +64.2 [+60.2,+68.3] n=366 HOLDS | old-new  +1.0 [ -7.2, +9.8]
+  A1-A4: old +62.7 [+57.8,+67.5] HOLDS | new +58.9 [+51.9,+65.9] n=129 HOLDS | ALL +61.3 [+57.5,+65.4] n=366 HOLDS | old-new  +3.7 [ -4.8,+12.3]
+  family rule A1-A3 (all tasks): 3/3 ['Coder-14B', 'Qwen-7B', 'Qwen3-8B']
+
+== wrong_signature
+  A1-A2: old  +7.0 [ +1.9,+12.2] HOLDS | new  +4.3 [ -1.9,+10.1] n=129       | ALL  +6.0 [ +2.2,+10.1] n=366 HOLDS | old-new  +2.7 [ -5.5,+10.8]
+  A1-A3: old +15.8 [+11.2,+20.7] HOLDS | new +13.6 [ +7.7,+19.8] n=129 HOLDS | ALL +15.0 [+11.2,+18.9] n=366 HOLDS | old-new  +2.3 [ -5.3, +9.7]
+  A1-A4: old +14.8 [ +9.9,+19.8] HOLDS | new +15.1 [ +9.7,+21.3] n=129 HOLDS | ALL +14.9 [+10.9,+19.0] n=366 HOLDS | old-new  -0.3 [ -8.2, +7.3]
+  family rule A1-A3 (all tasks): 2/3 ['Coder-14B', 'Qwen3-8B']
+
+final survival % (A1..A4), old / new:
+old
+arch                     A1    A2   A3   A4
+claim_type                                 
+deprecated_api         15.2   5.1  4.2  4.6
+fake_api                4.6   0.2  0.0  0.2
+fake_kwarg              4.4   1.5  1.7  1.5
+package_hallucination  66.9   4.2  2.3  4.2
+wrong_signature        20.5  13.5  4.6  5.7
+new
+arch                     A1    A2   A3   A4
+claim_type                                 
+deprecated_api         10.9   4.7  4.7  4.7
+fake_api                5.0   0.8  0.0  0.4
+fake_kwarg              2.3   0.0  0.0  0.0
+package_hallucination  64.7   3.1  1.2  5.8
+wrong_signature        17.4  13.2  3.9  2.3
+written results/v27_bcb_analysis.txt

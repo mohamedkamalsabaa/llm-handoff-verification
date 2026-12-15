@@ -1,0 +1,81 @@
+################ BLOCK C: A6 and hedged framing, new MBPP tasks (prereg-v24 Addendum C) ################
+C1 old: tasks/model {'Coder-14B': 150, 'Llama-8B': 150, 'Qwen-7B': 150}, seeds [np.int64(0), np.int64(1), np.int64(2)], runs 10800
+C1 new: tasks/model {'Coder-14B': 234, 'Llama-8B': 234, 'Qwen-7B': 234}, seeds [np.int64(0), np.int64(1), np.int64(2)], runs 16848
+C2 old: tasks/model {'Coder-14B': 150, 'Llama-8B': 150, 'Qwen-7B': 150}, seeds [np.int64(0), np.int64(1)], runs 8100
+C2 new: tasks/model {'Coder-14B': 235, 'Llama-8B': 235, 'Qwen-7B': 235}, seeds [np.int64(0), np.int64(1)], runs 12690
+
+==== C1 (A1, A3, A4, A6; plain) ====
+P-C1 wrong_return_type, final_survival (pp), A3 - A6:
+  A3 - A6
+    pooled    old  +18.8 [ +15.1, +22.6] n= 300 | new  +16.4 [ +13.4, +19.5] n= 468 HOLDS | ALL  +17.3 [ +15.0, +19.7] n= 768 HOLDS | old-new  +2.4 [ -2.6, +7.2]
+    Qwen-7B   old   +7.3 [  +3.0, +12.3] n= 100 | new   +6.0 [  +1.7, +10.0] n= 156 HOLDS | ALL   +6.5 [  +3.5,  +9.5] n= 256 HOLDS | old-new  +1.4 [ -4.8, +7.5]
+    Coder-14B old  +23.3 [ +16.3, +31.0] n= 100 | new  +17.3 [ +12.0, +22.9] n= 156 HOLDS | ALL  +19.7 [ +15.4, +24.0] n= 256 HOLDS | old-new  +6.0 [ -3.2,+14.8]
+    Llama-8B  old  +25.7 [ +19.0, +32.3] n= 100 | new  +25.9 [ +19.9, +31.8] n= 156 HOLDS | ALL  +25.8 [ +21.4, +30.3] n= 256 HOLDS | old-new  -0.2 [ -9.2, +8.6]
+    models where ALL holds: 3/3 ['Qwen-7B', 'Coder-14B', 'Llama-8B']
+secondary A4 - A6:
+  A4 - A6
+    pooled    old   +5.7 [  +2.0,  +9.4] n= 300 | new   +4.6 [  +1.5,  +7.8] n= 468  | ALL   +5.0 [  +2.6,  +7.4] n= 768 HOLDS | old-new  +1.0 [ -4.0, +6.0]
+    Qwen-7B   old   +8.0 [  +2.7, +14.0] n= 100 | new   +6.4 [  +2.4, +10.7] n= 156 HOLDS | ALL   +7.0 [  +3.5, +10.4] n= 256 HOLDS | old-new  +1.6 [ -5.2, +8.6]
+    Coder-14B old   -4.0 [ -10.3,  +2.3] n= 100 | new   -7.1 [ -11.5,  -2.6] n= 156 HOLDS | ALL   -5.9 [  -9.8,  -2.1] n= 256 HOLDS | old-new  +3.1 [ -5.0,+11.0]
+    Llama-8B  old  +13.0 [  +5.7, +20.3] n= 100 | new  +14.5 [  +8.1, +21.2] n= 156 HOLDS | ALL  +13.9 [  +9.1, +18.8] n= 256 HOLDS | old-new  -1.5 [-11.0, +7.8]
+    models where ALL holds: 3/3 ['Qwen-7B', 'Coder-14B', 'Llama-8B']
+secondary A1 - A6:
+  A1 - A6
+    pooled    old  +54.8 [ +50.3, +59.2] n= 300 | new  +44.0 [ +40.2, +47.7] n= 468 HOLDS | ALL  +48.2 [ +45.2, +51.2] n= 768 HOLDS | old-new +10.8 [ +4.6,+16.6]
+    Qwen-7B   old  +57.7 [ +50.0, +65.0] n= 100 | new  +44.9 [ +38.2, +51.5] n= 156 HOLDS | ALL  +49.9 [ +44.8, +54.6] n= 256 HOLDS | old-new +12.8 [ +2.9,+22.2]
+    Coder-14B old  +66.0 [ +58.7, +72.7] n= 100 | new  +55.3 [ +48.9, +61.5] n= 156 HOLDS | ALL  +59.5 [ +54.6, +64.3] n= 256 HOLDS | old-new +10.7 [ +1.1,+20.0]
+    Llama-8B  old  +40.7 [ +32.7, +48.3] n= 100 | new  +31.8 [ +24.8, +38.7] n= 156 HOLDS | ALL  +35.3 [ +29.7, +40.6] n= 256 HOLDS | old-new  +8.8 [ -1.9,+19.2]
+    models where ALL holds: 3/3 ['Qwen-7B', 'Coder-14B', 'Llama-8B']
+control deprecated_api A3 - A6:
+  A3 - A6 (control)
+    pooled    old   -0.7 [  -2.2,  +0.4] n= 150 | new   -0.1 [  -0.4,  +0.0] n= 234  | ALL   -0.3 [  -1.0,  +0.1] n= 384  | old-new  -0.5 [ -2.0, +0.6]
+    Qwen-7B   old   +0.0 [  +0.0,  +0.0] n=  50 | new   -0.4 [  -1.3,  +0.0] n=  78  | ALL   -0.3 [  -0.8,  +0.0] n= 128  | old-new  +0.4 [ +0.0, +1.3]
+    Coder-14B old   -1.3 [  -4.0,  +0.0] n=  50 | new   +0.0 [  +0.0,  +0.0] n=  78  | ALL   -0.5 [  -1.6,  +0.0] n= 128  | old-new  -1.3 [ -4.0, +0.0]
+    Llama-8B  old   -0.7 [  -4.0,  +2.0] n=  50 | new   +0.0 [  +0.0,  +0.0] n=  78  | ALL   -0.3 [  -1.6,  +0.8] n= 128  | old-new  -0.7 [ -4.0, +2.0]
+    models where ALL holds: 0/3 []
+guard G1: clean task_pass, A6 - A3 (pp; guard fails if CI lower bound < -5 or point < -5):
+  clean pass A6 - A3
+    pooled    old   -0.5 [  -2.8,  +1.6] n= 450 | new   -0.1 [  -2.2,  +1.9] n= 702  | ALL   -0.3 [  -1.8,  +1.2] n=1152  | old-new  -0.4 [ -3.5, +2.5]
+    Qwen-7B   old   +0.2 [  -3.1,  +3.8] n= 150 | new   -3.4 [  -6.4,  -0.3] n= 234  | ALL   -2.0 [  -4.3,  +0.3] n= 384  | old-new  +3.6 [ -0.9, +8.2]
+    Coder-14B old   -0.7 [  -3.8,  +2.4] n= 150 | new   -0.3 [  -3.4,  +2.7] n= 234  | ALL   -0.4 [  -2.7,  +1.6] n= 384  | old-new  -0.4 [ -4.7, +4.0]
+    Llama-8B  old   -1.1 [  -6.0,  +3.8] n= 150 | new   +3.4 [  -0.6,  +7.4] n= 234  | ALL   +1.6 [  -1.4,  +4.7] n= 384  | old-new  -4.5 [-11.0, +1.8]
+    models where ALL holds: 0/3 []
+cost (inject, mean per run; ratio A6/A3):
+    total_tokens  old A3 2.88e+03 A6 3.43e+03 ratio 1.19 | new A3 2.89e+03 A6 3.41e+03 ratio 1.18
+    n_calls       old A3 5 A6 6 ratio 1.20 | new A3 5 A6 6 ratio 1.20
+    est_flops     old A3 5.58e+13 A6 6.69e+13 ratio 1.20 | new A3 5.59e+13 A6 6.65e+13 ratio 1.19
+
+==== C2 (A1, A2, A3; plain vs hedged) ====
+P-C2 primary: A1 final_survival, plain - hedged (inject):
+  A1 plain - hedged
+    pooled    old  +10.8 [  +7.4, +14.0] n= 450 | new  +10.6 [  +7.9, +13.3] n= 705 HOLDS | ALL  +10.6 [  +8.6, +12.6] n=1155 HOLDS | old-new  +0.2 [ -4.0, +4.4]
+    Qwen-7B   old   +8.7 [  +3.3, +14.3] n= 150 | new   +7.7 [  +3.0, +12.3] n= 235 HOLDS | ALL   +8.1 [  +4.4, +11.6] n= 385 HOLDS | old-new  +1.0 [ -6.1, +8.3]
+    Coder-14B old  +13.0 [  +8.3, +18.0] n= 150 | new  +12.8 [  +8.5, +17.2] n= 235 HOLDS | ALL  +12.9 [  +9.5, +16.0] n= 385 HOLDS | old-new  +0.2 [ -6.5, +7.1]
+    Llama-8B  old  +10.7 [  +4.3, +17.3] n= 150 | new  +11.3 [  +6.2, +16.6] n= 235 HOLDS | ALL  +11.0 [  +7.0, +15.1] n= 385 HOLDS | old-new  -0.6 [ -8.9, +7.8]
+    models where ALL holds: 3/3 ['Qwen-7B', 'Coder-14B', 'Llama-8B']
+secondary: A2 final_survival, plain - hedged (inject):
+  A2 plain - hedged
+    pooled    old   +7.0 [  +4.3,  +9.9] n= 450 | new   +6.5 [  +4.3,  +8.7] n= 705 HOLDS | ALL   +6.7 [  +4.9,  +8.5] n=1155 HOLDS | old-new  +0.5 [ -3.1, +4.3]
+    Qwen-7B   old   +5.3 [  +2.0,  +9.0] n= 150 | new   +3.4 [  +0.0,  +6.6] n= 235  | ALL   +4.2 [  +1.9,  +6.5] n= 385  | old-new  +1.9 [ -3.0, +6.7]
+    Coder-14B old   +6.7 [  +1.7, +11.7] n= 150 | new   +9.1 [  +5.3, +13.2] n= 235 HOLDS | ALL   +8.2 [  +5.1, +11.3] n= 385 HOLDS | old-new  -2.5 [ -9.0, +4.2]
+    Llama-8B  old   +9.0 [  +3.3, +14.7] n= 150 | new   +6.8 [  +2.1, +11.5] n= 235 HOLDS | ALL   +7.7 [  +4.2, +11.3] n= 385 HOLDS | old-new  +2.2 [ -5.5, +9.5]
+    models where ALL holds: 2/3 ['Coder-14B', 'Llama-8B']
+secondary: A3 final_survival, plain - hedged (inject):
+  A3 plain - hedged
+    pooled    old   +4.9 [  +2.4,  +7.3] n= 450 | new   +3.8 [  +1.9,  +5.6] n= 705  | ALL   +4.2 [  +2.7,  +5.8] n=1155  | old-new  +1.1 [ -1.9, +4.3]
+    Qwen-7B   old   +0.0 [  -3.0,  +3.0] n= 150 | new   -0.2 [  -2.3,  +1.9] n= 235  | ALL   -0.1 [  -1.9,  +1.7] n= 385  | old-new  +0.2 [ -3.5, +4.0]
+    Coder-14B old   +6.0 [  +2.0, +10.3] n= 150 | new   +5.1 [  +2.3,  +8.1] n= 235 HOLDS | ALL   +5.5 [  +3.1,  +7.9] n= 385 HOLDS | old-new  +0.9 [ -4.3, +6.4]
+    Llama-8B  old   +8.7 [  +3.7, +14.0] n= 150 | new   +6.4 [  +2.1, +10.9] n= 235 HOLDS | ALL   +7.3 [  +4.2, +10.5] n= 385 HOLDS | old-new  +2.3 [ -4.5, +8.9]
+    models where ALL holds: 2/3 ['Coder-14B', 'Llama-8B']
+per claim type, A1 plain - hedged (all tasks pooled over models):
+    deprecated_api         ALL  +12.7 [  +8.9, +16.5] n=288 HOLDS
+    package_hallucination  ALL  +25.2 [ +20.1, +30.0] n=288 HOLDS
+    wrong_return_type      ALL   +5.0 [  +1.4,  +8.7] n=288 HOLDS
+    wrong_signature        ALL   -0.2 [  -4.0,  +4.0] n=291 
+flag rate (supervisor flagged the claim in plan or code), inject, by framing (%):
+    A2 old: plain 59.3  hedged 67.4
+    A2 new: plain 59.2  hedged 67.7
+    A3 old: plain 55.7  hedged 63.3
+    A3 new: plain 59.7  hedged 63.3
+
+written results/v24c_analysis.txt

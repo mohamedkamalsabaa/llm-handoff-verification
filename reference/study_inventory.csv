@@ -1,0 +1,8 @@
+study,selector,tasks,total,injected,clean
+v16,t0v16-*,150,37800,37800,0
+v24A,t0v24a-*,376,94752,94752,0
+v29,t0v29-*,150,8100,8100,0
+BCB,t0v18-*-a t0v18-*-b,79,9480,9480,0
+ClassEval,kit-ce-*-r2 kit-ce-c14-a kit-ce-c14-b-r1,79,11376,8532,2844
+SWE,kit-swe-*-r1 kit-swe[23]*,129,12384,9288,3096
+Packages,kit-pkg-*,128,3840,3840,0

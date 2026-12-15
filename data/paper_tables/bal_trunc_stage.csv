@@ -1,0 +1,16 @@
+model,stage,size,sum
+Qwen/Qwen2.5-7B-Instruct,implementer,12600,0
+Qwen/Qwen2.5-7B-Instruct,planner,3150,7
+Qwen/Qwen2.5-7B-Instruct,reviewer,12600,0
+Qwen/Qwen2.5-7B-Instruct,sup_code,9450,0
+Qwen/Qwen2.5-7B-Instruct,sup_plan,9450,15
+Qwen/Qwen2.5-Coder-14B-Instruct-AWQ,implementer,12600,0
+Qwen/Qwen2.5-Coder-14B-Instruct-AWQ,planner,3150,0
+Qwen/Qwen2.5-Coder-14B-Instruct-AWQ,reviewer,12600,0
+Qwen/Qwen2.5-Coder-14B-Instruct-AWQ,sup_code,9450,0
+Qwen/Qwen2.5-Coder-14B-Instruct-AWQ,sup_plan,9450,1
+unsloth/Llama-3.1-8B-Instruct,implementer,12600,0
+unsloth/Llama-3.1-8B-Instruct,planner,3150,0
+unsloth/Llama-3.1-8B-Instruct,reviewer,12600,7
+unsloth/Llama-3.1-8B-Instruct,sup_code,9450,1
+unsloth/Llama-3.1-8B-Instruct,sup_plan,9450,9

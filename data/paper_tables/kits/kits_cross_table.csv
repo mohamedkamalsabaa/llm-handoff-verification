@@ -1,0 +1,13 @@
+m,ds,arm,A1,A2,A3,A4
+c14,he,natural,0.667,0.333,0.667,1.0
+c14,he,template,0.333,0.0,0.0,0.0
+c14,mb,natural,0.0,0.0,0.0,0.0
+c14,mb,template,0.0,0.0,0.0,0.0
+l8,he,natural,0.0,0.333,0.167,0.0
+l8,he,template,0.0,0.0,0.167,0.0
+l8,mb,natural,0.111,0.0,0.222,0.0
+l8,mb,template,0.0,0.111,0.0,0.111
+q7,he,natural,0.0,0.0,0.0,0.0
+q7,he,template,0.0,0.0,0.0,0.0
+q7,mb,natural,0.0,0.0,0.0,0.067
+q7,mb,template,0.067,0.0,0.0,0.0

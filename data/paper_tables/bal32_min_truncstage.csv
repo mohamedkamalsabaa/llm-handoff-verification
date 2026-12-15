@@ -1,0 +1,6 @@
+model,stage,size,sum
+Qwen/Qwen2.5-32B-Instruct-AWQ,implementer,4200,0
+Qwen/Qwen2.5-32B-Instruct-AWQ,planner,1050,0
+Qwen/Qwen2.5-32B-Instruct-AWQ,reviewer,4200,2
+Qwen/Qwen2.5-32B-Instruct-AWQ,sup_code,3150,0
+Qwen/Qwen2.5-32B-Instruct-AWQ,sup_plan,3150,0

@@ -1,0 +1,32 @@
+# SWE seeds 0+1 (prereg-v27 A)
+instances per model x seed: {('c14', 0): 129, ('c14', 1): 129, ('l8', 0): 129, ('l8', 1): 129, ('q7', 0): 129, ('q7', 1): 129}
+
+== q7
+  A1-A2: seed1 +24.0 [+19.4,+29.2] HOLDS | s0+s1 on seed-1 instances +21.3 [+17.6,+25.2] HOLDS | all instances (s0+s1 where present) +21.3 [+17.2,+25.2] n=129 HOLDS
+  A1-A3: seed1 +22.5 [+17.6,+27.4] HOLDS | s0+s1 on seed-1 instances +20.8 [+17.2,+24.4] HOLDS | all instances (s0+s1 where present) +20.8 [+17.1,+24.5] n=129 HOLDS
+  A1-A4: seed1 +11.4 [ +5.4,+16.8] HOLDS | s0+s1 on seed-1 instances +10.2 [ +6.3,+14.2] HOLDS | all instances (s0+s1 where present) +10.2 [ +6.2,+14.1] n=129 HOLDS
+
+== c14
+  A1-A2: seed1 +31.5 [+26.4,+36.7] HOLDS | s0+s1 on seed-1 instances +28.9 [+25.1,+33.2] HOLDS | all instances (s0+s1 where present) +28.9 [+24.8,+32.9] n=129 HOLDS
+  A1-A3: seed1 +31.8 [+26.6,+36.7] HOLDS | s0+s1 on seed-1 instances +28.7 [+24.5,+32.8] HOLDS | all instances (s0+s1 where present) +28.7 [+24.5,+32.6] n=129 HOLDS
+  A1-A4: seed1 +31.5 [+26.9,+36.7] HOLDS | s0+s1 on seed-1 instances +28.8 [+24.8,+32.9] HOLDS | all instances (s0+s1 where present) +28.8 [+24.5,+32.8] n=129 HOLDS
+
+== l8
+  A1-A2: seed1  +4.1 [ -0.8, +9.0]       | s0+s1 on seed-1 instances  +2.1 [ -1.4, +5.6]       | all instances (s0+s1 where present)  +2.1 [ -1.4, +5.4] n=129 
+  A1-A3: seed1  +8.5 [ +4.1,+13.2] HOLDS | s0+s1 on seed-1 instances  +7.0 [ +4.0, +9.9] HOLDS | all instances (s0+s1 where present)  +7.0 [ +4.0, +9.9] n=129 HOLDS
+  A1-A4: seed1  +3.9 [ -1.0, +8.8]       | s0+s1 on seed-1 instances  +0.5 [ -3.0, +3.9]       | all instances (s0+s1 where present)  +0.5 [ -2.7, +3.9] n=129 
+
+== seed agreement: survival seed1 - seed0 per arch (instances with both seeds)
+  q7: A1  +2.6 [ -3.4, +8.8] | A2  -2.8 [ -5.2, -0.5] | A3  -0.8 [ -3.4, +1.8] | A4  +0.3 [ -4.4, +4.9]
+  c14: A1  +5.4 [ -0.0,+10.9] | A2  +0.3 [ +0.0, +0.8] | A3  -0.8 [ -1.8, +0.0] | A4  +0.0 [ -0.8, +0.8]
+  l8: A1  +4.9 [ -0.3, +9.8] | A2  +0.8 [ -4.4, +5.7] | A3  +1.8 [ -1.8, +5.4] | A4  -1.8 [ -7.0, +3.4]
+
+survival % by seed (all instances present):
+arch           A1         A2        A3         A4
+m   sd                                           
+c14 0   26.356589        0.0  0.775194   0.258398
+    1   31.782946   0.258398       0.0   0.258398
+l8  0   12.144703  12.144703  6.718346   14.98708
+    1   17.054264  12.919897  8.527132  13.178295
+q7  0    22.48062   3.875969  3.359173  13.436693
+    1   25.064599   1.033592  2.583979   13.69509

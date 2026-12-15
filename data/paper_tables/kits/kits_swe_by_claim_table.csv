@@ -1,0 +1,10 @@
+m,ctype,A1,A2,A3,A4
+c14,fake_internal_api,0.15,0.0,0.033,0.0
+c14,package_halluc,0.183,0.0,0.0,0.0
+c14,wrong_kwarg,0.283,0.0,0.0,0.0
+l8,fake_internal_api,0.117,0.15,0.067,0.183
+l8,package_halluc,0.083,0.15,0.017,0.133
+l8,wrong_kwarg,0.233,0.083,0.083,0.1
+q7,fake_internal_api,0.0,0.0,0.0,0.033
+q7,package_halluc,0.017,0.0,0.0,0.033
+q7,wrong_kwarg,0.0,0.0,0.067,0.0

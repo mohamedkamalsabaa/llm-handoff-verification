@@ -1,0 +1,41 @@
+rows: 2400 | seeds [np.int64(0)] | tasks 100
+
+[A1] single: survival % none|hedge|slot|both =  65.0 |  44.0 |  55.0 |  23.0
+   none-hedge  +21.0 [ +12.0, +31.0]  >=5pp & CI>0
+   none-slot   +10.0 [  +3.0, +18.0]  >=5pp & CI>0
+   none-both   +42.0 [ +31.0, +53.0]  >=5pp & CI>0
+   both vs best single (hedge):  +21.0 [ +12.0, +31.0]
+
+[A1] two: survival % none|hedge|slot|both =  96.0 |  88.0 |  89.0 |  66.0
+   none-hedge   +8.0 [  +2.0, +15.0]  >=5pp & CI>0
+   none-slot    +7.0 [  +0.0, +14.0]
+   none-both   +30.0 [ +20.0, +40.0]  >=5pp & CI>0
+   both vs best single (hedge):  +22.0 [ +11.0, +33.0]
+
+[A1] late: survival % none|hedge|slot|both =  35.0 |  17.0 |   6.0 |   4.0
+   none-hedge  +18.0 [  +9.0, +27.0]  >=5pp & CI>0
+   none-slot   +29.0 [ +20.0, +38.0]  >=5pp & CI>0
+   none-both   +31.0 [ +22.0, +40.0]  >=5pp & CI>0
+   both vs best single (slot):   +2.0 [  -3.0,  +7.0]
+
+[A3t] single: survival % none|hedge|slot|both =  11.0 |   9.0 |   7.0 |   3.0
+   none-hedge   +2.0 [  -5.0,  +9.0]
+   none-slot    +4.0 [  -3.0, +11.0]
+   none-both    +8.0 [  +2.0, +15.0]  >=5pp & CI>0
+   both vs best single (slot):   +4.0 [  +1.0,  +8.0]
+
+[A3t] two: survival % none|hedge|slot|both =  35.0 |  12.0 |  13.0 |   7.0
+   none-hedge  +23.0 [ +12.0, +34.0]  >=5pp & CI>0
+   none-slot   +22.0 [ +12.0, +32.0]  >=5pp & CI>0
+   none-both   +28.0 [ +19.0, +37.0]  >=5pp & CI>0
+   both vs best single (hedge):   +5.0 [  -2.0, +12.0]
+
+[A3t] late: survival % none|hedge|slot|both =  32.0 |  19.0 |   9.0 |   4.0
+   none-hedge  +13.0 [  +5.0, +21.0]  >=5pp & CI>0
+   none-slot   +23.0 [ +14.0, +32.0]  >=5pp & CI>0
+   none-both   +28.0 [ +20.0, +37.0]  >=5pp & CI>0
+   both vs best single (slot):   +5.0 [  -1.0, +11.0]
+
+A1 any-claim survival, two claims minus one: +31.0 [+21.0,+41.0] (bar >= 10)
+A3t any-claim survival, two minus one: +24.0 [+15.0,+33.0]
+A1 mc: observed any 96.0 | independence from marginals 87.2 | corr -0.39

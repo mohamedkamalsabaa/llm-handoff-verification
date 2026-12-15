@@ -1,0 +1,9 @@
+stratum,arch,sum,size
+drift,A1,6,495
+drift,A2,16,495
+drift,A3,4,495
+drift,A4,9,495
+partial,A1,24,1350
+partial,A2,160,1350
+partial,A3,74,1350
+partial,A4,98,1350

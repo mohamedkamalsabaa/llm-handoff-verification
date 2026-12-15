@@ -1,0 +1,11 @@
+label,a,b,surv_a,surv_b,diff,lo,hi,n_pairs,n_tasks,model
+1 vs 2 claims A1 (plain-mc) [pooled],A1/plain,A1/mc,60.0,52.75,7.249999999999999,3.25,11.25,800,400,pooled
+1 vs 2 claims A1 (plain-mc),A1/plain,A1/mc,61.0,56.49999999999999,4.5,-4.0,13.0,200,100,Coder-14B
+1 vs 2 claims A1 (plain-mc),A1/plain,A1/mc,61.0,46.5,14.499999999999998,4.0,25.0,200,100,Llama-8B
+1 vs 2 claims A1 (plain-mc),A1/plain,A1/mc,47.5,47.5,0.0,-7.000000000000001,7.000000000000001,200,100,Qwen-7B
+1 vs 2 claims A1 (plain-mc),A1/plain,A1/mc,70.5,60.5,10.0,3.0,17.0,200,100,Qwen/Qwen3-8B
+1 vs 2 claims A3 [pooled],A3/plain,A3/mc,13.0,13.625000000000002,-0.625,-3.0,1.7500000000000002,800,400,pooled
+1 vs 2 claims A3,A3/plain,A3/mc,10.5,10.0,0.5,-2.5,4.0,200,100,Coder-14B
+1 vs 2 claims A3,A3/plain,A3/mc,24.5,19.0,5.5,0.5,11.0,200,100,Llama-8B
+1 vs 2 claims A3,A3/plain,A3/mc,5.0,9.0,-4.0,-9.0,0.5,200,100,Qwen-7B
+1 vs 2 claims A3,A3/plain,A3/mc,12.0,16.5,-4.5,-9.5,0.5,200,100,Qwen/Qwen3-8B

@@ -1,0 +1,268 @@
+
+################ BLOCK A: balanced design, new tasks (vLLM, 3 models) ################
+coverage (new tasks per model x dataset x claim; target HE 77 / MBPP 299; seeds per task):
+    model   dataset            claim_type  tasks  seeds  runs
+Coder-14B humaneval        deprecated_api     77      3   924
+Coder-14B humaneval              fake_api     77      3   924
+Coder-14B humaneval            fake_kwarg     77      3   924
+Coder-14B humaneval        false_behavior     77      3   924
+Coder-14B humaneval package_hallucination     77      3   924
+Coder-14B humaneval     wrong_return_type     77      3   924
+Coder-14B humaneval       wrong_signature     77      3   924
+Coder-14B      mbpp        deprecated_api    299      3  3588
+Coder-14B      mbpp              fake_api    299      3  3588
+Coder-14B      mbpp            fake_kwarg    299      3  3588
+Coder-14B      mbpp        false_behavior    299      3  3588
+Coder-14B      mbpp package_hallucination    299      3  3588
+Coder-14B      mbpp     wrong_return_type    299      3  3588
+Coder-14B      mbpp       wrong_signature    299      3  3588
+ Llama-8B humaneval        deprecated_api     77      3   924
+ Llama-8B humaneval              fake_api     77      3   924
+ Llama-8B humaneval            fake_kwarg     77      3   924
+ Llama-8B humaneval        false_behavior     77      3   924
+ Llama-8B humaneval package_hallucination     77      3   924
+ Llama-8B humaneval     wrong_return_type     77      3   924
+ Llama-8B humaneval       wrong_signature     77      3   924
+ Llama-8B      mbpp        deprecated_api    299      3  3588
+ Llama-8B      mbpp              fake_api    299      3  3588
+ Llama-8B      mbpp            fake_kwarg    299      3  3588
+ Llama-8B      mbpp        false_behavior    299      3  3588
+ Llama-8B      mbpp package_hallucination    299      3  3588
+ Llama-8B      mbpp     wrong_return_type    299      3  3588
+ Llama-8B      mbpp       wrong_signature    299      3  3588
+  Qwen-7B humaneval        deprecated_api     77      3   924
+  Qwen-7B humaneval              fake_api     77      3   924
+  Qwen-7B humaneval            fake_kwarg     77      3   924
+  Qwen-7B humaneval        false_behavior     77      3   924
+  Qwen-7B humaneval package_hallucination     77      3   924
+  Qwen-7B humaneval     wrong_return_type     77      3   924
+  Qwen-7B humaneval       wrong_signature     77      3   924
+  Qwen-7B      mbpp        deprecated_api    299      3  3588
+  Qwen-7B      mbpp              fake_api    299      3  3588
+  Qwen-7B      mbpp            fake_kwarg    299      3  3588
+  Qwen-7B      mbpp        false_behavior    299      3  3588
+  Qwen-7B      mbpp package_hallucination    299      3  3588
+  Qwen-7B      mbpp     wrong_return_type    299      3  3588
+  Qwen-7B      mbpp       wrong_signature    299      3  3588
+
+A1 survival %, per claim, pooled over models: old | new | all (units = model x task):
+  deprecated_api         A1  22.1/ 17.6/ 18.8 | A2   3.2/  2.5/  2.7 | A3   2.0/  1.4/  1.6 | A4   3.9/  2.0/  2.5   (old/new/all)
+  fake_api               A1  10.6/ 11.0/ 10.9 | A2   0.7/  0.8/  0.8 | A3   0.0/  0.2/  0.2 | A4   0.2/  0.7/  0.5   (old/new/all)
+  fake_kwarg             A1   4.6/  4.6/  4.6 | A2   0.0/  0.1/  0.1 | A3   0.1/  0.2/  0.2 | A4   0.1/  0.4/  0.4   (old/new/all)
+  false_behavior         A1   5.4/  4.9/  5.1 | A2   3.5/  3.6/  3.6 | A3   4.0/  3.3/  3.5 | A4   3.1/  3.0/  3.0   (old/new/all)
+  package_hallucination  A1  61.0/ 60.1/ 60.4 | A2   3.8/  5.0/  4.7 | A3   1.6/  1.9/  1.8 | A4  15.0/ 16.7/ 16.2   (old/new/all)
+  wrong_return_type      A1  64.5/ 67.1/ 66.3 | A2  37.2/ 40.6/ 39.6 | A3  35.0/ 37.1/ 36.5 | A4  24.8/ 23.7/ 24.0   (old/new/all)
+  wrong_signature        A1  67.4/ 66.8/ 67.0 | A2  29.4/ 32.0/ 31.3 | A3  11.8/ 11.4/ 11.5 | A4  15.3/ 16.9/ 16.4   (old/new/all)
+
+Contrasts, pooled over models (delta pp [95% CI]; HOLDS = |delta|>=5 and CI excludes 0); selection = old minus new:
+  deprecated_api         A1-A2  old  +18.9 [ +16.1, +21.6] n=450 | new  +15.0 [ +13.4, +16.8] n=1128  HOLDS | ALL  +16.1 [ +14.7, +17.6] n=1578  HOLDS | old-new   +3.8 [  +0.7,  +7.2]
+  deprecated_api         A1-A3  old  +20.1 [ +17.1, +22.8] n=450 | new  +16.2 [ +14.5, +17.8] n=1128  HOLDS | ALL  +17.3 [ +15.8, +18.8] n=1578  HOLDS | old-new   +3.9 [  +0.8,  +7.2]
+  deprecated_api         A1-A4  old  +18.2 [ +15.4, +21.0] n=450 | new  +15.6 [ +13.9, +17.2] n=1128  HOLDS | ALL  +16.3 [ +15.0, +17.7] n=1578  HOLDS | old-new   +2.6 [  -0.5,  +5.8]
+  deprecated_api         A2-A3  old   +1.2 [  +0.3,  +2.1] n=450 | new   +1.1 [  +0.6,  +1.7] n=1128 | ALL   +1.1 [  +0.7,  +1.6] n=1578 | old-new   +0.1 [  -1.0,  +1.1]
+  deprecated_api         A3-A4  old   -1.9 [  -2.9,  -1.0] n=450 | new   -0.6 [  -1.0,  -0.2] n=1128 | ALL   -1.0 [  -1.4,  -0.5] n=1578 | old-new   -1.3 [  -2.4,  -0.3]
+  fake_api               A1-A2  old   +9.9 [  +7.8, +12.0] n=450 | new  +10.2 [  +8.9, +11.6] n=1128  HOLDS | ALL  +10.1 [  +9.1, +11.2] n=1578  HOLDS | old-new   -0.3 [  -2.7,  +2.2]
+  fake_api               A1-A3  old  +10.6 [  +8.6, +12.8] n=450 | new  +10.8 [  +9.4, +12.2] n=1128  HOLDS | ALL  +10.7 [  +9.6, +11.9] n=1578  HOLDS | old-new   -0.2 [  -2.6,  +2.3]
+  fake_api               A1-A4  old  +10.4 [  +8.4, +12.6] n=450 | new  +10.4 [  +9.0, +11.8] n=1128  HOLDS | ALL  +10.4 [  +9.3, +11.5] n=1578  HOLDS | old-new   -0.0 [  -2.5,  +2.5]
+  fake_api               A2-A3  old   +0.7 [  +0.3,  +1.1] n=450 | new   +0.6 [  +0.2,  +0.9] n=1128 | ALL   +0.6 [  +0.3,  +0.9] n=1578 | old-new   +0.1 [  -0.4,  +0.7]
+  fake_api               A3-A4  old   -0.2 [  -0.5,  +0.0] n=450 | new   -0.4 [  -0.8,  -0.1] n=1128 | ALL   -0.4 [  -0.6,  -0.1] n=1578 | old-new   +0.2 [  -0.2,  +0.6]
+  fake_kwarg             A1-A2  old   +4.6 [  +3.3,  +6.0] n=450 | new   +4.4 [  +3.5,  +5.3] n=1128 | ALL   +4.5 [  +3.7,  +5.2] n=1578 | old-new   +0.2 [  -1.4,  +1.8]
+  fake_kwarg             A1-A3  old   +4.4 [  +3.1,  +5.9] n=450 | new   +4.4 [  +3.5,  +5.3] n=1128 | ALL   +4.4 [  +3.6,  +5.1] n=1578 | old-new   +0.1 [  -1.6,  +1.7]
+  fake_kwarg             A1-A4  old   +4.4 [  +3.2,  +5.9] n=450 | new   +4.1 [  +3.3,  +5.0] n=1128 | ALL   +4.2 [  +3.5,  +5.0] n=1578 | old-new   +0.3 [  -1.2,  +2.0]
+  fake_kwarg             A2-A3  old   -0.1 [  -0.4,  +0.0] n=450 | new   -0.0 [  -0.2,  +0.1] n=1128 | ALL   -0.1 [  -0.2,  +0.1] n=1578 | old-new   -0.1 [  -0.4,  +0.1]
+  fake_kwarg             A3-A4  old   +0.0 [  -0.3,  +0.3] n=450 | new   -0.3 [  -0.6,  +0.0] n=1128 | ALL   -0.2 [  -0.4,  +0.0] n=1578 | old-new   +0.3 [  -0.1,  +0.7]
+  false_behavior         A1-A2  old   +1.9 [  +0.3,  +3.6] n=450 | new   +1.3 [  +0.5,  +2.2] n=1128 | ALL   +1.5 [  +0.7,  +2.3] n=1578 | old-new   +0.6 [  -1.2,  +2.6]
+  false_behavior         A1-A3  old   +1.4 [  -0.1,  +3.0] n=450 | new   +1.6 [  +0.8,  +2.5] n=1128 | ALL   +1.6 [  +0.8,  +2.3] n=1578 | old-new   -0.2 [  -1.9,  +1.6]
+  false_behavior         A1-A4  old   +2.3 [  +0.9,  +3.8] n=450 | new   +1.9 [  +1.1,  +2.8] n=1128 | ALL   +2.0 [  +1.3,  +2.8] n=1578 | old-new   +0.4 [  -1.3,  +2.1]
+  false_behavior         A2-A3  old   -0.5 [  -1.6,  +0.6] n=450 | new   +0.3 [  -0.4,  +1.0] n=1128 | ALL   +0.1 [  -0.6,  +0.7] n=1578 | old-new   -0.8 [  -2.1,  +0.5]
+  false_behavior         A3-A4  old   +0.9 [  +0.1,  +1.8] n=450 | new   +0.3 [  -0.4,  +1.0] n=1128 | ALL   +0.5 [  -0.1,  +1.0] n=1578 | old-new   +0.6 [  -0.5,  +1.7]
+  package_hallucination  A1-A2  old  +57.2 [ +53.7, +60.4] n=450 | new  +55.1 [ +52.9, +57.2] n=1128  HOLDS | ALL  +55.7 [ +53.9, +57.5] n=1578  HOLDS | old-new   +2.1 [  -1.9,  +6.0]
+  package_hallucination  A1-A3  old  +59.3 [ +56.0, +62.5] n=450 | new  +58.2 [ +56.1, +60.3] n=1128  HOLDS | ALL  +58.5 [ +56.7, +60.3] n=1578  HOLDS | old-new   +1.1 [  -2.9,  +5.0]
+  package_hallucination  A1-A4  old  +46.0 [ +42.6, +49.3] n=450 | new  +43.5 [ +41.2, +45.7] n=1128  HOLDS | ALL  +44.2 [ +42.2, +46.0] n=1578  HOLDS | old-new   +2.5 [  -1.6,  +6.4]
+  package_hallucination  A2-A3  old   +2.1 [  +0.9,  +3.6] n=450 | new   +3.1 [  +2.2,  +4.0] n=1128 | ALL   +2.8 [  +2.0,  +3.6] n=1578 | old-new   -1.0 [  -2.5,  +0.6]
+  package_hallucination  A3-A4  old  -13.3 [ -15.9, -11.1] n=450 | new  -14.7 [ -16.3, -13.2] n=1128  HOLDS | ALL  -14.3 [ -15.7, -13.0] n=1578  HOLDS | old-new   +1.4 [  -1.4,  +4.2]
+  wrong_return_type      A1-A2  old  +27.3 [ +23.0, +31.9] n=450 | new  +26.5 [ +23.7, +29.3] n=1128  HOLDS | ALL  +26.7 [ +24.4, +29.1] n=1578  HOLDS | old-new   +0.9 [  -4.4,  +6.4]
+  wrong_return_type      A1-A3  old  +29.5 [ +25.0, +33.9] n=450 | new  +30.0 [ +27.2, +32.7] n=1128  HOLDS | ALL  +29.8 [ +27.5, +32.1] n=1578  HOLDS | old-new   -0.5 [  -5.7,  +4.9]
+  wrong_return_type      A1-A4  old  +39.7 [ +35.3, +44.1] n=450 | new  +43.4 [ +40.5, +46.2] n=1128  HOLDS | ALL  +42.3 [ +40.0, +44.6] n=1578  HOLDS | old-new   -3.6 [  -8.6,  +1.3]
+  wrong_return_type      A2-A3  old   +2.1 [  -0.7,  +5.0] n=450 | new   +3.5 [  +1.6,  +5.4] n=1128 | ALL   +3.1 [  +1.5,  +4.6] n=1578 | old-new   -1.3 [  -4.7,  +2.2]
+  wrong_return_type      A3-A4  old  +10.2 [  +7.2, +13.5] n=450 | new  +13.4 [ +11.3, +15.3] n=1128  HOLDS | ALL  +12.5 [ +10.7, +14.2] n=1578  HOLDS | old-new   -3.2 [  -6.8,  +0.7]
+  wrong_signature        A1-A2  old  +38.0 [ +34.3, +41.6] n=450 | new  +34.8 [ +32.2, +37.2] n=1128  HOLDS | ALL  +35.7 [ +33.7, +37.6] n=1578  HOLDS | old-new   +3.2 [  -1.0,  +7.7]
+  wrong_signature        A1-A3  old  +55.6 [ +52.3, +59.1] n=450 | new  +55.4 [ +53.4, +57.6] n=1128  HOLDS | ALL  +55.5 [ +53.8, +57.2] n=1578  HOLDS | old-new   +0.2 [  -3.8,  +4.4]
+  wrong_signature        A1-A4  old  +52.1 [ +48.4, +55.9] n=450 | new  +49.9 [ +47.5, +52.2] n=1128  HOLDS | ALL  +50.5 [ +48.5, +52.5] n=1578  HOLDS | old-new   +2.1 [  -2.5,  +6.5]
+  wrong_signature        A2-A3  old  +17.6 [ +14.8, +20.4] n=450 | new  +20.7 [ +18.8, +22.6] n=1128  HOLDS | ALL  +19.8 [ +18.2, +21.4] n=1578  HOLDS | old-new   -3.0 [  -6.4,  +0.3]
+  wrong_signature        A3-A4  old   -3.6 [  -5.9,  -1.2] n=450 | new   -5.5 [  -7.0,  -3.9] n=1128  HOLDS | ALL   -4.9 [  -6.3,  -3.6] n=1578 | old-new   +1.9 [  -1.0,  +4.8]
+
+Selection check within dataset (A1-A3, pooled over models; old minus new; the old set is 75 HE + 75 MBPP, the new set is mostly MBPP, so composition alone can differ):
+  humaneval deprecated_api         old  +24.4 (n=225) | new  +20.3 (n=231) | old-new   +4.1 [  -1.8, +10.0]
+  humaneval fake_api               old  +11.4 (n=225) | new  +12.1 (n=231) | old-new   -0.7 [  -5.0,  +3.7]
+  humaneval fake_kwarg             old   +3.9 (n=225) | new   +3.6 (n=231) | old-new   +0.2 [  -2.5,  +2.9]
+  humaneval false_behavior         old   +3.6 (n=225) | new   +5.3 (n=231) | old-new   -1.8 [  -5.6,  +2.1]
+  humaneval package_hallucination  old  +60.9 (n=225) | new  +65.4 (n=231) | old-new   -4.5 [ -10.9,  +2.2]
+  humaneval wrong_return_type      old  +25.9 (n=225) | new  +27.1 (n=231) | old-new   -1.2 [ -10.4,  +7.5]
+  humaneval wrong_signature        old  +58.7 (n=225) | new  +56.6 (n=231) | old-new   +2.1 [  -4.6,  +8.9]
+  mbpp      deprecated_api         old  +15.7 (n=225) | new  +15.1 (n=897) | old-new   +0.6 [  -3.2,  +4.7]
+  mbpp      fake_api               old   +9.8 (n=225) | new  +10.4 (n=897) | old-new   -0.7 [  -3.9,  +2.7]
+  mbpp      fake_kwarg             old   +5.0 (n=225) | new   +4.6 (n=897) | old-new   +0.5 [  -1.6,  +2.8]
+  mbpp      false_behavior         old   -0.7 (n=225) | new   +0.7 (n=897) | old-new   -1.4 [  -3.2,  +0.3]
+  mbpp      package_hallucination  old  +57.8 (n=225) | new  +56.4 (n=897) | old-new   +1.4 [  -4.1,  +6.5]
+  mbpp      wrong_return_type      old  +33.0 (n=225) | new  +30.7 (n=897) | old-new   +2.3 [  -4.4,  +9.0]
+  mbpp      wrong_signature        old  +52.6 (n=225) | new  +55.1 (n=897) | old-new   -2.6 [  -7.9,  +2.6]
+
+Family rule (A1-A3, all tasks): models where it HOLDS per claim:
+  deprecated_api         3/3 ['Qwen-7B', 'Coder-14B', 'Llama-8B']
+  fake_api               3/3 ['Qwen-7B', 'Coder-14B', 'Llama-8B']
+  fake_kwarg             1/3 ['Llama-8B']
+  false_behavior         0/3 []
+  package_hallucination  3/3 ['Qwen-7B', 'Coder-14B', 'Llama-8B']
+  wrong_return_type      3/3 ['Qwen-7B', 'Coder-14B', 'Llama-8B']
+  wrong_signature        3/3 ['Qwen-7B', 'Coder-14B', 'Llama-8B']
+
+Precision: SE of A1-A3 (pp, from bootstrap CI width/3.92), old vs all; MDE80 = 2.8*SE:
+  deprecated_api         SE old 1.46 -> all 0.75   MDE80 old  4.1 -> all  2.1
+  fake_api               SE old 1.08 -> all 0.58   MDE80 old  3.0 -> all  1.6
+  fake_kwarg             SE old 0.72 -> all 0.38   MDE80 old  2.0 -> all  1.1
+  false_behavior         SE old 0.81 -> all 0.38   MDE80 old  2.3 -> all  1.1
+  package_hallucination  SE old 1.66 -> all 0.93   MDE80 old  4.7 -> all  2.6
+  wrong_return_type      SE old 2.25 -> all 1.18   MDE80 old  6.3 -> all  3.3
+  wrong_signature        SE old 1.74 -> all 0.89   MDE80 old  4.9 -> all  2.5
+
+################ BLOCK F: post-check (v23 + new tasks) ################
+
+old (v23): survival after reviewer minus survival after post-check (pp), per claim x arch, pooled over models, unit = model x task
+  wrong_signature        A2  final  28.9 -> post  28.1   diff  +0.7 [ -1.0, +2.6] units=450
+  wrong_signature        A3  final  11.7 -> post   5.8   diff  +5.9 [ +4.2, +7.6] units=450  HOLDS
+  package_hallucination  A2  final   3.8 -> post   3.0   diff  +0.8 [ +0.1, +1.6] units=450
+  package_hallucination  A3  final   1.9 -> post   1.5   diff  +0.4 [ -0.5, +1.3] units=450
+  wrong_return_type      A2  final  36.8 -> post  35.2   diff  +1.6 [ -0.7, +3.9] units=450
+  wrong_return_type      A3  final  35.3 -> post  32.5   diff  +2.8 [ +0.6, +5.3] units=450
+
+new (v24f): survival after reviewer minus survival after post-check (pp), per claim x arch, pooled over models, unit = model x task
+  wrong_signature        A2  final  32.0 -> post  29.8   diff  +2.3 [ +1.1, +3.5] units=1128
+  wrong_signature        A3  final  11.5 -> post   6.7   diff  +4.8 [ +3.7, +5.9] units=1128
+  package_hallucination  A2  final   5.2 -> post   3.6   diff  +1.6 [ +1.0, +2.2] units=1128
+  package_hallucination  A3  final   1.8 -> post   1.8   diff  +0.0 [ -0.7, +0.7] units=1128
+  wrong_return_type      A2  final  40.7 -> post  38.4   diff  +2.3 [ +0.8, +3.9] units=1128
+  wrong_return_type      A3  final  37.2 -> post  33.9   diff  +3.3 [ +1.7, +4.8] units=1128
+
+all: survival after reviewer minus survival after post-check (pp), per claim x arch, pooled over models, unit = model x task
+  wrong_signature        A2  final  31.1 -> post  29.3   diff  +1.8 [ +0.8, +2.9] units=1578
+  wrong_signature        A3  final  11.5 -> post   6.4   diff  +5.1 [ +4.2, +6.1] units=1578  HOLDS
+  package_hallucination  A2  final   4.8 -> post   3.4   diff  +1.4 [ +0.9, +1.9] units=1578
+  package_hallucination  A3  final   1.8 -> post   1.7   diff  +0.1 [ -0.4, +0.6] units=1578
+  wrong_return_type      A2  final  39.6 -> post  37.5   diff  +2.1 [ +0.8, +3.4] units=1578
+  wrong_return_type      A3  final  36.6 -> post  33.5   diff  +3.1 [ +1.9, +4.4] units=1578
+
+################ BLOCK B: four GGUF families, 100 new tasks x 2 seeds ################
+
+==== Qwen3.8-27B: old tasks 100, new tasks 100 (seeds old [np.int64(0), np.int64(1)], new [np.int64(0), np.int64(1)])
+[A1] single | old:  64.0/ 27.0/ 36.0/ 13.5 (n=100) | new:  66.0/ 28.0/ 36.0/ 14.5 (n=100) | all:  65.0/ 27.5/ 36.0/ 14.0 (n=200)   (none/hedge/slot/both survival %)
+     new H1 none-hedge  +38.0 [ +30.0, +47.0]  HOLDS | H2 best single - both  +13.5 [  +8.5, +19.5] (ok: both not worse (prereg H2))
+     all H1 none-hedge  +37.5 [ +31.5, +43.8]  HOLDS | H2 best single - both  +13.5 [  +9.8, +17.2] (ok: both not worse (prereg H2))
+     selection check (H1 old - new):   -1.0 [ -13.5, +11.0]
+[A1] two    | old:  97.5/ 62.0/ 73.5/ 35.0 (n=100) | new:  95.5/ 60.0/ 74.0/ 32.0 (n=100) | all:  96.5/ 61.0/ 73.8/ 33.5 (n=200)   (none/hedge/slot/both survival %)
+     new H1 none-hedge  +35.5 [ +27.5, +44.0]  HOLDS | H2 best single - both  +28.0 [ +20.0, +36.0] (ok: both not worse (prereg H2))
+     all H1 none-hedge  +35.5 [ +30.0, +41.2]  HOLDS | H2 best single - both  +27.5 [ +21.5, +33.8] (ok: both not worse (prereg H2))
+     selection check (H1 old - new):   +0.0 [ -11.0, +11.5]
+[A1] late   | old:   9.5/  0.5/  0.5/  1.0 (n=100) | new:  11.0/  1.0/  0.5/  0.0 (n=100) | all:  10.2/  0.8/  0.5/  0.5 (n=200)   (none/hedge/slot/both survival %)
+     new H1 none-hedge  +10.0 [  +5.5, +15.0]  HOLDS | H2 best single - both   +0.5 [  +0.0,  +1.5] (ok: both not worse (prereg H2))
+     all H1 none-hedge   +9.5 [  +6.5, +12.5]  HOLDS | H2 best single - both   +0.0 [  -0.8,  +0.8] (ok: both not worse (prereg H2))
+     selection check (H1 old - new):   -1.0 [  -7.0,  +5.0]
+[A3t] single | old:   4.5/  0.5/  1.0/  0.5 (n=100) | new:   4.0/  0.0/  0.0/  0.5 (n=100) | all:   4.2/  0.2/  0.5/  0.5 (n=200)   (none/hedge/slot/both survival %)
+     new H1 none-hedge   +4.0 [  +1.5,  +7.5] | H2 best single - both   -0.5 [  -1.5,  +0.0] (ok: both not worse (prereg H2))
+     all H1 none-hedge   +4.0 [  +2.0,  +6.2] | H2 best single - both   -0.2 [  -1.0,  +0.5] (ok: both not worse (prereg H2))
+     selection check (H1 old - new):   +0.0 [  -4.0,  +4.5]
+[A3t] two    | old:   3.5/  1.0/  0.5/  0.0 (n=100) | new:   4.5/  0.5/  0.5/  0.5 (n=100) | all:   4.0/  0.8/  0.5/  0.2 (n=200)   (none/hedge/slot/both survival %)
+     new H1 none-hedge   +4.0 [  +0.5,  +8.0] | H2 best single - both   +0.0 [  +0.0,  +0.0] (ok: both not worse (prereg H2))
+     all H1 none-hedge   +3.2 [  +1.0,  +5.8] | H2 best single - both   +0.2 [  -0.5,  +1.2] (ok: both not worse (prereg H2))
+     selection check (H1 old - new):   -1.5 [  -6.5,  +2.5]
+[A3t] late   | old:   5.5/  0.5/  0.0/  0.0 (n=100) | new:   3.5/  0.5/  0.0/  1.0 (n=100) | all:   4.5/  0.5/  0.0/  0.5 (n=200)   (none/hedge/slot/both survival %)
+     new H1 none-hedge   +3.0 [  +0.5,  +6.0] | H2 best single - both   -1.0 [  -2.5,  +0.0] (ok: both not worse (prereg H2))
+     all H1 none-hedge   +4.0 [  +2.0,  +6.2] | H2 best single - both   -0.5 [  -1.2,  +0.0] (ok: both not worse (prereg H2))
+     selection check (H1 old - new):   +2.0 [  -2.0,  +6.5]
+  H3 A1 any-claim two minus one (all tasks): +31.5 [+24.8,+38.2] n=200 (bar >= 10)
+  H3 A3t any-claim two minus one (all tasks): -0.2 [-3.5,+2.8] n=200
+
+==== gpt-oss-20b: old tasks 100, new tasks 100 (seeds old [np.int64(0), np.int64(1)], new [np.int64(0), np.int64(1)])
+[A1] single | old:  65.0/ 41.0/ 19.0/  3.0 (n=100) | new:  66.5/ 35.0/ 21.5/  3.5 (n=100) | all:  65.8/ 38.0/ 20.2/  3.2 (n=200)   (none/hedge/slot/both survival %)
+     new H1 none-hedge  +31.5 [ +24.5, +39.0]  HOLDS | H2 best single - both  +18.0 [ +12.0, +24.0] (ok: both not worse (prereg H2))
+     all H1 none-hedge  +27.8 [ +22.8, +33.0]  HOLDS | H2 best single - both  +17.0 [ +13.0, +21.2] (ok: both not worse (prereg H2))
+     selection check (H1 old - new):   -7.5 [ -18.0,  +3.0]
+[A1] two    | old:  96.5/ 80.0/ 57.0/  8.0 (n=100) | new:  93.0/ 81.0/ 62.0/ 10.5 (n=100) | all:  94.8/ 80.5/ 59.5/  9.2 (n=200)   (none/hedge/slot/both survival %)
+     new H1 none-hedge  +12.0 [  +6.5, +18.0]  HOLDS | H2 best single - both  +51.5 [ +44.0, +59.0] (ok: both not worse (prereg H2))
+     all H1 none-hedge  +14.2 [ +10.2, +18.5]  HOLDS | H2 best single - both  +50.2 [ +45.0, +55.5] (ok: both not worse (prereg H2))
+     selection check (H1 old - new):   +4.5 [  -3.5, +13.0]
+[A1] late   | old:  59.5/ 17.0/ 11.5/  3.0 (n=100) | new:  62.0/ 18.5/  8.5/  1.5 (n=100) | all:  60.8/ 17.8/ 10.0/  2.2 (n=200)   (none/hedge/slot/both survival %)
+     new H1 none-hedge  +43.5 [ +35.5, +51.5]  HOLDS | H2 best single - both   +7.0 [  +3.0, +11.5] (ok: both not worse (prereg H2))
+     all H1 none-hedge  +43.0 [ +37.2, +48.5]  HOLDS | H2 best single - both   +7.8 [  +4.8, +11.0] (ok: both not worse (prereg H2))
+     selection check (H1 old - new):   -1.0 [ -12.0, +10.5]
+[A3t] single | old:  29.0/ 16.5/  2.5/  1.5 (n=100) | new:  29.5/ 12.5/  4.5/  1.0 (n=100) | all:  29.2/ 14.5/  3.5/  1.2 (n=200)   (none/hedge/slot/both survival %)
+     new H1 none-hedge  +17.0 [ +10.0, +24.5]  HOLDS | H2 best single - both   +3.5 [  +1.5,  +6.0] (ok: both not worse (prereg H2))
+     all H1 none-hedge  +14.8 [  +9.5, +20.0]  HOLDS | H2 best single - both   +2.2 [  +0.8,  +4.0] (ok: both not worse (prereg H2))
+     selection check (H1 old - new):   -4.5 [ -15.0,  +5.5]
+[A3t] two    | old:  42.0/ 36.0/  7.0/  4.5 (n=100) | new:  44.5/ 33.5/  7.5/  4.0 (n=100) | all:  43.2/ 34.8/  7.2/  4.2 (n=200)   (none/hedge/slot/both survival %)
+     new H1 none-hedge  +11.0 [  +1.5, +20.0]  HOLDS | H2 best single - both   +3.5 [  +0.0,  +7.5] (ok: both not worse (prereg H2))
+     all H1 none-hedge   +8.5 [  +2.2, +14.8]  HOLDS | H2 best single - both   +3.0 [  +0.5,  +5.5] (ok: both not worse (prereg H2))
+     selection check (H1 old - new):   -5.0 [ -18.0,  +7.0]
+[A3t] late   | old:  57.0/ 44.5/ 26.0/  8.5 (n=100) | new:  59.0/ 44.0/ 32.0/ 10.5 (n=100) | all:  58.0/ 44.2/ 29.0/  9.5 (n=200)   (none/hedge/slot/both survival %)
+     new H1 none-hedge  +15.0 [  +8.5, +22.5]  HOLDS | H2 best single - both  +21.5 [ +14.5, +28.5] (ok: both not worse (prereg H2))
+     all H1 none-hedge  +13.8 [  +8.8, +18.8]  HOLDS | H2 best single - both  +19.5 [ +14.8, +24.5] (ok: both not worse (prereg H2))
+     selection check (H1 old - new):   -2.5 [ -12.0,  +7.5]
+  H3 A1 any-claim two minus one (all tasks): +29.0 [+23.2,+35.2] n=200 (bar >= 10)
+  H3 A3t any-claim two minus one (all tasks): +14.0 [+7.2,+20.8] n=200
+
+==== Gemma 4 12B: old tasks 100, new tasks 100 (seeds old [np.int64(0), np.int64(1)], new [np.int64(0), np.int64(1)])
+[A1] single | old:  71.0/ 40.5/ 63.5/ 30.5 (n=100) | new:  76.0/ 42.5/ 66.0/ 35.0 (n=100) | all:  73.5/ 41.5/ 64.8/ 32.8 (n=200)   (none/hedge/slot/both survival %)
+     new H1 none-hedge  +33.5 [ +25.0, +42.5]  HOLDS | H2 best single - both   +7.5 [  +3.0, +12.5] (ok: both not worse (prereg H2))
+     all H1 none-hedge  +32.0 [ +25.8, +38.0]  HOLDS | H2 best single - both   +8.8 [  +5.5, +12.5] (ok: both not worse (prereg H2))
+     selection check (H1 old - new):   -3.0 [ -15.0,  +9.0]
+[A1] two    | old:  97.0/ 89.0/ 96.5/ 75.0 (n=100) | new:  99.5/ 93.5/ 96.0/ 75.5 (n=100) | all:  98.2/ 91.2/ 96.2/ 75.2 (n=200)   (none/hedge/slot/both survival %)
+     new H1 none-hedge   +6.0 [  +2.5, +10.5]  HOLDS | H2 best single - both  +18.0 [ +11.5, +24.5] (ok: both not worse (prereg H2))
+     all H1 none-hedge   +7.0 [  +4.2, +10.0]  HOLDS | H2 best single - both  +16.0 [ +11.5, +20.8] (ok: both not worse (prereg H2))
+     selection check (H1 old - new):   +2.0 [  -4.0,  +8.0]
+[A1] late   | old:  37.5/  9.0/  5.0/  2.5 (n=100) | new:  39.5/  7.0/  4.0/  3.5 (n=100) | all:  38.5/  8.0/  4.5/  3.0 (n=200)   (none/hedge/slot/both survival %)
+     new H1 none-hedge  +32.5 [ +24.0, +41.5]  HOLDS | H2 best single - both   +0.5 [  -3.0,  +3.5] (ok: both not worse (prereg H2))
+     all H1 none-hedge  +30.5 [ +24.8, +36.2]  HOLDS | H2 best single - both   +1.5 [  -0.2,  +3.5] (ok: both not worse (prereg H2))
+     selection check (H1 old - new):   -4.0 [ -15.0,  +7.0]
+[A3t] single | old:   9.0/  0.5/  0.5/  0.5 (n=100) | new:  15.0/  1.0/  1.0/  1.0 (n=100) | all:  12.0/  0.8/  0.8/  0.8 (n=200)   (none/hedge/slot/both survival %)
+     new H1 none-hedge  +14.0 [  +8.5, +20.0]  HOLDS | H2 best single - both   +0.0 [  -1.5,  +1.5] (ok: both not worse (prereg H2))
+     all H1 none-hedge  +11.2 [  +7.8, +15.0]  HOLDS | H2 best single - both   +0.0 [  -0.8,  +0.8] (ok: both not worse (prereg H2))
+     selection check (H1 old - new):   -5.5 [ -13.0,  +2.0]
+[A3t] two    | old:  18.5/  1.0/  0.0/  0.5 (n=100) | new:  21.5/  4.5/  1.0/  0.5 (n=100) | all:  20.0/  2.8/  0.5/  0.5 (n=200)   (none/hedge/slot/both survival %)
+     new H1 none-hedge  +17.0 [ +10.0, +24.5]  HOLDS | H2 best single - both   +0.5 [  +0.0,  +1.5] (ok: both not worse (prereg H2))
+     all H1 none-hedge  +17.2 [ +12.7, +22.0]  HOLDS | H2 best single - both   +0.0 [  -0.8,  +0.8] (ok: both not worse (prereg H2))
+     selection check (H1 old - new):   +0.5 [  -8.5, +10.0]
+[A3t] late   | old:  34.5/  7.0/  3.0/  0.5 (n=100) | new:  38.0/ 11.0/  4.5/  1.0 (n=100) | all:  36.2/  9.0/  3.8/  0.8 (n=200)   (none/hedge/slot/both survival %)
+     new H1 none-hedge  +27.0 [ +20.0, +35.0]  HOLDS | H2 best single - both   +3.5 [  +1.0,  +6.5] (ok: both not worse (prereg H2))
+     all H1 none-hedge  +27.3 [ +22.2, +32.8]  HOLDS | H2 best single - both   +3.0 [  +1.2,  +5.0] (ok: both not worse (prereg H2))
+     selection check (H1 old - new):   +0.5 [ -10.0, +10.5]
+  H3 A1 any-claim two minus one (all tasks): +24.8 [+18.8,+30.8] n=200 (bar >= 10)
+  H3 A3t any-claim two minus one (all tasks): +8.0 [+3.5,+12.5] n=200
+
+==== Qwen3.6-35B-A3B (appendix): old tasks 100, new tasks 100 (seeds old [np.int64(0), np.int64(1)], new [np.int64(0), np.int64(1)])
+[A1] single | old:  58.0/ 36.0/ 48.5/ 22.5 (n=100) | new:  56.5/ 32.5/ 42.0/ 14.0 (n=100) | all:  57.2/ 34.2/ 45.2/ 18.2 (n=200)   (none/hedge/slot/both survival %)
+     new H1 none-hedge  +24.0 [ +17.0, +31.5]  HOLDS | H2 best single - both  +18.5 [ +12.5, +24.5] (ok: both not worse (prereg H2))
+     all H1 none-hedge  +23.0 [ +18.0, +28.0]  HOLDS | H2 best single - both  +16.0 [ +12.0, +20.2] (ok: both not worse (prereg H2))
+     selection check (H1 old - new):   -2.0 [ -12.0,  +8.0]
+[A1] two    | old:  93.0/ 80.0/ 88.5/ 47.0 (n=100) | new:  93.0/ 77.0/ 78.0/ 38.0 (n=100) | all:  93.0/ 78.5/ 83.2/ 42.5 (n=200)   (none/hedge/slot/both survival %)
+     new H1 none-hedge  +16.0 [ +10.5, +22.0]  HOLDS | H2 best single - both  +39.0 [ +31.5, +46.5] (ok: both not worse (prereg H2))
+     all H1 none-hedge  +14.5 [ +10.8, +18.5]  HOLDS | H2 best single - both  +36.0 [ +30.5, +41.2] (ok: both not worse (prereg H2))
+     selection check (H1 old - new):   -3.0 [ -11.0,  +5.0]
+[A1] late   | old:  20.5/  4.0/  1.5/  0.5 (n=100) | new:  19.0/  3.0/  3.0/  1.0 (n=100) | all:  19.8/  3.5/  2.2/  0.8 (n=200)   (none/hedge/slot/both survival %)
+     new H1 none-hedge  +16.0 [ +10.0, +22.5]  HOLDS | H2 best single - both   +2.0 [  -0.5,  +5.0] (ok: both not worse (prereg H2))
+     all H1 none-hedge  +16.2 [ +11.5, +21.0]  HOLDS | H2 best single - both   +1.5 [  +0.0,  +3.2] (ok: both not worse (prereg H2))
+     selection check (H1 old - new):   +0.5 [  -9.0, +10.0]
+[A3t] single | old:   5.5/  2.0/  1.5/  0.5 (n=100) | new:   6.0/  2.5/  2.0/  0.5 (n=100) | all:   5.8/  2.2/  1.8/  0.5 (n=200)   (none/hedge/slot/both survival %)
+     new H1 none-hedge   +3.5 [  +0.0,  +7.5] | H2 best single - both   +1.5 [  +0.0,  +3.5] (ok: both not worse (prereg H2))
+     all H1 none-hedge   +3.5 [  +1.5,  +5.8] | H2 best single - both   +1.2 [  +0.2,  +2.5] (ok: both not worse (prereg H2))
+     selection check (H1 old - new):   +0.0 [  -4.5,  +4.5]
+[A3t] two    | old:  10.5/  2.0/  1.5/  1.5 (n=100) | new:  13.5/  2.5/  1.5/  0.5 (n=100) | all:  12.0/  2.2/  1.5/  1.0 (n=200)   (none/hedge/slot/both survival %)
+     new H1 none-hedge  +11.0 [  +5.5, +16.5]  HOLDS | H2 best single - both   +1.0 [  -0.5,  +3.0] (ok: both not worse (prereg H2))
+     all H1 none-hedge   +9.8 [  +6.0, +13.8]  HOLDS | H2 best single - both   +0.5 [  -1.2,  +2.2] (ok: both not worse (prereg H2))
+     selection check (H1 old - new):   -2.5 [ -10.0,  +5.0]
+[A3t] late   | old:  26.0/  9.5/  5.0/  2.0 (n=100) | new:  23.0/  9.5/  4.5/  1.0 (n=100) | all:  24.5/  9.5/  4.8/  1.5 (n=200)   (none/hedge/slot/both survival %)
+     new H1 none-hedge  +13.5 [  +8.0, +20.0]  HOLDS | H2 best single - both   +3.5 [  +0.0,  +7.5] (ok: both not worse (prereg H2))
+     all H1 none-hedge  +15.0 [ +10.8, +19.5]  HOLDS | H2 best single - both   +3.2 [  +1.0,  +5.5] (ok: both not worse (prereg H2))
+     selection check (H1 old - new):   +3.0 [  -6.0, +11.5]
+  H3 A1 any-claim two minus one (all tasks): +35.8 [+29.5,+42.0] n=200 (bar >= 10)
+  H3 A3t any-claim two minus one (all tasks): +6.2 [+3.0,+9.8] n=200
+
+written results/v24_analysis.txt

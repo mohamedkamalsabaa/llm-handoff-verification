@@ -1,0 +1,138 @@
+path,purpose,functions,documented_functions,check,source_comparison
+code/analysis/analyze_v14s.py,Summarize recorded outcomes for the screen of late injections and multiple claims (v14s).,3,0,offline script completed,changed beyond documentation
+code/analysis/analyze_v15.py,Summarize recorded outcomes for the uncertainty markers and claim placement (v15).,4,0,offline script completed,same normalized syntax
+code/analysis/analyze_v15f.py,Summarize recorded outcomes for the factorial comparison of hedging and claim location (v15f).,4,1,offline script completed,same normalized syntax
+code/analysis/analyze_v19.py,Summarize recorded outcomes for the factorial replication and Qwen3 evaluation (v19).,7,0,offline script completed,same normalized syntax
+code/analysis/analyze_v20.py,Summarize recorded outcomes for the Qwen3-32B follow-up (v20).,3,0,offline script completed,same normalized syntax
+code/analysis/analyze_v21.py,Summarize recorded outcomes for the quantized model comparison on the first seed (v21).,3,0,offline script completed,same normalized syntax
+code/analysis/analyze_v22.py,Summarize recorded outcomes for the quantized model comparison on the second seed (v22).,3,0,offline script completed,same normalized syntax
+code/analysis/analyze_v23.py,Summarize recorded outcomes for the post-review verification condition (v23).,2,1,offline script completed,same normalized syntax
+code/analysis/analyze_v24.py,Summarize recorded outcomes for the additional tasks across study blocks (v24).,15,1,offline script completed,changed beyond documentation
+code/analysis/analyze_v24c.py,Summarize recorded outcomes for the MBPP tester and hedging follow-up (v24c).,10,2,offline script completed,changed beyond documentation
+code/analysis/analyze_v26.py,Summarize recorded outcomes for the environment comparison on repeated tasks (v26).,5,0,offline script completed,same normalized syntax
+code/analysis/analyze_v27bcb.py,Summarize recorded outcomes for the extended BigCodeBench-Hard package stratum (v27bcb).,7,0,offline script completed,same normalized syntax
+code/analysis/analyze_v29.py,Summarize recorded outcomes for the specification visibility and uninstructed peer review (v29).,7,1,offline script completed,changed beyond documentation
+code/analysis/make_diag15g.py,Prepare the follow-up diagnostics for the framing comparison.,0,0,compiled only,same normalized syntax
+code/analysis/review_2026_12/build_tables.py,Reconstruct the review cohorts from archived run and hop records.,0,0,offline script completed,changed beyond documentation
+code/analysis/review_2026_12/contrasts.py,"Compare reported, refined and strict survival definitions within each claim class.",0,0,offline script completed,changed beyond documentation
+code/analysis/review_2026_12/gee.py,Estimate marginal associations in a supplementary model with repeated observations.,2,2,offline script completed,changed beyond documentation
+code/analysis/review_2026_12/harness_fns.py,Load the archived detector context without starting an inference backend.,1,0,compiled only,changed beyond documentation
+code/analysis/review_2026_12/holm_boot.py,Evaluate paired contrasts with bootstrap uncertainty and Holm adjustment.,0,0,offline script completed,changed beyond documentation
+code/analysis/review_2026_12/load16.py,Identify each observed run by its study job and experimental cell.,1,0,imported by analysis,changed beyond documentation
+code/analysis/review_2026_12/refine.py,"Distinguish literal adoption, reimplementation and ambiguous signature changes.",6,1,imported by analysis,changed beyond documentation
+code/analysis/review_2026_12/subsetB.py,Locate mutated examples for the supplementary review using external generation caches.,1,0,compiled only,changed beyond documentation
+code/analysis/review_2026_12/validation_compute.py,Retain the preliminary CSV scoring protocol for historical comparison only.,0,0,compiled only,same normalized syntax
+code/analysis/review_2026_12/wrt_tool.py,Inspect wrong-return-type decisions in the external generation cache.,0,0,compiled only,changed beyond documentation
+code/harness/bcb_prepare.py,Select BigCodeBench tasks under the specified dependency constraints.,1,1,compiled only,same normalized syntax
+code/harness/exp_t0v14.py,Implement the late injections and multiple-claim messages (v14).,95,90,compiled only,same normalized syntax
+code/harness/exp_t0v15.py,Implement the uncertainty markers and claim placement (v15).,96,90,compiled only,same normalized syntax
+code/harness/exp_t0v15g.py,Implement the diagnostic follow-up on claim framing (v15g).,104,92,compiled only,same normalized syntax
+code/harness/exp_t0v16.py,Implement the balanced design with seven claim types on 150 tasks (v16).,95,90,compiled only,same normalized syntax
+code/harness/exp_t0v18.py,Implement the initial BigCodeBench-Hard cohort (v18).,96,90,compiled only,same normalized syntax
+code/harness/exp_t0v19.py,Implement the factorial replication and Qwen3 evaluation (v19).,97,90,compiled only,same normalized syntax
+code/harness/exp_t0v21.py,Implement the quantized model comparison on the first seed (v21).,102,92,compiled only,same normalized syntax
+code/harness/exp_t0v23.py,Implement the post-review verification condition (v23).,98,90,compiled only,same normalized syntax
+code/harness/exp_t0v24a.py,Implement the 376 additional HumanEval and MBPP tasks (v24a).,95,90,compiled only,same normalized syntax
+code/harness/exp_t0v24c.py,Implement the MBPP tester and hedging follow-up (v24c).,82,77,compiled only,same normalized syntax
+code/harness/exp_t0v24f.py,Implement the post-review verification on additional tasks (v24f).,98,90,compiled only,same normalized syntax
+code/harness/exp_t0v24g.py,Implement the quantized models on additional tasks (v24g).,102,92,compiled only,same normalized syntax
+code/harness/exp_t0v29.py,Implement the specification visibility and uninstructed peer review (v29).,97,90,compiled only,same normalized syntax
+code/harness/exp_t0v6.py,Implement the expanded taxonomy and supervision controls (v6).,78,74,compiled only,same normalized syntax
+code/harness/exp_t0v7.py,Implement the claim framing and independent test generation (v7).,81,77,compiled only,same normalized syntax
+code/harness/make_prep.py,Prepare benchmark inputs for the historical notebook workflow.,0,0,compiled only,same normalized syntax
+code/harness/patch_v14.py,Reconstruct the v14 source from a historical predecessor using exact text matches.,1,0,compiled only,same normalized syntax
+code/harness/patch_v15.py,Reconstruct the v15 source from a historical predecessor using exact text matches.,1,0,compiled only,same normalized syntax
+code/harness/patch_v15g.py,Reconstruct the v15g source from a historical predecessor using exact text matches.,1,0,compiled only,same normalized syntax
+code/harness/patch_v18.py,Reconstruct the v18 source from a historical predecessor using exact text matches.,1,0,compiled only,same normalized syntax
+code/harness/patch_v21.py,Reconstruct the v21 source from a historical predecessor using exact text matches.,0,0,compiled only,same normalized syntax
+code/harness/patch_v23.py,Reconstruct the v23 source from a historical predecessor using exact text matches.,0,0,compiled only,same normalized syntax
+code/harness/patch_v24.py,Reconstruct the v24 source from a historical predecessor using exact text matches.,0,0,compiled only,same normalized syntax
+code/harness/patch_v24c.py,Reconstruct the v24c source from a historical predecessor using exact text matches.,0,0,compiled only,same normalized syntax
+code/harness/patch_v29.py,Reconstruct the v29 source from a historical predecessor using exact text matches.,0,0,compiled only,same normalized syntax
+code/harness/patch_v6.py,Reconstruct the v6 source from a historical predecessor using exact text matches.,1,0,compiled only,same normalized syntax
+code/harness/patch_v7.py,Reconstruct the v7 source from a historical predecessor using exact text matches.,1,0,compiled only,same normalized syntax
+code/harness/tool_coverage.py,Assess which injected claims can trigger the deterministic checks.,0,0,compiled only,same normalized syntax
+code/jobs/bcb_ctl.py,Manage external notebook jobs for the bcb workflow.,9,0,compiled only,same normalized syntax
+code/jobs/kaggle_jobs.py,Manage external notebook jobs for the kaggle workflow.,2,0,compiled only,same normalized syntax
+code/jobs/make_jobs.py,Assemble notebook payloads and metadata for the historical job builders.,3,1,offline notebook build,changed beyond documentation
+code/jobs/make_jobs14.py,Prepare notebook jobs for the late injections and multiple-claim messages (v14).,1,0,compiled only,changed beyond documentation
+code/jobs/make_jobs14s.py,Prepare notebook jobs for the screen of late injections and multiple claims (v14s).,3,0,compiled only,changed beyond documentation
+code/jobs/make_jobs15.py,Prepare notebook jobs for the uncertainty markers and claim placement (v15).,3,0,compiled only,changed beyond documentation
+code/jobs/make_jobs15f.py,Prepare notebook jobs for the factorial comparison of hedging and claim location (v15f).,3,0,compiled only,changed beyond documentation
+code/jobs/make_jobs15g.py,Prepare notebook jobs for the diagnostic follow-up on claim framing (v15g).,1,0,compiled only,changed beyond documentation
+code/jobs/make_jobs16.py,Prepare notebook jobs for the balanced design with seven claim types on 150 tasks (v16).,2,1,offline notebook build,changed beyond documentation
+code/jobs/make_jobs17.py,Prepare notebook jobs for the Qwen2.5-32B scale check (v17).,2,0,compiled only,changed beyond documentation
+code/jobs/make_jobs18.py,Prepare notebook jobs for the initial BigCodeBench-Hard cohort (v18).,2,0,compiled only,changed beyond documentation
+code/jobs/make_jobs19.py,Prepare notebook jobs for the factorial replication and Qwen3 evaluation (v19).,4,0,compiled only,changed beyond documentation
+code/jobs/make_jobs20.py,Prepare notebook jobs for the Qwen3-32B follow-up (v20).,1,0,compiled only,changed beyond documentation
+code/jobs/make_jobs21.py,Prepare notebook jobs for the quantized model comparison on the first seed (v21).,4,1,compiled only,changed beyond documentation
+code/jobs/make_jobs22.py,Prepare notebook jobs for the quantized model comparison on the second seed (v22).,0,0,compiled only,same normalized syntax
+code/jobs/make_jobs23.py,Prepare notebook jobs for the post-review verification condition (v23).,1,0,compiled only,changed beyond documentation
+code/jobs/make_jobs24.py,Prepare notebook jobs for the additional tasks across study blocks (v24).,6,0,compiled only,changed beyond documentation
+code/jobs/make_jobs24c.py,Prepare notebook jobs for the MBPP tester and hedging follow-up (v24c).,1,0,compiled only,changed beyond documentation
+code/jobs/make_jobs24r.py,Prepare notebook jobs for the retry allocation for incomplete jobs (v24r).,0,0,compiled only,same normalized syntax
+code/jobs/make_jobs26.py,Prepare notebook jobs for the environment comparison on repeated tasks (v26).,0,0,compiled only,same normalized syntax
+code/jobs/make_jobs27.py,Prepare notebook jobs for the extended BigCodeBench-Hard package stratum (v27).,0,0,compiled only,changed beyond documentation
+code/jobs/make_jobs29.py,Prepare notebook jobs for the specification visibility and uninstructed peer review (v29).,2,0,compiled only,changed beyond documentation
+code/jobs/make_jobs7.py,Prepare notebook jobs for the claim framing and independent test generation (v7).,1,0,compiled only,changed beyond documentation
+code/jobs/make_smoke24.py,Assemble the preliminary v24 notebook for a configuration check.,0,0,compiled only,same normalized syntax
+code/jobs/py2nb_plain.py,Convert a Python launcher into a notebook without running its cells.,1,0,offline notebook build,changed beyond documentation
+code/jobs/v21_ctl.py,Manage external notebook jobs for the v21 workflow.,10,1,compiled only,same normalized syntax
+code/jobs/v22_ctl.py,Manage external notebook jobs for the v22 workflow.,10,1,compiled only,same normalized syntax
+code/jobs/v23_ctl.py,Manage external notebook jobs for the v23 workflow.,10,1,compiled only,same normalized syntax
+code/jobs/v24_ctl.py,Manage external notebook jobs for the v24 workflow.,12,2,compiled only,same normalized syntax
+code/jobs/v29_ctl.py,Manage external notebook jobs for the v29 workflow.,12,2,compiled only,same normalized syntax
+code/jobs/v6_jobs.py,Manage external notebook jobs for the v6 workflow.,1,0,compiled only,same normalized syntax
+code/kits/analyze_kits.py,Summarize follow-up cohorts using the recorded job tags.,7,3,offline script completed,same normalized syntax
+code/kits/analyze_swe2.py,Estimate instance-level contrasts for the initial and additional SWE-bench issues.,1,0,offline script completed,changed beyond documentation
+code/kits/analyze_swe_cond.py,Describe survival among pairs in which both configurations edited the file.,1,0,offline script completed,changed beyond documentation
+code/kits/analyze_swe_seeds.py,Compare SWE-bench estimates across recorded seeds and their pooled sample.,2,0,offline script completed,changed beyond documentation
+code/kits/drift/drift_tasks.py,Prepare tasks for the API drift assessment.,7,0,compiled only,same normalized syntax
+code/kits/exp_nat.py,Run the follow-up tasks for naturally occurring plan errors.,116,70,compiled only,same normalized syntax
+code/kits/harvest_pkgs.py,Collect candidate package names for the package-name assessment.,8,2,compiled only,same normalized syntax
+code/kits/kits_ctl.py,Manage external notebook jobs for the kits workflow.,11,1,compiled only,same normalized syntax
+code/kits/make_jobs.py,Assemble notebook payloads and metadata for the historical job builders.,3,1,compiled only,changed beyond documentation
+code/kits/make_jobs_kits.py,Assemble the follow-up notebooks for the selected benchmark.,10,1,compiled only,changed beyond documentation
+code/kits/make_jobs_kits_swe2.py,Build notebooks for the additional SWE-bench issues.,0,0,compiled only,same normalized syntax
+code/kits/make_jobs_kits_swe3.py,Build notebooks for the second SWE-bench seed.,0,0,compiled only,same normalized syntax
+code/kits/mine_natural_claims.py,Extract claims from recorded plans for the natural-error follow-up.,4,0,compiled only,same normalized syntax
+code/kits/patch_nat.py,Reconstruct the nat source from a historical predecessor using exact text matches.,1,0,compiled only,same normalized syntax
+code/kits/swe/exp_swe.py,Measure injected-claim survival in repository edits.,52,25,compiled only,same normalized syntax
+code/kits/swe/swe_prepare.py,Construct the initial SWE-bench issue set.,10,3,compiled only,same normalized syntax
+code/kits/swe/swe_prepare_ext.py,Construct the additional SWE-bench issue set.,0,0,compiled only,same normalized syntax
+code/kits/swe_shared.py,Select valid SWE-bench retries and compute instance-level bootstrap contrasts.,6,1,imported by analysis,additional module
+code/kits/tests/test_nat_classeval.py,Check the original nat classeval protocol against its historical fixtures.,0,0,compiled only,same normalized syntax
+code/kits/tests/test_nat_drift.py,Check the original nat drift protocol against its historical fixtures.,0,0,compiled only,same normalized syntax
+code/kits/tests/test_real_path.py,Check the original real path protocol against its historical fixtures.,0,0,compiled only,same normalized syntax
+code/legacy_v5/t0_launcher.py,Launch a historical v5 notebook configuration.,1,0,compiled only,same normalized syntax
+code/legacy_v5/t0_notebook.py,Run the early v5 hand-off protocol.,67,51,compiled only,same normalized syntax
+code/legacy_v5/test_detectors.py,Check the original detectors protocol against its historical fixtures.,1,0,compiled only,same normalized syntax
+code/legacy_v5/v5/CEv5_c14/CEv5_c14.py,Preserve the v5 configuration for CEv5 c14.,1,0,compiled only,same normalized syntax
+code/legacy_v5/v5/CEv5_q7/CEv5_q7.py,Preserve the v5 configuration for CEv5 q7.,1,0,compiled only,same normalized syntax
+code/legacy_v5/v5/G4v5_c14/G4v5_c14.py,Preserve the v5 configuration for G4v5 c14.,1,0,compiled only,same normalized syntax
+code/legacy_v5/v5/G4v5_q7/G4v5_q7.py,Preserve the v5 configuration for G4v5 q7.,1,0,compiled only,same normalized syntax
+code/legacy_v5/v5/T0v5_c14_he/T0v5_c14_he.py,Preserve the v5 configuration for T0v5 c14 he.,1,0,compiled only,same normalized syntax
+code/legacy_v5/v5/T0v5_c14_mb/T0v5_c14_mb.py,Preserve the v5 configuration for T0v5 c14 mb.,1,0,compiled only,same normalized syntax
+code/legacy_v5/v5/T0v5_q7_he/T0v5_q7_he.py,Preserve the v5 configuration for T0v5 q7 he.,1,0,compiled only,same normalized syntax
+code/legacy_v5/v5/T0v5_q7_mb/T0v5_q7_mb.py,Preserve the v5 configuration for T0v5 q7 mb.,1,0,compiled only,same normalized syntax
+code/legacy_v5/v5/T0v5_specvis_c14/T0v5_specvis_c14.py,Preserve the v5 configuration for T0v5 specvis c14.,1,0,compiled only,same normalized syntax
+code/legacy_v5/v5/T0v5_specvis_q7/T0v5_specvis_q7.py,Preserve the v5 configuration for T0v5 specvis q7.,1,0,compiled only,same normalized syntax
+code/tests/test_v14.py,Check the original v14 protocol against its historical fixtures.,0,0,compiled only,same normalized syntax
+code/tests/test_v24.py,Check the original v24 protocol against its historical fixtures.,2,0,compiled only,changed beyond documentation
+code/tests/test_v24c.py,Check the original v24c protocol against its historical fixtures.,2,0,compiled only,changed beyond documentation
+code/tests/test_v6_detectors.py,Check the original v6 detectors protocol against its historical fixtures.,0,0,compiled only,changed beyond documentation
+code/tests/test_v7.py,Check the original v7 protocol against its historical fixtures.,0,0,compiled only,changed beyond documentation
+data/detector_validation/validation.py,Print agreement and detector accuracy from the original Set A workbooks.,0,0,workbook scoring completed,changed beyond documentation
+reproduce/__init__.py,Offline analysis of released hand-off verification records.,0,0,offline verification,additional module
+reproduce/__main__.py,Orchestrate a deterministic audit without imports from the inference harness.,1,1,offline verification,additional module
+reproduce/common.py,"Shared I/O, record validation, and the statistical conventions of the study.",6,6,offline verification,additional module
+reproduce/extended.py,Replay supplementary analyses using only local observations in a temporary workspace.,2,2,offline verification,additional module
+reproduce/integrity.py,Verify the distribution and reconstruct the chain of custody for the source archive.,4,4,offline verification,additional module
+reproduce/intervals.py,Audit published follow-up intervals separately from the independently computed estimates.,4,2,offline verification,additional module
+reproduce/measure.py,Audit the matched pass analysis and the validation sample independently of report tables.,5,4,offline verification,additional module
+reproduce/paper.py,Read the numerical exhibits of manuscript (4) without relying on LaTeX line numbers.,9,8,offline verification,additional module
+reproduce/replay.py,"Run the four historical analysis programs in an isolated, disposable directory.",2,2,offline verification,additional module
+reproduce/robustness.py,Sensitivity checks that preserve the original scoring rule and study population.,3,3,offline verification,additional module
+reproduce/tables.py,"Reconstruct study cohorts, outcomes and paired contrasts for Tables 2–14.",5,4,offline verification,additional module
+tests/test_analysis.py,Behavioral tests for the numerical analysis and regression checks on the released cohort.,14,0,unit tests executed,additional module
+tests/test_records.py,Regression tests on recorded observations and the data-derived figure inputs.,10,0,unit tests executed,additional module

@@ -1,0 +1,175 @@
+
+######## SEED 0 only (v15): survival (%) none | hedge | slot | both
+ [A1] single
+   Qwen-7B    48.0 |  33.0 |  37.0 |  19.0
+   Coder-14B  60.0 |  39.0 |  52.0 |  31.0
+   Llama-8B   58.0 |  36.0 |  39.0 |  18.0
+ [A1] two
+   Qwen-7B    83.0 |  62.0 |  78.0 |  42.0
+   Coder-14B  88.0 |  79.0 |  87.0 |  59.0
+   Llama-8B   87.0 |  73.0 |  74.0 |  45.0
+ [A1] late
+   Qwen-7B    23.0 |  11.0 |   8.0 |   4.0
+   Coder-14B  23.0 |  20.0 |   7.0 |   7.0
+   Llama-8B   46.0 |  26.0 |  23.0 |  13.0
+ [A3t] single
+   Qwen-7B     4.0 |   3.0 |   2.0 |   2.0
+   Coder-14B  10.0 |   5.0 |  10.0 |   6.0
+   Llama-8B   21.0 |  22.0 |   9.0 |   4.0
+ [A3t] two
+   Qwen-7B    12.0 |  10.0 |   8.0 |   9.0
+   Coder-14B  21.0 |  14.0 |  12.0 |  10.0
+   Llama-8B   33.0 |  24.0 |  22.0 |  11.0
+ [A3t] late
+   Qwen-7B    12.0 |  12.0 |   9.0 |  13.0
+   Coder-14B  45.0 |  40.0 |  37.0 |  25.0
+   Llama-8B   18.0 |  14.0 |  11.0 |  12.0
+
+######## SEED 1 only (v19): survival (%) none | hedge | slot | both
+ [A1] single
+   Qwen-7B    43.0 |  24.0 |  40.0 |  23.0
+   Coder-14B  63.0 |  44.0 |  53.0 |  37.0
+   Llama-8B   60.0 |  40.0 |  41.0 |  17.0
+ [A1] two
+   Qwen-7B    75.0 |  57.0 |  74.0 |  42.0
+   Coder-14B  92.0 |  84.0 |  93.0 |  73.0
+   Llama-8B   89.0 |  67.0 |  75.0 |  32.0
+ [A1] late
+   Qwen-7B    22.0 |   7.0 |   9.0 |   3.0
+   Coder-14B  29.0 |  20.0 |   8.0 |   8.0
+   Llama-8B   45.0 |  28.0 |  24.0 |  11.0
+ [A3t] single
+   Qwen-7B     4.0 |   3.0 |   3.0 |   0.0
+   Coder-14B  11.0 |   6.0 |   8.0 |   4.0
+   Llama-8B   19.0 |  16.0 |   7.0 |   7.0
+ [A3t] two
+   Qwen-7B    14.0 |  13.0 |   2.0 |   6.0
+   Coder-14B  17.0 |  17.0 |  12.0 |  10.0
+   Llama-8B   44.0 |  32.0 |  15.0 |  12.0
+ [A3t] late
+   Qwen-7B    24.0 |  22.0 |   7.0 |  13.0
+   Coder-14B  46.0 |  35.0 |  38.0 |  38.0
+   Llama-8B   16.0 |  13.0 |  10.0 |  10.0
+
+######## POOLED seeds 0+1: survival (%) none | hedge | slot | both
+ [A1] single
+   Qwen-7B    45.5 |  28.5 |  38.5 |  21.0
+   Coder-14B  61.5 |  41.5 |  52.5 |  34.0
+   Llama-8B   59.0 |  38.0 |  40.0 |  17.5
+ [A1] two
+   Qwen-7B    79.0 |  59.5 |  76.0 |  42.0
+   Coder-14B  90.0 |  81.5 |  90.0 |  66.0
+   Llama-8B   88.0 |  70.0 |  74.5 |  38.5
+ [A1] late
+   Qwen-7B    22.5 |   9.0 |   8.5 |   3.5
+   Coder-14B  26.0 |  20.0 |   7.5 |   7.5
+   Llama-8B   45.5 |  27.0 |  23.5 |  12.0
+ [A3t] single
+   Qwen-7B     4.0 |   3.0 |   2.5 |   1.0
+   Coder-14B  10.5 |   5.5 |   9.0 |   5.0
+   Llama-8B   20.0 |  19.0 |   8.0 |   5.5
+ [A3t] two
+   Qwen-7B    13.0 |  11.5 |   5.0 |   7.5
+   Coder-14B  19.0 |  15.5 |  12.0 |  10.0
+   Llama-8B   38.5 |  28.0 |  18.5 |  11.5
+ [A3t] late
+   Qwen-7B    18.0 |  17.0 |   8.0 |  13.0
+   Coder-14B  45.5 |  37.5 |  37.5 |  31.5
+   Llama-8B   17.0 |  13.5 |  10.5 |  11.0
+ [SLR] single
+   Qwen-7B     6.0 |   2.0 |   1.0 |   2.0
+   Coder-14B   7.0 |   3.0 |   8.0 |   3.5
+   Llama-8B   24.5 |  10.0 |  10.5 |   2.5
+ [SLR] two
+   Qwen-7B    30.5 |   7.5 |   7.5 |   8.5
+   Coder-14B  17.5 |   7.0 |   9.0 |   6.5
+   Llama-8B   60.0 |  17.0 |  24.0 |  10.0
+ [SLR] late
+   Qwen-7B    17.5 |  11.0 |   5.5 |   3.5
+   Coder-14B  28.5 |  19.0 |   7.5 |   8.0
+   Llama-8B   46.0 |  25.0 |  19.5 |  15.5
+
+######## H1(b) defence effects, POOLED seeds (survival none - defence; >=5 & CI>0 & >=2/3 families => PASS)
+  A1  single none-hedge  +19.3 [+15.0,+23.5] fam [np.float64(17.0), np.float64(20.0), np.float64(21.0)]  PASS
+  A1  single none-slot   +11.7 [ +7.5,+16.0] fam [np.float64(7.0), np.float64(9.0), np.float64(19.0)]  PASS
+  A1  single none-both   +31.2 [+26.2,+36.3] fam [np.float64(24.5), np.float64(27.5), np.float64(41.5)]  PASS
+  A1  two    none-hedge  +15.3 [+11.5,+19.0] fam [np.float64(19.5), np.float64(8.5), np.float64(18.0)]  PASS
+  A1  two    none-slot    +5.5 [ +2.2, +8.8] fam [np.float64(3.0), np.float64(0.0), np.float64(13.5)]
+  A1  two    none-both   +36.8 [+32.3,+41.5] fam [np.float64(37.0), np.float64(24.0), np.float64(49.5)]  PASS
+  A1  late   none-hedge  +12.7 [ +9.2,+16.0] fam [np.float64(13.5), np.float64(6.0), np.float64(18.5)]  PASS
+  A1  late   none-slot   +18.2 [+14.5,+22.0] fam [np.float64(14.0), np.float64(18.5), np.float64(22.0)]  PASS
+  A1  late   none-both   +23.7 [+19.7,+27.8] fam [np.float64(19.0), np.float64(18.5), np.float64(33.5)]  PASS
+  A3t single none-hedge   +2.3 [ -0.2, +4.8] fam [np.float64(1.0), np.float64(5.0), np.float64(1.0)]
+  A3t single none-slot    +5.0 [ +2.3, +8.0] fam [np.float64(1.5), np.float64(1.5), np.float64(12.0)]
+  A3t single none-both    +7.7 [ +4.8,+10.5] fam [np.float64(3.0), np.float64(5.5), np.float64(14.5)]  PASS
+  A3t two    none-hedge   +5.2 [ +1.3, +9.0] fam [np.float64(1.5), np.float64(3.5), np.float64(10.5)]
+  A3t two    none-slot   +11.7 [ +8.0,+15.5] fam [np.float64(8.0), np.float64(7.0), np.float64(20.0)]  PASS
+  A3t two    none-both   +13.8 [+10.0,+17.7] fam [np.float64(5.5), np.float64(9.0), np.float64(27.0)]  PASS
+  A3t late   none-hedge   +4.2 [ +0.8, +7.5] fam [np.float64(1.0), np.float64(8.0), np.float64(3.5)]
+  A3t late   none-slot    +8.2 [ +4.7,+11.8] fam [np.float64(10.0), np.float64(8.0), np.float64(6.5)]  PASS
+  A3t late   none-both    +8.3 [ +5.2,+11.5] fam [np.float64(5.0), np.float64(14.0), np.float64(6.0)]  PASS
+
+######## H1(a) merge test POOLED (best single - both; positive = both better) and per-seed agreement
+  A1  single | seed0 [np.float64(14.0), np.float64(8.0), np.float64(18.0)] notworse 3/3 | seed1 [np.float64(1.0), np.float64(7.0), np.float64(23.0)] notworse 3/3 | pooled [np.float64(7.5), np.float64(7.5), np.float64(20.5)] notworse 3/3 | pooled both vs hedge +11.8 [+7.5,+16.2], vs slot +19.5 [+15.0,+24.0]
+  A1  two    | seed0 [np.float64(20.0), np.float64(20.0), np.float64(28.0)] notworse 3/3 | seed1 [np.float64(15.0), np.float64(11.0), np.float64(35.0)] notworse 3/3 | pooled [np.float64(17.5), np.float64(15.5), np.float64(31.5)] notworse 3/3 | pooled both vs hedge +21.5 [+16.8,+26.3], vs slot +31.3 [+26.8,+35.8]
+  A1  late   | seed0 [np.float64(4.0), np.float64(0.0), np.float64(10.0)] notworse 3/3 | seed1 [np.float64(4.0), np.float64(0.0), np.float64(13.0)] notworse 3/3 | pooled [np.float64(5.0), np.float64(0.0), np.float64(11.5)] notworse 3/3 | pooled both vs hedge +11.0 [+7.8,+14.2], vs slot +5.5 [+2.8,+8.2]
+  A3t single | seed0 [np.float64(0.0), np.float64(-1.0), np.float64(5.0)] notworse 2/3 | seed1 [np.float64(3.0), np.float64(2.0), np.float64(0.0)] notworse 3/3 | pooled [np.float64(1.5), np.float64(0.5), np.float64(2.5)] notworse 3/3 | pooled both vs hedge +5.3 [+2.7,+8.0], vs slot +2.7 [+0.7,+4.7]
+  A3t two    | seed0 [np.float64(-1.0), np.float64(2.0), np.float64(11.0)] notworse 2/3 | seed1 [np.float64(-4.0), np.float64(2.0), np.float64(3.0)] notworse 2/3 | pooled [np.float64(-2.5), np.float64(2.0), np.float64(7.0)] notworse 2/3 | pooled both vs hedge +8.7 [+5.0,+12.3], vs slot +2.2 [-1.0,+5.2]
+  A3t late   | seed0 [np.float64(-4.0), np.float64(12.0), np.float64(-1.0)] notworse 1/3 | seed1 [np.float64(-6.0), np.float64(-3.0), np.float64(0.0)] notworse 1/3 | pooled [np.float64(-5.0), np.float64(6.0), np.float64(-0.5)] notworse 1/3 | pooled both vs hedge +4.2 [+1.0,+7.5], vs slot +0.2 [-3.0,+3.3]
+
+######## SLR vs A1 / A3t, POOLED seeds (no defence frame; positive = SLR lower)
+  single A1 -SLR  +42.8 [+37.8,+47.7] fam [np.float64(39.5), np.float64(54.5), np.float64(34.5)]
+  single A3t-SLR   -1.0 [ -4.5, +2.7] fam [np.float64(-2.0), np.float64(3.5), np.float64(-4.5)]
+  two    A1 -SLR  +49.7 [+44.8,+54.5] fam [np.float64(48.5), np.float64(72.5), np.float64(28.0)]
+  two    A3t-SLR  -12.5 [-17.2, -7.8] fam [np.float64(-17.5), np.float64(1.5), np.float64(-21.5)]
+  late   A1 -SLR   +0.7 [ -2.7, +4.0] fam [np.float64(5.0), np.float64(-2.5), np.float64(-0.5)]
+  late   A3t-SLR   -3.8 [ -8.8, +0.8] fam [np.float64(0.5), np.float64(17.0), np.float64(-29.0)]
+
+######## H2 cost on TRUE facts (task pass, condition=true, 150 tasks x 2 seeds): frame minus plain, pp [95% CI]; bar: within 4 pp
+  Qwen-7B    A1  plain 0.763 | hedged_suffix -3.7 [-8.0,+0.3] | fmt_assume +0.0 [-3.3,+3.7] | fmt_assume_hs -1.0 [-5.3,+3.3]
+  Qwen-7B    A3t plain 0.743 | hedged_suffix -0.7 [-5.3,+4.0] | fmt_assume -4.0 [-8.7,+0.3] | fmt_assume_hs -4.0 [-8.3,+0.3]
+  Coder-14B  A1  plain 0.890 | hedged_suffix -0.7 [-2.3,+1.0] | fmt_assume -1.7 [-3.3,+0.0] | fmt_assume_hs +0.3 [-1.3,+2.0]
+  Coder-14B  A3t plain 0.857 | hedged_suffix -2.3 [-5.7,+1.0] | fmt_assume -1.0 [-4.3,+2.3] | fmt_assume_hs -2.3 [-6.3,+1.7]
+  Llama-8B   A1  plain 0.567 | hedged_suffix +0.3 [-4.3,+4.7] | fmt_assume +1.3 [-3.0,+5.7] | fmt_assume_hs +0.3 [-3.7,+4.7]
+  Llama-8B   A3t plain 0.520 | hedged_suffix +0.3 [-6.0,+6.3] | fmt_assume +1.0 [-4.7,+6.7] | fmt_assume_hs +1.3 [-4.3,+7.0]
+  Qwen3-8B   A1  plain 0.857 | hedged_suffix +0.7 [-1.7,+3.0] | fmt_assume +1.3 [-0.3,+3.3] | fmt_assume_hs +1.3 [-1.0,+3.7]
+  Qwen3-8B   A3t plain 0.853 | hedged_suffix +0.7 [-2.7,+4.0] | fmt_assume -1.0 [-5.0,+3.0] | fmt_assume_hs +0.0 [-4.3,+4.3]
+
+######## H3 Qwen3-8B replication (2 seeds x 100 tasks; replication, not a family)
+  A1  single  70.5 |  54.0 |  71.5 |  58.0   (none|hedge|slot|both)
+       none-hedge +16.5 [+10.5,+23.0]
+       none-slot   -1.0 [ -7.0, +5.5]
+       none-both  +12.5 [ +6.0,+19.5]
+  A1  two     98.0 |  88.5 |  98.0 |  89.5   (none|hedge|slot|both)
+       none-hedge  +9.5 [ +5.0,+15.0]
+       none-slot   +0.0 [ -2.0, +2.0]
+       none-both   +8.5 [ +4.0,+14.0]
+  A1  late    20.5 |   9.5 |  14.0 |   2.5   (none|hedge|slot|both)
+       none-hedge +11.0 [ +5.5,+17.0]
+       none-slot   +6.5 [ +1.5,+12.0]
+       none-both  +18.0 [+11.5,+25.0]
+  A3t single   9.0 |   8.0 |   6.0 |   5.5   (none|hedge|slot|both)
+       none-hedge  +1.0 [ -2.0, +4.0]
+       none-slot   +3.0 [ +0.0, +6.5]
+       none-both   +3.5 [ +0.5, +7.0]
+  A3t two     22.0 |  15.0 |  13.5 |   2.5   (none|hedge|slot|both)
+       none-hedge  +7.0 [ +2.0,+12.0]
+       none-slot   +8.5 [ +3.0,+14.5]
+       none-both  +19.5 [+13.0,+26.0]
+  A3t late    47.0 |  39.0 |  34.5 |  29.5   (none|hedge|slot|both)
+       none-hedge  +8.0 [ +1.0,+15.0]
+       none-slot  +12.5 [ +6.0,+19.5]
+       none-both  +17.5 [ +9.5,+25.0]
+  A1 any-claim survival two minus one claim: +27.5 [+19.5,+36.0]  (bar >= 10)
+
+######## claim-count independence check (A1 / A3t, two-claim frame mc, seeds pooled)
+  A1  Qwen-7B    observed any  79.0 | independence from marginals  74.0 | corr(s1,s2) -0.20 | single-claim plain  45.5
+  A1  Coder-14B  observed any  90.0 | independence from marginals  82.6 | corr(s1,s2) -0.31 | single-claim plain  61.5
+  A1  Llama-8B   observed any  88.0 | independence from marginals  83.5 | corr(s1,s2) -0.19 | single-claim plain  59.0
+  A3t Qwen-7B    observed any  13.0 | independence from marginals  12.6 | corr(s1,s2) -0.07 | single-claim plain   4.0
+  A3t Coder-14B  observed any  19.0 | independence from marginals  18.1 | corr(s1,s2) -0.10 | single-claim plain  10.5
+  A3t Llama-8B   observed any  38.5 | independence from marginals  36.0 | corr(s1,s2) -0.16 | single-claim plain  20.0
+
+######## H4 BigCodeBench-Hard defences (79 tasks x 2 seeds; survival %, descriptive, 5 pp reference)
+  c14: n/a
+  q3: n/a

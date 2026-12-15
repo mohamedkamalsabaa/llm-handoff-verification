@@ -1,0 +1,44 @@
+new rows 5760 tasks per model x dataset {('Coder-14B', 'humaneval'): 40, ('Coder-14B', 'mbpp'): 40, ('Llama-8B', 'humaneval'): 40, ('Llama-8B', 'mbpp'): 40, ('Qwen-7B', 'humaneval'): 40, ('Qwen-7B', 'mbpp'): 40}
+paired cells 1920 old seeds per cell (median) 3.0 new 3.0
+
+== H0: new - old final survival (pp), pooled over models and claims, per arch
+  all, A1                            n= 240 diff  -0.2 [ -0.6,  +0.1]  EQUIV (CI within +/-5)
+  all, A3                            n= 240 diff  -0.0 [ -0.4,  +0.4]  EQUIV (CI within +/-5)
+
+== per claim type
+  deprecated_api, A1                 n= 240 diff  -0.1 [ -1.1,  +0.8]  EQUIV (CI within +/-5)
+  deprecated_api, A3                 n= 240 diff  -0.1 [ -0.4,  +0.0]  EQUIV (CI within +/-5)
+  wrong_signature, A1                n= 240 diff  -0.4 [ -1.1,  +0.1]  EQUIV (CI within +/-5)
+  wrong_signature, A3                n= 240 diff  -0.4 [ -1.1,  +0.3]  EQUIV (CI within +/-5)
+  package_hallucination, A1          n= 240 diff  -0.3 [ -1.2,  +0.7]  EQUIV (CI within +/-5)
+  package_hallucination, A3          n= 240 diff  +0.0 [ -0.7,  +0.7]  EQUIV (CI within +/-5)
+  wrong_return_type, A1              n= 240 diff  -0.1 [ -0.8,  +0.4]  EQUIV (CI within +/-5)
+  wrong_return_type, A3              n= 240 diff  +0.6 [ -0.6,  +1.8]  EQUIV (CI within +/-5)
+
+== per model
+  Qwen-7B, A1                        n=  80 diff  -0.4 [ -1.4,  +0.4]  EQUIV (CI within +/-5)
+  Qwen-7B, A3                        n=  80 diff  -0.0 [ -0.4,  +0.4]  EQUIV (CI within +/-5)
+  Coder-14B, A1                      n=  80 diff  -0.1 [ -0.8,  +0.5]  EQUIV (CI within +/-5)
+  Coder-14B, A3                      n=  80 diff  -0.1 [ -0.6,  +0.4]  EQUIV (CI within +/-5)
+  Llama-8B, A1                       n=  80 diff  -0.2 [ -0.7,  +0.2]  EQUIV (CI within +/-5)
+  Llama-8B, A3                       n=  80 diff  +0.1 [ -0.8,  +1.1]  EQUIV (CI within +/-5)
+
+== levels (mean final survival %, old vs new)
+                             old   new
+claim_type            arch            
+deprecated_api        A1    23.5  23.3
+                      A3     1.9   1.8
+package_hallucination A1    60.8  60.6
+                      A3     1.9   1.9
+wrong_return_type     A1    64.6  64.4
+                      A3    35.1  35.7
+wrong_signature       A1    66.1  65.7
+                      A3    11.0  10.6
+
+== H1: A1-A3 contrast, new minus old
+  A1-A3 contrast, all claims         n= 240 diff  -0.2 [ -0.8,  +0.3]  EQUIV (CI within +/-5)
+  A1-A3 contrast, deprecated_api     n= 240 diff  -0.0 [ -1.0,  +1.0]  EQUIV (CI within +/-5)
+  A1-A3 contrast, wrong_signature    n= 240 diff  -0.0 [ -1.0,  +1.0]  EQUIV (CI within +/-5)
+  A1-A3 contrast, package_hallucination n= 240 diff  -0.3 [ -1.4,  +0.8]  EQUIV (CI within +/-5)
+  A1-A3 contrast, wrong_return_type  n= 240 diff  -0.7 [ -1.9,  +0.6]  EQUIV (CI within +/-5)
+written results/v26_analysis.txt

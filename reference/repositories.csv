@@ -1,0 +1,12 @@
+repo,task_id
+astropy/astropy,8
+django/django,45
+matplotlib/matplotlib,10
+mwaskom/seaborn,1
+psf/requests,4
+pydata/xarray,8
+pylint-dev/pylint,3
+pytest-dev/pytest,8
+scikit-learn/scikit-learn,10
+sphinx-doc/sphinx,12
+sympy/sympy,20

@@ -1,0 +1,24 @@
+study,dataset,models,tasks_per_model,seeds,claim_types,archs,conds,runs
+v18 BCB-Hard,bcb,3,79,2,5,"A1,A2,A3,A4",inject,9480
+v21 GGUF (first 100 HE),humaneval,4,100,1,4,"A1,A3t",inject,9600
+v22 GGUF seed 2 (first 100 HE),humaneval,4,100,1,4,"A1,A3t",inject,9600
+v23 post-check (first 150),humaneval,3,75,3,3,"A2,A3",inject,4050
+v23 post-check (first 150),mbpp,3,75,3,3,"A2,A3",inject,4050
+v24 A (new tasks),humaneval,3,77,3,7,"A1,A2,A3,A4",inject,19404
+v24 A (new tasks),mbpp,3,299,3,7,"A1,A2,A3,A4",inject,75348
+v24 C1 A6 (new MBPP),mbpp,3,234,3,2,"A1,A3,A4,A6","clean,inject",16848
+v24 C2 hedging (new MBPP),mbpp,3,235,2,4,"A1,A2,A3","clean,inject",12690
+v24 F post-check (new tasks),humaneval,3,77,3,3,"A2,A3",inject,4158
+v24 F post-check (new tasks),mbpp,3,299,3,3,"A2,A3",inject,16146
+v24 B GGUF (new tasks),humaneval,4,53,2,4,"A1,A3t",inject,10176
+v24 B GGUF (new tasks),mbpp,4,47,2,4,"A1,A3t",inject,9024
+v8 C1 A6 (first 150),humaneval,3,150,3,2,"A1,A3,A4,A6","clean,inject",10800
+v8 C1 A6 (first 150),mbpp,3,150,3,2,"A1,A3,A4,A6","clean,inject",10800
+v8 C2 hedging (first 150),humaneval,3,150,2,4,"A1,A2,A3","clean,inject",8100
+v8 C2 hedging (first 150),mbpp,3,150,2,4,"A1,A2,A3","clean,inject",8100
+v16 balanced (first 75+75),humaneval,3,75,3,7,"A1,A2,A3,A4",inject,18900
+v16 balanced (first 75+75),mbpp,3,75,3,7,"A1,A2,A3,A4",inject,18900
+kit CE ClassEval,classeval,3,79,3,3,"A1,A2,A3,A4","clean,inject",11376
+kit SWE (selected),swe,3,129,2,3,"A1,A2,A3,A4","clean,inject",12384
+v29 P (hidden),HumanEval+MBPP,3,150,1,3,"A1,A1s,A2",inject,4050
+v29 S (visible),HumanEval+MBPP,3,150,1,3,"A1,A2,A3",inject,4050

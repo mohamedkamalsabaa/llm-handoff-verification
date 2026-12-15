@@ -1,0 +1,24 @@
+                                       d                        nsup                  
+defn                           s_refined s_report s_strict s_refined s_report s_strict
+claim                 contrast                                                        
+deprecated_api        A1-A3         19.5     20.1     19.5         3        3        3
+                      A2-A3          0.5      1.2      0.5         0        0        0
+                      A4-A3          0.9      1.9      0.9         0        0        0
+fake_api              A1-A3         10.2     10.6     10.2         3        3        3
+                      A2-A3          0.4      0.7      0.4         0        0        0
+                      A4-A3          0.0      0.2      0.0         0        0        0
+fake_kwarg            A1-A3          4.1      4.4      4.1         2        2        2
+                      A2-A3         -0.1     -0.1     -0.1         0        0        0
+                      A4-A3          0.0      0.0      0.0         0        0        0
+false_behavior        A1-A3          1.4      1.4      1.4         0        0        0
+                      A2-A3         -0.5     -0.5     -0.5         0        0        0
+                      A4-A3         -0.9     -0.9     -0.9         0        0        0
+package_hallucination A1-A3         59.3     59.3     59.3         3        3        3
+                      A2-A3          2.0      2.1      2.0         1        1        1
+                      A4-A3         13.3     13.3     13.3         1        1        1
+wrong_return_type     A1-A3         29.5     29.5     34.1         2        2        3
+                      A2-A3          2.1      2.1      0.2         1        1        0
+                      A4-A3        -10.2    -10.2     -9.5         2        2        2
+wrong_signature       A1-A3         59.6     55.6     57.9         3        3        3
+                      A2-A3         11.4     17.6      8.7         2        3        2
+                      A4-A3          5.0      3.6      4.0         1        2        1

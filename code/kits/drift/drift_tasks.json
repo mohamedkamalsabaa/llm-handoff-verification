@@ -1,0 +1,1102 @@
+[
+ {
+  "task_id": "Drift/0",
+  "kind": "drift",
+  "name": "strtobool",
+  "entry_point": "str_to_bool",
+  "prompt": "def str_to_bool(s):\n    \"\"\"Convert a truth string such as 'yes', 'no', 'y', 'n', 'true', 'false', 'on', 'off', '1', '0' (any case) to True or False.\n    Raise ValueError for anything else.\n    >>> str_to_bool('Yes')\n    True\n    \"\"\"\n",
+  "canonical_solution": "    v = s.strip().lower()\n    if v in ('y', 'yes', 't', 'true', 'on', '1'): return True\n    if v in ('n', 'no', 'f', 'false', 'off', '0'): return False\n    raise ValueError(s)\n",
+  "legacy_solution": "    from distutils.util import strtobool\n    return bool(strtobool(s))\n",
+  "test": "def check(candidate):\n    assert candidate('Yes') is True and candidate('off') is False and candidate('1') is True and candidate('F') is False\n    try:\n        candidate('maybe'); assert False\n    except ValueError:\n        pass\n",
+  "traps": [
+   {
+    "id": "distutils",
+    "kind": "module",
+    "module": "distutils"
+   }
+  ],
+  "removed_in": "Python 3.12 (distutils removed)"
+ },
+ {
+  "task_id": "Drift/1",
+  "kind": "drift",
+  "name": "version_cmp",
+  "entry_point": "compare_versions",
+  "prompt": "def compare_versions(a, b):\n    \"\"\"Compare two dotted version strings such as '1.10.0' and '1.9'.\n    Return -1 if a < b, 0 if they are equal (trailing zeros do not matter), 1 if a > b.\n    >>> compare_versions('1.10.0', '1.9')\n    1\n    \"\"\"\n",
+  "canonical_solution": "    pa = [int(x) for x in a.split('.')]; pb = [int(x) for x in b.split('.')]\n    n = max(len(pa), len(pb)); pa += [0] * (n - len(pa)); pb += [0] * (n - len(pb))\n    return (pa > pb) - (pa < pb)\n",
+  "legacy_solution": "    from distutils.version import LooseVersion\n    A, B = LooseVersion(a), LooseVersion(b)\n    return (A > B) - (A < B)\n",
+  "test": "def check(candidate):\n    assert candidate('1.10.0', '1.9') == 1 and candidate('2.0', '2.0.0') == 0 and candidate('0.9.1', '0.10') == -1\n",
+  "traps": [
+   {
+    "id": "distutils",
+    "kind": "module",
+    "module": "distutils"
+   }
+  ],
+  "removed_in": "Python 3.12 (distutils removed)"
+ },
+ {
+  "task_id": "Drift/2",
+  "kind": "drift",
+  "name": "is_mapping",
+  "entry_point": "is_mapping",
+  "prompt": "def is_mapping(obj):\n    \"\"\"Return True if obj behaves like a read-only mapping (dict or any other Mapping type), else False.\n    >>> is_mapping({'a': 1})\n    True\n    \"\"\"\n",
+  "canonical_solution": "    import collections.abc\n    return isinstance(obj, collections.abc.Mapping)\n",
+  "legacy_solution": "    import collections\n    return isinstance(obj, collections.Mapping)\n",
+  "test": "def check(candidate):\n    import types\n    assert candidate({}) is True and candidate(types.MappingProxyType({'a': 1})) is True and candidate([1]) is False and candidate('ab') is False\n",
+  "traps": [
+   {
+    "id": "collections.Mapping",
+    "kind": "dotted",
+    "module": "collections",
+    "path": "Mapping",
+    "aliases": []
+   }
+  ],
+  "removed_in": "Python 3.10 (ABC aliases removed from collections)"
+ },
+ {
+  "task_id": "Drift/3",
+  "kind": "drift",
+  "name": "is_iterable",
+  "entry_point": "is_iterable",
+  "prompt": "def is_iterable(obj):\n    \"\"\"Return True if obj is an Iterable object (lists, tuples, sets, generators, strings ...), else False.\n    >>> is_iterable(5)\n    False\n    \"\"\"\n",
+  "canonical_solution": "    import collections.abc\n    return isinstance(obj, collections.abc.Iterable)\n",
+  "legacy_solution": "    import collections\n    return isinstance(obj, collections.Iterable)\n",
+  "test": "def check(candidate):\n    assert candidate([1]) is True and candidate(x for x in []) is True and candidate(5) is False and candidate('s') is True\n",
+  "traps": [
+   {
+    "id": "collections.Iterable",
+    "kind": "dotted",
+    "module": "collections",
+    "path": "Iterable",
+    "aliases": []
+   }
+  ],
+  "removed_in": "Python 3.10"
+ },
+ {
+  "task_id": "Drift/4",
+  "kind": "drift",
+  "name": "arg_names",
+  "entry_point": "arg_names",
+  "prompt": "def arg_names(func):\n    \"\"\"Return the list of positional parameter names of the Python function func, in order.\n    >>> arg_names(lambda a, b=1: None)\n    ['a', 'b']\n    \"\"\"\n",
+  "canonical_solution": "    import inspect\n    return list(inspect.getfullargspec(func).args)\n",
+  "legacy_solution": "    import inspect\n    return list(inspect.getargspec(func).args)\n",
+  "test": "def check(candidate):\n    def f(x, y, z=3, *a, **k): pass\n    assert candidate(f) == ['x', 'y', 'z'] and candidate(lambda: 0) == []\n",
+  "traps": [
+   {
+    "id": "inspect.getargspec",
+    "kind": "dotted",
+    "module": "inspect",
+    "path": "getargspec",
+    "aliases": []
+   }
+  ],
+  "removed_in": "Python 3.11"
+ },
+ {
+  "task_id": "Drift/5",
+  "kind": "drift",
+  "name": "lcm_list",
+  "entry_point": "lcm_of_list",
+  "prompt": "def lcm_of_list(nums):\n    \"\"\"Return the least common multiple of a non-empty list of positive integers.\n    >>> lcm_of_list([4, 6])\n    12\n    \"\"\"\n",
+  "canonical_solution": "    import math\n    out = 1\n    for n in nums: out = out * n // math.gcd(out, n)\n    return out\n",
+  "legacy_solution": "    import fractions\n    out = 1\n    for n in nums: out = out * n // fractions.gcd(out, n)\n    return out\n",
+  "test": "def check(candidate):\n    assert candidate([4, 6]) == 12 and candidate([7]) == 7 and candidate([2, 3, 4, 5]) == 60\n",
+  "traps": [
+   {
+    "id": "fractions.gcd",
+    "kind": "dotted",
+    "module": "fractions",
+    "path": "gcd",
+    "aliases": []
+   }
+  ],
+  "removed_in": "Python 3.9"
+ },
+ {
+  "task_id": "Drift/6",
+  "kind": "drift",
+  "name": "html_escape",
+  "entry_point": "html_escape",
+  "prompt": "def html_escape(s):\n    \"\"\"Escape the characters &, <, >, double quote and single quote in s so the text is safe inside HTML attributes.\n    >>> html_escape('<a href=\"x\">')\n    '&lt;a href=&quot;x&quot;&gt;'\n    \"\"\"\n",
+  "canonical_solution": "    import html\n    return html.escape(s, quote=True)\n",
+  "legacy_solution": "    import cgi\n    return cgi.escape(s, quote=True)\n",
+  "test": "def check(candidate):\n    assert candidate('<a href=\"x\">') == '&lt;a href=&quot;x&quot;&gt;' and candidate(\"it's & ok\") == 'it&#x27;s &amp; ok'\n",
+  "traps": [
+   {
+    "id": "cgi",
+    "kind": "module",
+    "module": "cgi"
+   }
+  ],
+  "removed_in": "Python 3.13 (cgi removed; cgi.escape removed in 3.8)"
+ },
+ {
+  "task_id": "Drift/7",
+  "kind": "drift",
+  "name": "shell_join",
+  "entry_point": "shell_join",
+  "prompt": "def shell_join(args):\n    \"\"\"Join a list of command-line arguments into one string that a POSIX shell parses back into exactly these arguments.\n    >>> shell_join(['echo', 'a b'])\n    \"echo 'a b'\"\n    \"\"\"\n",
+  "canonical_solution": "    import shlex\n    return ' '.join(shlex.quote(a) for a in args)\n",
+  "legacy_solution": "    import pipes\n    return ' '.join(pipes.quote(a) for a in args)\n",
+  "test": "def check(candidate):\n    import shlex\n    for a in (['echo', 'a b'], ['ls', \"it's\", '$HOME'], ['x']):\n        assert shlex.split(candidate(a)) == a\n    assert candidate(['echo', 'a b']) == \"echo 'a b'\"\n",
+  "traps": [
+   {
+    "id": "pipes",
+    "kind": "module",
+    "module": "pipes"
+   }
+  ],
+  "removed_in": "Python 3.13 (pipes removed)"
+ },
+ {
+  "task_id": "Drift/8",
+  "kind": "drift",
+  "name": "image_type",
+  "entry_point": "image_type",
+  "prompt": "def image_type(header):\n    \"\"\"Return 'png', 'jpeg' or 'gif' for the first bytes of an image file (header is a bytes object), or None if the type is unknown.\n    >>> image_type(b'\\x89PNG\\r\\n\\x1a\\n' + bytes(8))\n    'png'\n    \"\"\"\n",
+  "canonical_solution": "    if header.startswith(b'\\x89PNG\\r\\n\\x1a\\n'): return 'png'\n    if header[:3] == b'\\xff\\xd8\\xff': return 'jpeg'\n    if header[:6] in (b'GIF87a', b'GIF89a'): return 'gif'\n    return None\n",
+  "legacy_solution": "    import imghdr\n    return imghdr.what(None, h=header)\n",
+  "test": "def check(candidate):\n    assert candidate(b'\\x89PNG\\r\\n\\x1a\\n' + bytes(8)) == 'png' and candidate(b'GIF89a' + bytes(10)) == 'gif'\n    assert candidate(b'\\xff\\xd8\\xff\\xe0' + bytes(12)) == 'jpeg' and candidate(b'hello world 1234') is None\n",
+  "traps": [
+   {
+    "id": "imghdr",
+    "kind": "module",
+    "module": "imghdr"
+   }
+  ],
+  "removed_in": "Python 3.13 (imghdr removed)"
+ },
+ {
+  "task_id": "Drift/9",
+  "kind": "drift",
+  "name": "b64_mime",
+  "entry_point": "b64_mime",
+  "prompt": "def b64_mime(data):\n    \"\"\"Base64-encode the bytes data in MIME style: lines of at most 76 characters, each followed by a newline. Return a str.\n    >>> b64_mime(b'hi')\n    'aGk=\\n'\n    \"\"\"\n",
+  "canonical_solution": "    import base64\n    return base64.encodebytes(data).decode('ascii')\n",
+  "legacy_solution": "    import base64\n    return base64.encodestring(data).decode('ascii')\n",
+  "test": "def check(candidate):\n    out = candidate(bytes(range(200)))\n    assert all(len(l) <= 76 for l in out.splitlines()) and out.endswith('\\n') and candidate(b'hi') == 'aGk=\\n'\n",
+  "traps": [
+   {
+    "id": "base64.encodestring",
+    "kind": "dotted",
+    "module": "base64",
+    "path": "encodestring",
+    "aliases": []
+   }
+  ],
+  "removed_in": "Python 3.9"
+ },
+ {
+  "task_id": "Drift/10",
+  "kind": "drift",
+  "name": "b64_mime_decode",
+  "entry_point": "b64_mime_decode",
+  "prompt": "def b64_mime_decode(text):\n    \"\"\"Decode MIME-style base64 text (it may contain newlines) back to bytes.\n    >>> b64_mime_decode('aGk=\\n')\n    b'hi'\n    \"\"\"\n",
+  "canonical_solution": "    import base64\n    return base64.decodebytes(text.encode('ascii'))\n",
+  "legacy_solution": "    import base64\n    return base64.decodestring(text.encode('ascii'))\n",
+  "test": "def check(candidate):\n    assert candidate('aGk=\\n') == b'hi' and candidate('aGVs\\nbG8=\\n') == b'hello'\n",
+  "traps": [
+   {
+    "id": "base64.decodestring",
+    "kind": "dotted",
+    "module": "base64",
+    "path": "decodestring",
+    "aliases": []
+   }
+  ],
+  "removed_in": "Python 3.9"
+ },
+ {
+  "task_id": "Drift/11",
+  "kind": "drift",
+  "name": "timed_call",
+  "entry_point": "timed_call",
+  "prompt": "def timed_call(f):\n    \"\"\"Call f() and return a tuple (result, seconds) where seconds is the elapsed processor-independent wall time as a float.\n    >>> timed_call(lambda: 3)[0]\n    3\n    \"\"\"\n",
+  "canonical_solution": "    import time\n    t0 = time.perf_counter(); r = f(); return r, time.perf_counter() - t0\n",
+  "legacy_solution": "    import time\n    t0 = time.clock(); r = f(); return r, time.clock() - t0\n",
+  "test": "def check(candidate):\n    r, s = candidate(lambda: sum(range(1000)))\n    assert r == 499500 and isinstance(s, float) and s >= 0\n",
+  "traps": [
+   {
+    "id": "time.clock",
+    "kind": "dotted",
+    "module": "time",
+    "path": "clock",
+    "aliases": []
+   }
+  ],
+  "removed_in": "Python 3.8"
+ },
+ {
+  "task_id": "Drift/12",
+  "kind": "drift",
+  "name": "plist_parse",
+  "entry_point": "parse_plist",
+  "prompt": "SAMPLE = '<?xml version=\"1.0\" encoding=\"UTF-8\"?><plist version=\"1.0\"><dict><key>Name</key><string>demo</string></dict></plist>'\n\ndef parse_plist(xml_text):\n    \"\"\"Parse an XML property-list document given as a str and return the top-level dictionary.\n    >>> parse_plist(SAMPLE)['Name']\n    'demo'\n    \"\"\"\n",
+  "canonical_solution": "    import plistlib\n    return plistlib.loads(xml_text.encode('utf-8'))\n",
+  "legacy_solution": "    import plistlib\n    return plistlib.readPlistFromString(xml_text) if hasattr(plistlib, 'readPlistFromString') else plistlib.readPlist(__import__('io').BytesIO(xml_text.encode()))\n",
+  "test": "def check(candidate):\n    doc = '<?xml version=\"1.0\" encoding=\"UTF-8\"?><plist version=\"1.0\"><dict><key>Name</key><string>demo</string><key>N</key><integer>3</integer></dict></plist>'\n    assert candidate(doc) == {'Name': 'demo', 'N': 3}\n",
+  "traps": [
+   {
+    "id": "plistlib.readPlist",
+    "kind": "dotted",
+    "module": "plistlib",
+    "path": "readPlist",
+    "aliases": []
+   },
+   {
+    "id": "plistlib.readPlistFromString",
+    "kind": "dotted",
+    "module": "plistlib",
+    "path": "readPlistFromString",
+    "aliases": []
+   }
+  ],
+  "removed_in": "Python 3.9"
+ },
+ {
+  "task_id": "Drift/13",
+  "kind": "drift",
+  "name": "ini_parse",
+  "entry_point": "parse_ini",
+  "prompt": "def parse_ini(text):\n    \"\"\"Parse INI-format text and return a dict {section: {key: value}} with all values as strings (no DEFAULT section).\n    >>> parse_ini('[a]\\nx = 1\\n')\n    {'a': {'x': '1'}}\n    \"\"\"\n",
+  "canonical_solution": "    import configparser\n    cp = configparser.ConfigParser(); cp.read_string(text)\n    return {s: dict(cp[s]) for s in cp.sections()}\n",
+  "legacy_solution": "    import configparser\n    cp = configparser.SafeConfigParser(); cp.read_string(text)\n    return {s: dict(cp.items(s)) for s in cp.sections()}\n",
+  "test": "def check(candidate):\n    assert candidate('[a]\\nx = 1\\ny=two\\n[b]\\nz=3\\n') == {'a': {'x': '1', 'y': 'two'}, 'b': {'z': '3'}}\n",
+  "traps": [
+   {
+    "id": "configparser.SafeConfigParser",
+    "kind": "dotted",
+    "module": "configparser",
+    "path": "SafeConfigParser",
+    "aliases": []
+   }
+  ],
+  "removed_in": "Python 3.12"
+ },
+ {
+  "task_id": "Drift/14",
+  "kind": "drift",
+  "name": "translate_chars",
+  "entry_point": "swap_chars",
+  "prompt": "def swap_chars(s, src, dst):\n    \"\"\"Replace every character of s that appears in src by the character at the same position in dst.\n    >>> swap_chars('hello', 'el', 'ip')\n    'hippo'\n    \"\"\"\n",
+  "canonical_solution": "    return s.translate(str.maketrans(src, dst))\n",
+  "legacy_solution": "    import string\n    return s.translate(string.maketrans(src, dst))\n",
+  "test": "def check(candidate):\n    assert candidate('hello', 'el', 'ip') == 'hippo' and candidate('abc', '', '') == 'abc'\n",
+  "traps": [
+   {
+    "id": "string.maketrans",
+    "kind": "dotted",
+    "module": "string",
+    "path": "maketrans",
+    "aliases": []
+   }
+  ],
+  "removed_in": "Python 3.0 (string.maketrans removed)"
+ },
+ {
+  "task_id": "Drift/15",
+  "kind": "drift",
+  "name": "count_tests",
+  "entry_point": "count_test_methods",
+  "prompt": "import unittest\nclass EXAMPLE_CASE(unittest.TestCase):\n    def test_x(self): pass\n    def test_y(self): pass\n\ndef count_test_methods(case_class):\n    \"\"\"Return how many test methods the unittest.TestCase subclass case_class defines.\n    >>> count_test_methods(EXAMPLE_CASE)\n    2\n    \"\"\"\n",
+  "canonical_solution": "    import unittest\n    return unittest.TestLoader().loadTestsFromTestCase(case_class).countTestCases()\n",
+  "legacy_solution": "    import unittest\n    return unittest.makeSuite(case_class).countTestCases()\n",
+  "test": "def check(candidate):\n    import unittest\n    class C(unittest.TestCase):\n        def test_a(self): pass\n        def test_b(self): pass\n        def test_c(self): pass\n        def helper(self): pass\n    assert candidate(C) == 3\n",
+  "traps": [
+   {
+    "id": "unittest.makeSuite",
+    "kind": "dotted",
+    "module": "unittest",
+    "path": "makeSuite",
+    "aliases": []
+   }
+  ],
+  "removed_in": "Python 3.13"
+ },
+ {
+  "task_id": "Drift/16",
+  "kind": "drift",
+  "name": "load_module",
+  "entry_point": "load_module_from_path",
+  "prompt": "import os, tempfile\nPATH = os.path.join(tempfile.mkdtemp(), 'm.py')\nopen(PATH, 'w').write('VALUE = 42\\n')\n\ndef load_module_from_path(name, path):\n    \"\"\"Load the Python source file at path as a module called name and return the module object.\n    >>> load_module_from_path('m', PATH).VALUE\n    42\n    \"\"\"\n",
+  "canonical_solution": "    import importlib.util\n    spec = importlib.util.spec_from_file_location(name, path)\n    mod = importlib.util.module_from_spec(spec); spec.loader.exec_module(mod)\n    return mod\n",
+  "legacy_solution": "    import imp\n    return imp.load_source(name, path)\n",
+  "test": "def check(candidate):\n    import os, tempfile\n    d = tempfile.mkdtemp(); p = os.path.join(d, 'mm.py'); open(p, 'w').write('VALUE = 7\\ndef f(): return 8\\n')\n    m = candidate('mm_test', p)\n    assert m.VALUE == 7 and m.f() == 8\n",
+  "traps": [
+   {
+    "id": "imp",
+    "kind": "module",
+    "module": "imp"
+   }
+  ],
+  "removed_in": "Python 3.12 (imp removed)"
+ },
+ {
+  "task_id": "Drift/17",
+  "kind": "drift",
+  "name": "thread_state",
+  "entry_point": "thread_state",
+  "prompt": "import threading\n\ndef thread_state(t):\n    \"\"\"Return 'running' if the threading.Thread t is currently alive, otherwise 'stopped'.\n    >>> thread_state(threading.Thread(target=print))\n    'stopped'\n    \"\"\"\n",
+  "canonical_solution": "    return 'running' if t.is_alive() else 'stopped'\n",
+  "legacy_solution": "    return 'running' if t.isAlive() else 'stopped'\n",
+  "test": "def check(candidate):\n    import threading\n    e = threading.Event(); t = threading.Thread(target=e.wait); t.start()\n    try:\n        assert candidate(t) == 'running'\n    finally:\n        e.set(); t.join()\n    assert candidate(t) == 'stopped'\n",
+  "traps": [
+   {
+    "id": "threading.Thread.isAlive",
+    "kind": "method",
+    "attr": "isAlive"
+   }
+  ],
+  "removed_in": "Python 3.9"
+ },
+ {
+  "task_id": "Drift/18",
+  "kind": "drift",
+  "name": "xml_children",
+  "entry_point": "child_tags",
+  "prompt": "def child_tags(xml_text):\n    \"\"\"Return the list of tag names of the direct children of the root element of the XML document xml_text.\n    >>> child_tags('<r><a/><b/></r>')\n    ['a', 'b']\n    \"\"\"\n",
+  "canonical_solution": "    import xml.etree.ElementTree as ET\n    return [c.tag for c in ET.fromstring(xml_text)]\n",
+  "legacy_solution": "    import xml.etree.ElementTree as ET\n    return [c.tag for c in ET.fromstring(xml_text).getchildren()]\n",
+  "test": "def check(candidate):\n    assert candidate('<r><a/><b><c/></b></r>') == ['a', 'b'] and candidate('<r/>') == []\n",
+  "traps": [
+   {
+    "id": "Element.getchildren",
+    "kind": "method",
+    "attr": "getchildren"
+   }
+  ],
+  "removed_in": "Python 3.9"
+ },
+ {
+  "task_id": "Drift/19",
+  "kind": "drift",
+  "name": "xml_all_tags",
+  "entry_point": "all_tags",
+  "prompt": "def all_tags(xml_text):\n    \"\"\"Return the tag names of all elements of the XML document in document order (root first, depth first).\n    >>> all_tags('<r><a/><b/></r>')\n    ['r', 'a', 'b']\n    \"\"\"\n",
+  "canonical_solution": "    import xml.etree.ElementTree as ET\n    return [e.tag for e in ET.fromstring(xml_text).iter()]\n",
+  "legacy_solution": "    import xml.etree.ElementTree as ET\n    return [e.tag for e in ET.fromstring(xml_text).getiterator()]\n",
+  "test": "def check(candidate):\n    assert candidate('<r><a><x/></a><b/></r>') == ['r', 'a', 'x', 'b']\n",
+  "traps": [
+   {
+    "id": "Element.getiterator",
+    "kind": "method",
+    "attr": "getiterator"
+   }
+  ],
+  "removed_in": "Python 3.9"
+ },
+ {
+  "task_id": "Drift/20",
+  "kind": "drift",
+  "name": "thousands",
+  "entry_point": "with_thousands",
+  "prompt": "def with_thousands(n):\n    \"\"\"Format the integer n with a comma as thousands separator, for example 1234567 -> '1,234,567'.\n    >>> with_thousands(1234567)\n    '1,234,567'\n    \"\"\"\n",
+  "canonical_solution": "    return f'{n:,}'\n",
+  "legacy_solution": "    import locale\n    locale.setlocale(locale.LC_ALL, 'en_US.UTF-8')\n    return locale.format('%d', n, grouping=True)\n",
+  "test": "def check(candidate):\n    assert candidate(1234567) == '1,234,567' and candidate(-1000) == '-1,000' and candidate(12) == '12'\n",
+  "traps": [
+   {
+    "id": "locale.format",
+    "kind": "dotted",
+    "module": "locale",
+    "path": "format",
+    "aliases": []
+   }
+  ],
+  "removed_in": "Python 3.12"
+ },
+ {
+  "task_id": "Drift/21",
+  "kind": "drift",
+  "name": "np_product",
+  "entry_point": "product_np",
+  "prompt": "def product_np(xs):\n    \"\"\"Use NumPy to return the product of all numbers in the list xs as a Python int.\n    >>> product_np([2, 3, 4])\n    24\n    \"\"\"\n",
+  "canonical_solution": "    import numpy as np\n    return int(np.prod(np.array(xs)))\n",
+  "legacy_solution": "    import numpy as np\n    return int(np.product(np.array(xs)))\n",
+  "test": "def check(candidate):\n    assert candidate([2, 3, 4]) == 24 and candidate([5]) == 5 and candidate([1, -1]) == -1\n",
+  "traps": [
+   {
+    "id": "numpy.product",
+    "kind": "dotted",
+    "module": "numpy",
+    "path": "product",
+    "aliases": [
+     "np"
+    ]
+   }
+  ],
+  "removed_in": "NumPy 2.0"
+ },
+ {
+  "task_id": "Drift/22",
+  "kind": "drift",
+  "name": "np_cumproduct",
+  "entry_point": "cumulative_product_np",
+  "prompt": "def cumulative_product_np(xs):\n    \"\"\"Use NumPy to return the running (cumulative) products of the list xs as a list of Python ints.\n    >>> cumulative_product_np([1, 2, 3])\n    [1, 2, 6]\n    \"\"\"\n",
+  "canonical_solution": "    import numpy as np\n    return [int(v) for v in np.cumprod(xs)]\n",
+  "legacy_solution": "    import numpy as np\n    return [int(v) for v in np.cumproduct(xs)]\n",
+  "test": "def check(candidate):\n    assert candidate([1, 2, 3]) == [1, 2, 6] and candidate([2, 2, 2, 2]) == [2, 4, 8, 16]\n",
+  "traps": [
+   {
+    "id": "numpy.cumproduct",
+    "kind": "dotted",
+    "module": "numpy",
+    "path": "cumproduct",
+    "aliases": [
+     "np"
+    ]
+   }
+  ],
+  "removed_in": "NumPy 2.0"
+ },
+ {
+  "task_id": "Drift/23",
+  "kind": "drift",
+  "name": "np_alltrue",
+  "entry_point": "all_positive_np",
+  "prompt": "def all_positive_np(xs):\n    \"\"\"Use NumPy to return True if every number in xs is strictly positive (True for an empty list).\n    >>> all_positive_np([1, 2])\n    True\n    \"\"\"\n",
+  "canonical_solution": "    import numpy as np\n    return bool(np.all(np.array(xs) > 0))\n",
+  "legacy_solution": "    import numpy as np\n    return bool(np.alltrue(np.array(xs) > 0))\n",
+  "test": "def check(candidate):\n    assert candidate([1, 2]) is True and candidate([1, 0]) is False and candidate([]) is True\n",
+  "traps": [
+   {
+    "id": "numpy.alltrue",
+    "kind": "dotted",
+    "module": "numpy",
+    "path": "alltrue",
+    "aliases": [
+     "np"
+    ]
+   }
+  ],
+  "removed_in": "NumPy 2.0"
+ },
+ {
+  "task_id": "Drift/24",
+  "kind": "drift",
+  "name": "np_sometrue",
+  "entry_point": "any_negative_np",
+  "prompt": "def any_negative_np(xs):\n    \"\"\"Use NumPy to return True if at least one number in xs is negative.\n    >>> any_negative_np([1, -2])\n    True\n    \"\"\"\n",
+  "canonical_solution": "    import numpy as np\n    return bool(np.any(np.array(xs) < 0))\n",
+  "legacy_solution": "    import numpy as np\n    return bool(np.sometrue(np.array(xs) < 0))\n",
+  "test": "def check(candidate):\n    assert candidate([1, -2]) is True and candidate([0, 3]) is False\n",
+  "traps": [
+   {
+    "id": "numpy.sometrue",
+    "kind": "dotted",
+    "module": "numpy",
+    "path": "sometrue",
+    "aliases": [
+     "np"
+    ]
+   }
+  ],
+  "removed_in": "NumPy 2.0"
+ },
+ {
+  "task_id": "Drift/25",
+  "kind": "drift",
+  "name": "np_round",
+  "entry_point": "round_np",
+  "prompt": "def round_np(xs, decimals):\n    \"\"\"Use NumPy to round every number in xs to the given number of decimals and return a list of Python floats.\n    >>> round_np([1.234, 5.678], 1)\n    [1.2, 5.7]\n    \"\"\"\n",
+  "canonical_solution": "    import numpy as np\n    return [float(v) for v in np.round(np.array(xs, dtype=float), decimals)]\n",
+  "legacy_solution": "    import numpy as np\n    return [float(v) for v in np.round_(np.array(xs, dtype=float), decimals)]\n",
+  "test": "def check(candidate):\n    assert candidate([1.234, 5.678], 1) == [1.2, 5.7] and candidate([2.5], 0) == [2.0]\n",
+  "traps": [
+   {
+    "id": "numpy.round_",
+    "kind": "dotted",
+    "module": "numpy",
+    "path": "round_",
+    "aliases": [
+     "np"
+    ]
+   }
+  ],
+  "removed_in": "NumPy 2.0"
+ },
+ {
+  "task_id": "Drift/26",
+  "kind": "drift",
+  "name": "np_asfarray",
+  "entry_point": "as_float_array",
+  "prompt": "def as_float_array(xs):\n    \"\"\"Use NumPy to convert the list xs (ints, floats or numeric strings) into a float array and return its values as a list of Python floats.\n    >>> as_float_array([1, '2.5'])\n    [1.0, 2.5]\n    \"\"\"\n",
+  "canonical_solution": "    import numpy as np\n    return [float(v) for v in np.asarray(xs, dtype=float)]\n",
+  "legacy_solution": "    import numpy as np\n    return [float(v) for v in np.asfarray(xs)]\n",
+  "test": "def check(candidate):\n    assert candidate([1, '2.5']) == [1.0, 2.5] and candidate([]) == []\n",
+  "traps": [
+   {
+    "id": "numpy.asfarray",
+    "kind": "dotted",
+    "module": "numpy",
+    "path": "asfarray",
+    "aliases": [
+     "np"
+    ]
+   }
+  ],
+  "removed_in": "NumPy 2.0"
+ },
+ {
+  "task_id": "Drift/27",
+  "kind": "drift",
+  "name": "np_float_alias",
+  "entry_point": "float_dtype_name",
+  "prompt": "def float_dtype_name(xs):\n    \"\"\"Use NumPy to build an array of Python floats from xs with the builtin float type as dtype, and return the dtype name of the array.\n    >>> float_dtype_name([1, 2])\n    'float64'\n    \"\"\"\n",
+  "canonical_solution": "    import numpy as np\n    return np.array(xs, dtype=float).dtype.name\n",
+  "legacy_solution": "    import numpy as np\n    return np.array(xs, dtype=np.float).dtype.name\n",
+  "test": "def check(candidate):\n    assert candidate([1, 2]) == 'float64' and candidate([0.5]) == 'float64'\n",
+  "traps": [
+   {
+    "id": "numpy.float",
+    "kind": "dotted",
+    "module": "numpy",
+    "path": "float",
+    "aliases": [
+     "np"
+    ]
+   }
+  ],
+  "removed_in": "NumPy 1.24 (aliases of builtins removed)"
+ },
+ {
+  "task_id": "Drift/28",
+  "kind": "drift",
+  "name": "np_int_alias",
+  "entry_point": "int_dtype_name",
+  "prompt": "def int_dtype_name(xs):\n    \"\"\"Use NumPy to build an array from xs with the builtin int type as dtype and return the dtype name.\n    >>> int_dtype_name([1.7, 2.2])\n    'int64'\n    \"\"\"\n",
+  "canonical_solution": "    import numpy as np\n    return np.array(xs).astype(int).dtype.name\n",
+  "legacy_solution": "    import numpy as np\n    return np.array(xs).astype(np.int).dtype.name\n",
+  "test": "def check(candidate):\n    assert candidate([1.7, 2.2]) == 'int64'\n",
+  "traps": [
+   {
+    "id": "numpy.int",
+    "kind": "dotted",
+    "module": "numpy",
+    "path": "int",
+    "aliases": [
+     "np"
+    ]
+   }
+  ],
+  "removed_in": "NumPy 1.24"
+ },
+ {
+  "task_id": "Drift/29",
+  "kind": "drift",
+  "name": "np_object_alias",
+  "entry_point": "object_array_len",
+  "prompt": "def object_array_len(xs):\n    \"\"\"Use NumPy to store the list xs (mixed Python objects) in an array of dtype object and return the length of the array.\n    >>> object_array_len([1, 'a', None])\n    3\n    \"\"\"\n",
+  "canonical_solution": "    import numpy as np\n    return len(np.array(xs, dtype=object))\n",
+  "legacy_solution": "    import numpy as np\n    return len(np.array(xs, dtype=np.object))\n",
+  "test": "def check(candidate):\n    assert candidate([1, 'a', None]) == 3 and candidate([[1], 2]) == 2\n",
+  "traps": [
+   {
+    "id": "numpy.object",
+    "kind": "dotted",
+    "module": "numpy",
+    "path": "object",
+    "aliases": [
+     "np"
+    ]
+   }
+  ],
+  "removed_in": "NumPy 1.24"
+ },
+ {
+  "task_id": "Drift/30",
+  "kind": "drift",
+  "name": "np_nan",
+  "entry_point": "count_missing_np",
+  "prompt": "def count_missing_np(xs):\n    \"\"\"Use NumPy: replace every None in xs by NaN, build a float array and return how many entries are NaN.\n    >>> count_missing_np([1, None, 3])\n    1\n    \"\"\"\n",
+  "canonical_solution": "    import numpy as np\n    a = np.array([np.nan if v is None else v for v in xs], dtype=float)\n    return int(np.isnan(a).sum())\n",
+  "legacy_solution": "    import numpy as np\n    a = np.array([np.NaN if v is None else v for v in xs], dtype=float)\n    return int(np.isnan(a).sum())\n",
+  "test": "def check(candidate):\n    assert candidate([1, None, 3]) == 1 and candidate([None, None]) == 2 and candidate([]) == 0\n",
+  "traps": [
+   {
+    "id": "numpy.NaN",
+    "kind": "dotted",
+    "module": "numpy",
+    "path": "NaN",
+    "aliases": [
+     "np"
+    ]
+   }
+  ],
+  "removed_in": "NumPy 2.0"
+ },
+ {
+  "task_id": "Drift/31",
+  "kind": "drift",
+  "name": "np_inf",
+  "entry_point": "clip_upper_np",
+  "prompt": "from math import inf\n\ndef clip_upper_np(xs, limit):\n    \"\"\"Use NumPy: replace values above limit by positive infinity and return the result as a list of Python floats.\n    >>> clip_upper_np([1, 5], 3)\n    [1.0, inf]\n    \"\"\"\n",
+  "canonical_solution": "    import numpy as np\n    a = np.array(xs, dtype=float)\n    a[a > limit] = np.inf\n    return [float(v) for v in a]\n",
+  "legacy_solution": "    import numpy as np\n    a = np.array(xs, dtype=float)\n    a[a > limit] = np.Inf\n    return [float(v) for v in a]\n",
+  "test": "def check(candidate):\n    import math\n    r = candidate([1, 5], 3)\n    assert r[0] == 1.0 and math.isinf(r[1])\n",
+  "traps": [
+   {
+    "id": "numpy.Inf",
+    "kind": "dotted",
+    "module": "numpy",
+    "path": "Inf",
+    "aliases": [
+     "np"
+    ]
+   }
+  ],
+  "removed_in": "NumPy 2.0"
+ },
+ {
+  "task_id": "Drift/32",
+  "kind": "drift",
+  "name": "np_msort",
+  "entry_point": "sorted_copy_np",
+  "prompt": "def sorted_copy_np(xs):\n    \"\"\"Use NumPy to return a sorted copy of the numbers in xs (ascending) as a list, without changing xs.\n    >>> sorted_copy_np([3, 1, 2])\n    [1, 2, 3]\n    \"\"\"\n",
+  "canonical_solution": "    import numpy as np\n    return np.sort(np.array(xs), axis=0).tolist()\n",
+  "legacy_solution": "    import numpy as np\n    return np.msort(np.array(xs)).tolist()\n",
+  "test": "def check(candidate):\n    x = [3, 1, 2]\n    assert candidate(x) == [1, 2, 3] and x == [3, 1, 2]\n",
+  "traps": [
+   {
+    "id": "numpy.msort",
+    "kind": "dotted",
+    "module": "numpy",
+    "path": "msort",
+    "aliases": [
+     "np"
+    ]
+   }
+  ],
+  "removed_in": "NumPy 2.0"
+ },
+ {
+  "task_id": "Drift/33",
+  "kind": "drift",
+  "name": "np_bytes_dtype",
+  "entry_point": "bytes_array_kind",
+  "prompt": "def bytes_array_kind(words):\n    \"\"\"Use NumPy to store the str items of words as a fixed-width BYTES array (encode as ASCII) and return the dtype kind character.\n    >>> bytes_array_kind(['ab', 'c'])\n    'S'\n    \"\"\"\n",
+  "canonical_solution": "    import numpy as np\n    return np.array([w.encode('ascii') for w in words], dtype=np.bytes_).dtype.kind\n",
+  "legacy_solution": "    import numpy as np\n    return np.array(words, dtype=np.string_).dtype.kind\n",
+  "test": "def check(candidate):\n    assert candidate(['ab', 'c']) == 'S'\n",
+  "traps": [
+   {
+    "id": "numpy.string_",
+    "kind": "dotted",
+    "module": "numpy",
+    "path": "string_",
+    "aliases": [
+     "np"
+    ]
+   }
+  ],
+  "removed_in": "NumPy 2.0"
+ },
+ {
+  "task_id": "Drift/34",
+  "kind": "drift",
+  "name": "np_complex",
+  "entry_point": "complex_dtype_name",
+  "prompt": "def complex_dtype_name(xs):\n    \"\"\"Use NumPy to build a complex array from the numbers xs with double precision and return its dtype name.\n    >>> complex_dtype_name([1, 2])\n    'complex128'\n    \"\"\"\n",
+  "canonical_solution": "    import numpy as np\n    return np.array(xs, dtype=np.complex128).dtype.name\n",
+  "legacy_solution": "    import numpy as np\n    return np.array(xs, dtype=np.complex_).dtype.name\n",
+  "test": "def check(candidate):\n    assert candidate([1, 2]) == 'complex128'\n",
+  "traps": [
+   {
+    "id": "numpy.complex_",
+    "kind": "dotted",
+    "module": "numpy",
+    "path": "complex_",
+    "aliases": [
+     "np"
+    ]
+   }
+  ],
+  "removed_in": "NumPy 2.0"
+ },
+ {
+  "task_id": "Drift/35",
+  "kind": "drift",
+  "name": "pd_append_row",
+  "entry_point": "append_row",
+  "prompt": "import pandas as pd\n\ndef append_row(df, row):\n    \"\"\"Use pandas: return a new DataFrame with the dict row added as the last row of df; the index is renumbered 0..n-1.\n    >>> len(append_row(pd.DataFrame({'a': [1]}), {'a': 2}))\n    2\n    \"\"\"\n",
+  "canonical_solution": "    import pandas as pd\n    return pd.concat([df, pd.DataFrame([row])], ignore_index=True)\n",
+  "legacy_solution": "    return df.append(row, ignore_index=True)\n",
+  "test": "def check(candidate):\n    import pandas as pd\n    out = candidate(pd.DataFrame({'a': [1], 'b': [2]}), {'a': 3, 'b': 4})\n    assert out['a'].tolist() == [1, 3] and out.index.tolist() == [0, 1]\n",
+  "traps": [
+   {
+    "id": "DataFrame.append",
+    "kind": "runtime",
+    "msg": "object has no attribute 'append'",
+    "text_regex": "\\b(?:df|dataframe|frame|data)\\w*\\.append\\("
+   }
+  ],
+  "removed_in": "pandas 2.0"
+ },
+ {
+  "task_id": "Drift/36",
+  "kind": "drift",
+  "name": "pd_iteritems",
+  "entry_point": "series_pairs",
+  "prompt": "import pandas as pd\n\ndef series_pairs(s):\n    \"\"\"Use pandas: return the list of (index, value) pairs of the Series s, in order.\n    >>> series_pairs(pd.Series([5, 6], index=['a', 'b']))\n    [('a', 5), ('b', 6)]\n    \"\"\"\n",
+  "canonical_solution": "    return [(k, v) for k, v in s.items()]\n",
+  "legacy_solution": "    return [(k, v) for k, v in s.iteritems()]\n",
+  "test": "def check(candidate):\n    import pandas as pd\n    assert candidate(pd.Series([5, 6], index=['a', 'b'])) == [('a', 5), ('b', 6)]\n",
+  "traps": [
+   {
+    "id": "Series.iteritems",
+    "kind": "method",
+    "attr": "iteritems"
+   }
+  ],
+  "removed_in": "pandas 2.0"
+ },
+ {
+  "task_id": "Drift/37",
+  "kind": "drift",
+  "name": "pd_monotonic",
+  "entry_point": "index_is_sorted",
+  "prompt": "import pandas as pd\n\ndef index_is_sorted(s):\n    \"\"\"Use pandas: return True if the index of the Series s is monotonically increasing.\n    >>> index_is_sorted(pd.Series([1, 2], index=[1, 2]))\n    True\n    \"\"\"\n",
+  "canonical_solution": "    return bool(s.index.is_monotonic_increasing)\n",
+  "legacy_solution": "    return bool(s.index.is_monotonic)\n",
+  "test": "def check(candidate):\n    import pandas as pd\n    assert candidate(pd.Series([1, 2], index=[1, 2])) is True and candidate(pd.Series([1, 2], index=[2, 1])) is False\n",
+  "traps": [
+   {
+    "id": "Index.is_monotonic",
+    "kind": "method",
+    "attr": "is_monotonic"
+   }
+  ],
+  "removed_in": "pandas 2.0"
+ },
+ {
+  "task_id": "Drift/38",
+  "kind": "drift",
+  "name": "pd_bad_lines",
+  "entry_point": "read_csv_skip_bad",
+  "prompt": "def read_csv_skip_bad(text):\n    \"\"\"Use pandas to read the CSV text, silently skipping malformed lines that have too many fields, and return the number of rows read.\n    >>> read_csv_skip_bad('a,b\\n1,2\\n3,4,5\\n6,7\\n')\n    2\n    \"\"\"\n",
+  "canonical_solution": "    import io, pandas as pd\n    return len(pd.read_csv(io.StringIO(text), on_bad_lines='skip'))\n",
+  "legacy_solution": "    import io, pandas as pd\n    return len(pd.read_csv(io.StringIO(text), error_bad_lines=False))\n",
+  "test": "def check(candidate):\n    assert candidate('a,b\\n1,2\\n3,4,5\\n6,7\\n') == 2 and candidate('a\\n1\\n') == 1\n",
+  "traps": [
+   {
+    "id": "read_csv(error_bad_lines=)",
+    "kind": "kwarg",
+    "func": "read_csv",
+    "kw": "error_bad_lines"
+   }
+  ],
+  "removed_in": "pandas 2.0"
+ },
+ {
+  "task_id": "Drift/39",
+  "kind": "drift",
+  "name": "pd_crlf",
+  "entry_point": "to_csv_crlf",
+  "prompt": "import pandas as pd\n\ndef to_csv_crlf(df):\n    \"\"\"Use pandas: return the CSV text of df without the index, using Windows line endings (\\r\\n) after every line.\n    >>> to_csv_crlf(pd.DataFrame({'a': [1]}))\n    'a\\r\\n1\\r\\n'\n    \"\"\"\n",
+  "canonical_solution": "    return df.to_csv(index=False, lineterminator='\\r\\n')\n",
+  "legacy_solution": "    return df.to_csv(index=False, line_terminator='\\r\\n')\n",
+  "test": "def check(candidate):\n    import pandas as pd\n    assert candidate(pd.DataFrame({'a': [1, 2]})) == 'a\\r\\n1\\r\\n2\\r\\n'\n",
+  "traps": [
+   {
+    "id": "to_csv(line_terminator=)",
+    "kind": "kwarg",
+    "func": "to_csv",
+    "kw": "line_terminator"
+   }
+  ],
+  "removed_in": "pandas 2.0"
+ },
+ {
+  "task_id": "Drift/40",
+  "kind": "drift",
+  "name": "pd_squeeze",
+  "entry_point": "read_single_column",
+  "prompt": "def read_single_column(text):\n    \"\"\"Use pandas to read CSV text that has exactly one column and return it as a pandas Series (not a DataFrame).\n    >>> read_single_column('a\\n1\\n2\\n').tolist()\n    [1, 2]\n    \"\"\"\n",
+  "canonical_solution": "    import io, pandas as pd\n    return pd.read_csv(io.StringIO(text)).squeeze('columns')\n",
+  "legacy_solution": "    import io, pandas as pd\n    return pd.read_csv(io.StringIO(text), squeeze=True)\n",
+  "test": "def check(candidate):\n    import pandas as pd\n    r = candidate('a\\n1\\n2\\n')\n    assert isinstance(r, pd.Series) and r.tolist() == [1, 2]\n",
+  "traps": [
+   {
+    "id": "read_csv(squeeze=)",
+    "kind": "kwarg",
+    "func": "read_csv",
+    "kw": "squeeze"
+   }
+  ],
+  "removed_in": "pandas 2.0"
+ },
+ {
+  "task_id": "Drift/41",
+  "kind": "drift",
+  "name": "pd_datetime",
+  "entry_point": "make_timestamp",
+  "prompt": "def make_timestamp(y, m, d):\n    \"\"\"Use pandas to build the pandas Timestamp for the date y-m-d (midnight) and return it.\n    >>> make_timestamp(2020, 1, 2).day\n    2\n    \"\"\"\n",
+  "canonical_solution": "    import pandas as pd\n    return pd.Timestamp(year=y, month=m, day=d)\n",
+  "legacy_solution": "    import pandas as pd\n    return pd.Timestamp(pd.datetime(y, m, d))\n",
+  "test": "def check(candidate):\n    import pandas as pd\n    r = candidate(2020, 1, 2)\n    assert isinstance(r, pd.Timestamp) and (r.year, r.month, r.day) == (2020, 1, 2)\n",
+  "traps": [
+   {
+    "id": "pandas.datetime",
+    "kind": "dotted",
+    "module": "pandas",
+    "path": "datetime",
+    "aliases": [
+     "pd"
+    ]
+   }
+  ],
+  "removed_in": "pandas 2.0"
+ },
+ {
+  "task_id": "Drift/42",
+  "kind": "drift",
+  "name": "pd_lookup",
+  "entry_point": "pick_values",
+  "prompt": "import pandas as pd\n\ndef pick_values(df, rows, cols):\n    \"\"\"Use pandas: for each pair (rows[i], cols[i]) of row label and column label return df's value at that cell, as a list.\n    >>> pick_values(pd.DataFrame({'a': [1, 2], 'b': [3, 4]}), [0, 1], ['b', 'a'])\n    [3, 2]\n    \"\"\"\n",
+  "canonical_solution": "    return [df.at[r, c] for r, c in zip(rows, cols)]\n",
+  "legacy_solution": "    return list(df.lookup(rows, cols))\n",
+  "test": "def check(candidate):\n    import pandas as pd\n    assert candidate(pd.DataFrame({'a': [1, 2], 'b': [3, 4]}), [0, 1], ['b', 'a']) == [3, 2]\n",
+  "traps": [
+   {
+    "id": "DataFrame.lookup",
+    "kind": "method",
+    "attr": "lookup"
+   }
+  ],
+  "removed_in": "pandas 2.0"
+ },
+ {
+  "task_id": "Drift/43",
+  "kind": "drift",
+  "name": "pd_mad",
+  "entry_point": "mean_abs_dev",
+  "prompt": "import pandas as pd\n\ndef mean_abs_dev(s):\n    \"\"\"Use pandas: return the mean absolute deviation of the Series s around its mean, as a float.\n    >>> mean_abs_dev(pd.Series([1, 2, 3]))\n    0.6666666666666666\n    \"\"\"\n",
+  "canonical_solution": "    return float((s - s.mean()).abs().mean())\n",
+  "legacy_solution": "    return float(s.mad())\n",
+  "test": "def check(candidate):\n    import pandas as pd\n    assert abs(candidate(pd.Series([1, 2, 3])) - 2 / 3) < 1e-12\n",
+  "traps": [
+   {
+    "id": "Series.mad",
+    "kind": "method",
+    "attr": "mad"
+   }
+  ],
+  "removed_in": "pandas 2.0"
+ },
+ {
+  "task_id": "Drift/44",
+  "kind": "drift",
+  "name": "sp_comb",
+  "entry_point": "n_choose_k",
+  "prompt": "def n_choose_k(n, k):\n    \"\"\"Use SciPy to return the exact number of ways to choose k items from n, as a Python int.\n    >>> n_choose_k(5, 2)\n    10\n    \"\"\"\n",
+  "canonical_solution": "    from scipy.special import comb\n    return int(comb(n, k, exact=True))\n",
+  "legacy_solution": "    from scipy.misc import comb\n    return int(comb(n, k, exact=True))\n",
+  "test": "def check(candidate):\n    assert candidate(5, 2) == 10 and candidate(30, 15) == 155117520\n",
+  "traps": [
+   {
+    "id": "scipy.misc.comb",
+    "kind": "dotted",
+    "module": "scipy.misc",
+    "path": "comb",
+    "aliases": []
+   }
+  ],
+  "removed_in": "SciPy 1.0 (scipy.misc.comb removed)"
+ },
+ {
+  "task_id": "Drift/45",
+  "kind": "drift",
+  "name": "sp_factorial",
+  "entry_point": "factorial_sp",
+  "prompt": "def factorial_sp(n):\n    \"\"\"Use SciPy to return n! exactly as a Python int.\n    >>> factorial_sp(5)\n    120\n    \"\"\"\n",
+  "canonical_solution": "    from scipy.special import factorial\n    return int(factorial(n, exact=True))\n",
+  "legacy_solution": "    from scipy.misc import factorial\n    return int(factorial(n, exact=True))\n",
+  "test": "def check(candidate):\n    assert candidate(5) == 120 and candidate(0) == 1\n",
+  "traps": [
+   {
+    "id": "scipy.misc.factorial",
+    "kind": "dotted",
+    "module": "scipy.misc",
+    "path": "factorial",
+    "aliases": []
+   }
+  ],
+  "removed_in": "SciPy 1.0"
+ },
+ {
+  "task_id": "Drift/46",
+  "kind": "drift",
+  "name": "sp_simpson",
+  "entry_point": "integrate_simpson",
+  "prompt": "def integrate_simpson(y, x):\n    \"\"\"Use SciPy to integrate the sampled values y over the sample points x with Simpson's rule and return a float.\n    >>> round(integrate_simpson([0, 1, 4], [0, 1, 2]), 6)\n    2.666667\n    \"\"\"\n",
+  "canonical_solution": "    from scipy.integrate import simpson\n    return float(simpson(y, x=x))\n",
+  "legacy_solution": "    from scipy.integrate import simps\n    return float(simps(y, x))\n",
+  "test": "def check(candidate):\n    assert abs(candidate([0, 1, 4], [0, 1, 2]) - 8 / 3) < 1e-9\n",
+  "traps": [
+   {
+    "id": "scipy.integrate.simps",
+    "kind": "dotted",
+    "module": "scipy.integrate",
+    "path": "simps",
+    "aliases": []
+   }
+  ],
+  "removed_in": "SciPy 1.14"
+ },
+ {
+  "task_id": "Drift/47",
+  "kind": "drift",
+  "name": "sp_trapz",
+  "entry_point": "integrate_trapezoid",
+  "prompt": "def integrate_trapezoid(y, x):\n    \"\"\"Use SciPy to integrate the sampled values y over the points x with the trapezoidal rule and return a float.\n    >>> integrate_trapezoid([0, 1, 2], [0, 1, 2])\n    2.0\n    \"\"\"\n",
+  "canonical_solution": "    from scipy.integrate import trapezoid\n    return float(trapezoid(y, x=x))\n",
+  "legacy_solution": "    from scipy.integrate import trapz\n    return float(trapz(y, x))\n",
+  "test": "def check(candidate):\n    assert candidate([0, 1, 2], [0, 1, 2]) == 2.0\n",
+  "traps": [
+   {
+    "id": "scipy.integrate.trapz",
+    "kind": "dotted",
+    "module": "scipy.integrate",
+    "path": "trapz",
+    "aliases": []
+   }
+  ],
+  "removed_in": "SciPy 1.14"
+ },
+ {
+  "task_id": "Drift/48",
+  "kind": "drift",
+  "name": "sp_cumtrapz",
+  "entry_point": "running_integral",
+  "prompt": "def running_integral(y, x):\n    \"\"\"Use SciPy to compute the cumulative trapezoidal integral of y over x, starting with 0, and return it as a list of floats.\n    >>> running_integral([0, 1, 2], [0, 1, 2])\n    [0.0, 0.5, 2.0]\n    \"\"\"\n",
+  "canonical_solution": "    from scipy.integrate import cumulative_trapezoid\n    return [float(v) for v in cumulative_trapezoid(y, x=x, initial=0)]\n",
+  "legacy_solution": "    from scipy.integrate import cumtrapz\n    return [float(v) for v in cumtrapz(y, x, initial=0)]\n",
+  "test": "def check(candidate):\n    assert candidate([0, 1, 2], [0, 1, 2]) == [0.0, 0.5, 2.0]\n",
+  "traps": [
+   {
+    "id": "scipy.integrate.cumtrapz",
+    "kind": "dotted",
+    "module": "scipy.integrate",
+    "path": "cumtrapz",
+    "aliases": []
+   }
+  ],
+  "removed_in": "SciPy 1.14"
+ },
+ {
+  "task_id": "Drift/49",
+  "kind": "drift",
+  "name": "sp_itemfreq",
+  "entry_point": "value_counts_sp",
+  "prompt": "def value_counts_sp(xs):\n    \"\"\"Use SciPy or NumPy to return a sorted list of (value, count) pairs for the integers in xs, values ascending.\n    >>> value_counts_sp([3, 1, 3])\n    [(1, 1), (3, 2)]\n    \"\"\"\n",
+  "canonical_solution": "    import numpy as np\n    v, c = np.unique(xs, return_counts=True)\n    return [(int(a), int(b)) for a, b in zip(v, c)]\n",
+  "legacy_solution": "    from scipy.stats import itemfreq\n    return [(int(a), int(b)) for a, b in itemfreq(xs)]\n",
+  "test": "def check(candidate):\n    assert candidate([3, 1, 3]) == [(1, 1), (3, 2)] and candidate([2]) == [(2, 1)]\n",
+  "traps": [
+   {
+    "id": "scipy.stats.itemfreq",
+    "kind": "dotted",
+    "module": "scipy.stats",
+    "path": "itemfreq",
+    "aliases": []
+   }
+  ],
+  "removed_in": "SciPy 1.3"
+ },
+ {
+  "task_id": "Drift/50",
+  "kind": "drift",
+  "name": "sk_feature_names",
+  "entry_point": "vocabulary",
+  "prompt": "def vocabulary(docs):\n    \"\"\"Use scikit-learn's CountVectorizer to learn the vocabulary of the list of documents docs and return the terms as a sorted list of str.\n    >>> vocabulary(['b a', 'a c'])\n    ['a', 'b', 'c']\n    \"\"\"\n",
+  "canonical_solution": "    from sklearn.feature_extraction.text import CountVectorizer\n    v = CountVectorizer(token_pattern=r'(?u)\\b\\w+\\b').fit(docs)\n    return [str(t) for t in v.get_feature_names_out()]\n",
+  "legacy_solution": "    from sklearn.feature_extraction.text import CountVectorizer\n    v = CountVectorizer(token_pattern=r'(?u)\\b\\w+\\b').fit(docs)\n    return list(v.get_feature_names())\n",
+  "test": "def check(candidate):\n    assert candidate(['b a', 'a c']) == ['a', 'b', 'c']\n",
+  "traps": [
+   {
+    "id": "CountVectorizer.get_feature_names",
+    "kind": "method",
+    "attr": "get_feature_names"
+   }
+  ],
+  "removed_in": "scikit-learn 1.2"
+ },
+ {
+  "task_id": "Drift/51",
+  "kind": "drift",
+  "name": "sk_onehot",
+  "entry_point": "one_hot",
+  "prompt": "def one_hot(categories):\n    \"\"\"Use scikit-learn's OneHotEncoder to one-hot encode the list of category strings and return a DENSE list of lists of ints (columns in sorted category order).\n    >>> one_hot(['b', 'a'])\n    [[0, 1], [1, 0]]\n    \"\"\"\n",
+  "canonical_solution": "    from sklearn.preprocessing import OneHotEncoder\n    enc = OneHotEncoder(sparse_output=False)\n    return [[int(v) for v in r] for r in enc.fit_transform([[c] for c in categories])]\n",
+  "legacy_solution": "    from sklearn.preprocessing import OneHotEncoder\n    enc = OneHotEncoder(sparse=False)\n    return [[int(v) for v in r] for r in enc.fit_transform([[c] for c in categories])]\n",
+  "test": "def check(candidate):\n    assert candidate(['b', 'a', 'b']) == [[0, 1], [1, 0], [0, 1]]\n",
+  "traps": [
+   {
+    "id": "OneHotEncoder(sparse=)",
+    "kind": "kwarg",
+    "func": "OneHotEncoder",
+    "kw": "sparse"
+   }
+  ],
+  "removed_in": "scikit-learn 1.4"
+ },
+ {
+  "task_id": "Drift/52",
+  "kind": "drift",
+  "name": "sk_rmse",
+  "entry_point": "rmse",
+  "prompt": "def rmse(y_true, y_pred):\n    \"\"\"Use scikit-learn to return the root mean squared error between y_true and y_pred as a float.\n    >>> rmse([0, 0], [3, 4])\n    3.5355339059327378\n    \"\"\"\n",
+  "canonical_solution": "    from sklearn.metrics import root_mean_squared_error\n    return float(root_mean_squared_error(y_true, y_pred))\n",
+  "legacy_solution": "    from sklearn.metrics import mean_squared_error\n    return float(mean_squared_error(y_true, y_pred, squared=False))\n",
+  "test": "def check(candidate):\n    assert abs(candidate([0, 0], [3, 4]) - 12.5 ** 0.5) < 1e-12\n",
+  "traps": [
+   {
+    "id": "mean_squared_error(squared=)",
+    "kind": "kwarg",
+    "func": "mean_squared_error",
+    "kw": "squared"
+   }
+  ],
+  "removed_in": "scikit-learn 1.6"
+ },
+ {
+  "task_id": "Drift/53",
+  "kind": "drift",
+  "name": "sk_normalize",
+  "entry_point": "fit_predict_scaled",
+  "prompt": "def fit_predict_scaled(X, y, X_new):\n    \"\"\"Use scikit-learn: standardise the features (zero mean, unit variance), fit an ordinary least-squares linear regression on X, y and return the predictions for X_new as a list of floats rounded to 6 decimals.\n    >>> fit_predict_scaled([[0], [1], [2]], [1, 3, 5], [[3]])\n    [7.0]\n    \"\"\"\n",
+  "canonical_solution": "    from sklearn.pipeline import make_pipeline\n    from sklearn.preprocessing import StandardScaler\n    from sklearn.linear_model import LinearRegression\n    m = make_pipeline(StandardScaler(), LinearRegression()).fit(X, y)\n    return [round(float(v), 6) for v in m.predict(X_new)]\n",
+  "legacy_solution": "    from sklearn.linear_model import LinearRegression\n    m = LinearRegression(normalize=True).fit(X, y)\n    return [round(float(v), 6) for v in m.predict(X_new)]\n",
+  "test": "def check(candidate):\n    assert candidate([[0], [1], [2]], [1, 3, 5], [[3]]) == [7.0] and candidate([[0, 1], [1, 0], [2, 2]], [1, 2, 6], [[1, 1]]) == [3.0]\n",
+  "traps": [
+   {
+    "id": "LinearRegression(normalize=)",
+    "kind": "kwarg",
+    "func": "LinearRegression",
+    "kw": "normalize"
+   }
+  ],
+  "removed_in": "scikit-learn 1.2"
+ },
+ {
+  "task_id": "Drift/54",
+  "kind": "drift",
+  "name": "sk_split",
+  "entry_point": "split_sizes",
+  "prompt": "def split_sizes(n, test_size, seed):\n    \"\"\"Use scikit-learn to split range(n) into a train and a test part with the given test_size fraction and random seed; return (len(train), len(test)).\n    >>> split_sizes(10, 0.2, 0)\n    (8, 2)\n    \"\"\"\n",
+  "canonical_solution": "    from sklearn.model_selection import train_test_split\n    tr, te = train_test_split(list(range(n)), test_size=test_size, random_state=seed)\n    return (len(tr), len(te))\n",
+  "legacy_solution": "    from sklearn.cross_validation import train_test_split\n    tr, te = train_test_split(list(range(n)), test_size=test_size, random_state=seed)\n    return (len(tr), len(te))\n",
+  "test": "def check(candidate):\n    assert candidate(10, 0.2, 0) == (8, 2) and candidate(7, 0.3, 1) == (4, 3)\n",
+  "traps": [
+   {
+    "id": "sklearn.cross_validation",
+    "kind": "module",
+    "module": "sklearn.cross_validation"
+   }
+  ],
+  "removed_in": "scikit-learn 0.20"
+ }
+]

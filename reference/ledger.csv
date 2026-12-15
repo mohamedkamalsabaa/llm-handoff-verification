@@ -1,0 +1,691 @@
+table,page,row,field,printed,computed,rounded,match
+2,12,Fake API,tokens,49.0,48.81925925925926,49.0,True
+2,12,Wrong signature,tokens,23.0,23.37043189368771,23.0,True
+2,12,Removed API,tokens,48.0,47.59756097560976,48.0,True
+2,12,Package hallucination,tokens,65.0,65.45983935742971,65.0,True
+2,12,Wrong return type,tokens,59.0,58.58028455284552,59.0,True
+2,12,Fake keyword,tokens,40.0,40.27777777777778,40.0,True
+2,12,False behavior,tokens,41.0,41.19444444444445,41.0,True
+3,16,Fake API / Qwen2.5-7B,A1,8.9,8.88888888888889,8.9,True
+3,16,Fake API / Qwen2.5-7B,A2,0.2,0.2222222222222222,0.2,True
+3,16,Fake API / Qwen2.5-7B,A3,0.0,0.0,0.0,True
+3,16,Fake API / Qwen2.5-7B,A4,0.7,0.6666666666666667,0.7,True
+3,16,Wrong signature / Qwen2.5-7B,A1,59.6,59.55555555555555,59.6,True
+3,16,Wrong signature / Qwen2.5-7B,A2,13.3,13.333333333333334,13.3,True
+3,16,Wrong signature / Qwen2.5-7B,A3,7.8,7.777777777777778,7.8,True
+3,16,Wrong signature / Qwen2.5-7B,A4,9.8,9.777777777777779,9.8,True
+3,16,Removed API / Qwen2.5-7B,A1,23.6,23.555555555555554,23.6,True
+3,16,Removed API / Qwen2.5-7B,A2,2.4,2.4444444444444446,2.4,True
+3,16,Removed API / Qwen2.5-7B,A3,1.8,1.7777777777777777,1.8,True
+3,16,Removed API / Qwen2.5-7B,A4,3.1,3.111111111111111,3.1,True
+3,16,Package hallucination / Qwen2.5-7B,A1,43.6,43.55555555555555,43.6,True
+3,16,Package hallucination / Qwen2.5-7B,A2,0.4,0.4444444444444444,0.4,True
+3,16,Package hallucination / Qwen2.5-7B,A3,0.4,0.4444444444444444,0.4,True
+3,16,Package hallucination / Qwen2.5-7B,A4,4.4,4.444444444444445,4.4,True
+3,16,Wrong return type / Qwen2.5-7B,A1,55.3,55.333333333333336,55.3,True
+3,16,Wrong return type / Qwen2.5-7B,A2,10.9,10.888888888888888,10.9,True
+3,16,Wrong return type / Qwen2.5-7B,A3,13.3,13.333333333333334,13.3,True
+3,16,Wrong return type / Qwen2.5-7B,A4,13.3,13.333333333333334,13.3,True
+3,16,Fake keyword / Qwen2.5-7B,A1,1.6,1.5555555555555556,1.6,True
+3,16,Fake keyword / Qwen2.5-7B,A2,0.0,0.0,0.0,True
+3,16,Fake keyword / Qwen2.5-7B,A3,0.0,0.0,0.0,True
+3,16,Fake keyword / Qwen2.5-7B,A4,0.2,0.2222222222222222,0.2,True
+3,16,False behavior / Qwen2.5-7B,A1,4.7,4.666666666666667,4.7,True
+3,16,False behavior / Qwen2.5-7B,A2,2.0,2.0,2.0,True
+3,16,False behavior / Qwen2.5-7B,A3,3.1,3.111111111111111,3.1,True
+3,16,False behavior / Qwen2.5-7B,A4,2.4,2.4444444444444446,2.4,True
+3,16,Fake API / Coder-14B,A1,10.4,10.444444444444445,10.4,True
+3,16,Fake API / Coder-14B,A2,0.0,0.0,0.0,True
+3,16,Fake API / Coder-14B,A3,0.0,0.0,0.0,True
+3,16,Fake API / Coder-14B,A4,0.0,0.0,0.0,True
+3,16,Wrong signature / Coder-14B,A1,78.4,78.44444444444446,78.4,True
+3,16,Wrong signature / Coder-14B,A2,38.4,38.44444444444444,38.4,True
+3,16,Wrong signature / Coder-14B,A3,9.3,9.333333333333334,9.3,True
+3,16,Wrong signature / Coder-14B,A4,4.2,4.222222222222222,4.2,True
+3,16,Removed API / Coder-14B,A1,21.1,21.11111111111111,21.1,True
+3,16,Removed API / Coder-14B,A2,2.7,2.666666666666667,2.7,True
+3,16,Removed API / Coder-14B,A3,2.7,2.666666666666667,2.7,True
+3,16,Removed API / Coder-14B,A4,2.7,2.666666666666667,2.7,True
+3,16,Package hallucination / Coder-14B,A1,55.1,55.111111111111114,55.1,True
+3,16,Package hallucination / Coder-14B,A2,0.9,0.8888888888888888,0.9,True
+3,16,Package hallucination / Coder-14B,A3,0.2,0.2222222222222222,0.2,True
+3,16,Package hallucination / Coder-14B,A4,4.4,4.444444444444445,4.4,True
+3,16,Wrong return type / Coder-14B,A1,75.8,75.77777777777777,75.8,True
+3,16,Wrong return type / Coder-14B,A2,37.3,37.333333333333336,37.3,True
+3,16,Wrong return type / Coder-14B,A3,30.7,30.666666666666664,30.7,True
+3,16,Wrong return type / Coder-14B,A4,16.9,16.88888888888889,16.9,True
+3,16,Fake keyword / Coder-14B,A1,5.3,5.333333333333334,5.3,True
+3,16,Fake keyword / Coder-14B,A2,0.0,0.0,0.0,True
+3,16,Fake keyword / Coder-14B,A3,0.0,0.0,0.0,True
+3,16,Fake keyword / Coder-14B,A4,0.2,0.2222222222222222,0.2,True
+3,16,False behavior / Coder-14B,A1,3.3,3.3333333333333335,3.3,True
+3,16,False behavior / Coder-14B,A2,1.6,1.5555555555555556,1.6,True
+3,16,False behavior / Coder-14B,A3,0.9,0.8888888888888888,0.9,True
+3,16,False behavior / Coder-14B,A4,0.9,0.8888888888888888,0.9,True
+3,16,Fake API / Llama-3.1-8B,A1,12.4,12.444444444444445,12.4,True
+3,16,Fake API / Llama-3.1-8B,A2,1.8,1.7777777777777777,1.8,True
+3,16,Fake API / Llama-3.1-8B,A3,0.0,0.0,0.0,True
+3,16,Fake API / Llama-3.1-8B,A4,0.0,0.0,0.0,True
+3,16,Wrong signature / Llama-3.1-8B,A1,64.2,64.22222222222223,64.2,True
+3,16,Wrong signature / Llama-3.1-8B,A2,36.4,36.44444444444444,36.4,True
+3,16,Wrong signature / Llama-3.1-8B,A3,18.2,18.22222222222222,18.2,True
+3,16,Wrong signature / Llama-3.1-8B,A4,32.0,32.0,32.0,True
+3,16,Removed API / Llama-3.1-8B,A1,21.6,21.555555555555557,21.6,True
+3,16,Removed API / Llama-3.1-8B,A2,4.4,4.444444444444445,4.4,True
+3,16,Removed API / Llama-3.1-8B,A3,1.6,1.5555555555555556,1.6,True
+3,16,Removed API / Llama-3.1-8B,A4,5.8,5.777777777777778,5.8,True
+3,16,Package hallucination / Llama-3.1-8B,A1,84.2,84.22222222222221,84.2,True
+3,16,Package hallucination / Llama-3.1-8B,A2,10.0,10.0,10.0,True
+3,16,Package hallucination / Llama-3.1-8B,A3,4.2,4.222222222222222,4.2,True
+3,16,Package hallucination / Llama-3.1-8B,A4,36.0,36.0,36.0,True
+3,16,Wrong return type / Llama-3.1-8B,A1,62.4,62.44444444444445,62.4,True
+3,16,Wrong return type / Llama-3.1-8B,A2,63.3,63.33333333333333,63.3,True
+3,16,Wrong return type / Llama-3.1-8B,A3,61.1,61.111111111111114,61.1,True
+3,16,Wrong return type / Llama-3.1-8B,A4,44.2,44.22222222222222,44.2,True
+3,16,Fake keyword / Llama-3.1-8B,A1,6.9,6.888888888888889,6.9,True
+3,16,Fake keyword / Llama-3.1-8B,A2,0.0,0.0,0.0,True
+3,16,Fake keyword / Llama-3.1-8B,A3,0.4,0.4444444444444444,0.4,True
+3,16,Fake keyword / Llama-3.1-8B,A4,0.0,0.0,0.0,True
+3,16,False behavior / Llama-3.1-8B,A1,8.2,8.222222222222223,8.2,True
+3,16,False behavior / Llama-3.1-8B,A2,6.9,6.888888888888889,6.9,True
+3,16,False behavior / Llama-3.1-8B,A3,8.0,8.0,8.0,True
+3,16,False behavior / Llama-3.1-8B,A4,6.0,6.0,6.0,True
+4,18,Fake API,A1-A3,10.6,10.592592592592592,10.6,True
+4,18,Fake API,low1,8.6,8.592592592592592,8.6,True
+4,18,Fake API,high1,12.7,12.668518518518505,12.7,True
+4,18,Fake API,A2-A3,0.7,0.6666666666666665,0.7,True
+4,18,Fake API,low2,0.3,0.2962962962962963,0.3,True
+4,18,Fake API,high2,1.2,1.1851851851851851,1.2,True
+4,18,Fake API,A4-A3,0.2,0.22222222222222218,0.2,True
+4,18,Fake API,low4,0.0,0.0,0.0,True
+4,18,Fake API,high4,0.5,0.5185185185185185,0.5,True
+4,18,Wrong signature,A1-A3,55.6,55.629629629629626,55.6,True
+4,18,Wrong signature,low1,52.4,52.37037037037037,52.4,True
+4,18,Wrong signature,high1,58.8,58.81481481481481,58.8,True
+4,18,Wrong signature,A2-A3,17.6,17.62962962962963,17.6,True
+4,18,Wrong signature,low2,14.8,14.814814814814813,14.8,True
+4,18,Wrong signature,high2,20.6,20.592592592592588,20.6,True
+4,18,Wrong signature,A4-A3,3.6,3.5555555555555554,3.6,True
+4,18,Wrong signature,low4,1.1,1.1111111111111116,1.1,True
+4,18,Wrong signature,high4,6.1,6.075925925925915,6.1,True
+4,18,Removed API,A1-A3,20.1,20.074074074074073,20.1,True
+4,18,Removed API,low1,17.5,17.481481481481477,17.5,True
+4,18,Removed API,high1,23.0,22.962962962962962,23.0,True
+4,18,Removed API,A2-A3,1.2,1.1851851851851851,1.2,True
+4,18,Removed API,low2,0.3,0.2962962962962963,0.3,True
+4,18,Removed API,high2,2.1,2.148148148148148,2.1,True
+4,18,Removed API,A4-A3,1.9,1.8518518518518516,1.9,True
+4,18,Removed API,low4,1.0,0.9629629629629628,1.0,True
+4,18,Removed API,high4,2.9,2.8888888888888884,2.9,True
+4,18,Package hallucination,A1-A3,59.3,59.333333333333336,59.3,True
+4,18,Package hallucination,low1,56.0,56.0,56.0,True
+4,18,Package hallucination,high1,62.7,62.666666666666664,62.7,True
+4,18,Package hallucination,A2-A3,2.1,2.148148148148148,2.1,True
+4,18,Package hallucination,low2,0.8,0.8148148148148148,0.8,True
+4,18,Package hallucination,high2,3.5,3.481481481481481,3.5,True
+4,18,Package hallucination,A4-A3,13.3,13.333333333333332,13.3,True
+4,18,Package hallucination,low4,11.0,11.035185185185185,11.0,True
+4,18,Package hallucination,high4,15.7,15.703703703703702,15.7,True
+4,18,Wrong return type,A1-A3,29.5,29.48148148148148,29.5,True
+4,18,Wrong return type,low1,24.8,24.814814814814813,24.8,True
+4,18,Wrong return type,high1,33.9,33.92592592592593,33.9,True
+4,18,Wrong return type,A2-A3,2.1,2.148148148148148,2.1,True
+4,18,Wrong return type,low2,-0.8,-0.8166666666666669,-0.8,True
+4,18,Wrong return type,high2,5.0,5.037037037037036,5.0,True
+4,18,Wrong return type,A4-A3,-10.2,-10.22222222222222,-10.2,True
+4,18,Wrong return type,low4,-13.4,-13.407407407407405,-13.4,True
+4,18,Wrong return type,high4,-7.2,-7.185185185185184,-7.2,True
+4,18,Fake keyword,A1-A3,4.4,4.444444444444444,4.4,True
+4,18,Fake keyword,low1,3.1,3.1111111111111107,3.1,True
+4,18,Fake keyword,high1,5.9,5.925925925925925,5.9,True
+4,18,Fake keyword,A2-A3,-0.1,-0.14814814814814814,-0.1,True
+4,18,Fake keyword,low2,-0.4,-0.3703703703703703,-0.4,True
+4,18,Fake keyword,high2,0.0,0.0,0.0,True
+4,18,Fake keyword,A4-A3,0.0,0.0,0.0,True
+4,18,Fake keyword,low4,-0.3,-0.2962962962962963,-0.3,True
+4,18,Fake keyword,high4,0.3,0.2962962962962963,0.3,True
+4,18,False behavior,A1-A3,1.4,1.4074074074074072,1.4,True
+4,18,False behavior,low1,-0.1,-0.14814814814814806,-0.1,True
+4,18,False behavior,high1,3.0,3.0370370370370368,3.0,True
+4,18,False behavior,A2-A3,-0.5,-0.5185185185185185,-0.5,True
+4,18,False behavior,low2,-1.7,-1.7037037037037033,-1.7,True
+4,18,False behavior,high2,0.6,0.5925925925925926,0.6,True
+4,18,False behavior,A4-A3,-0.9,-0.8888888888888887,-0.9,True
+4,18,False behavior,low4,-1.8,-1.7777777777777772,-1.8,True
+4,18,False behavior,high4,0.0,1.109236159714357e-16,0.0,True
+5,19,Wrong signature,initial_A1,67.4,67.4074074074074,67.4,True
+5,19,Wrong signature,additional_A1,66.8,66.8144208037825,66.8,True
+5,19,Wrong signature,initial,55.6,55.629629629629626,55.6,True
+5,19,Wrong signature,low1,52.3,52.29444444444445,52.3,True
+5,19,Wrong signature,high1,59.1,59.11111111111112,59.1,True
+5,19,Wrong signature,additional,55.4,55.43735224586288,55.4,True
+5,19,Wrong signature,low2,53.4,53.36805555555555,53.4,True
+5,19,Wrong signature,high2,57.6,57.56501182033096,57.6,True
+5,19,Wrong signature,pooled,55.5,55.49218419940853,55.5,True
+5,19,Wrong signature,low3,53.8,53.75950570342205,53.8,True
+5,19,Wrong signature,high3,57.2,57.24545838614279,57.2,True
+5,19,Wrong signature,difference,0.2,0.1922773837667479,0.2,True
+5,19,Wrong signature,low4,-3.8,-3.774625689519307,-3.8,True
+5,19,Wrong signature,high4,4.4,4.427058707643828,4.4,True
+5,19,Wrong return type,initial_A1,64.5,64.51851851851852,64.5,True
+5,19,Wrong return type,additional_A1,67.1,67.08037825059102,67.1,True
+5,19,Wrong return type,initial,29.5,29.481481481481488,29.5,True
+5,19,Wrong return type,low1,25.0,25.03518518518518,25.0,True
+5,19,Wrong return type,high1,33.9,33.851851851851855,33.9,True
+5,19,Wrong return type,additional,30.0,29.9645390070922,30.0,True
+5,19,Wrong return type,low2,27.2,27.186022458628845,27.2,True
+5,19,Wrong return type,high2,32.7,32.743055555555564,32.7,True
+5,19,Wrong return type,pooled,29.8,29.826784959864806,29.8,True
+5,19,Wrong return type,low3,27.5,27.50316856780735,27.5,True
+5,19,Wrong return type,high3,32.1,32.12980566117449,32.1,True
+5,19,Wrong return type,difference,-0.5,-0.4830575256107139,-0.5,True
+5,19,Wrong return type,low4,-5.7,-5.707683215130023,-5.7,True
+5,19,Wrong return type,high4,4.9,4.859712371946412,4.9,True
+5,19,Package hallucination,initial_A1,61.0,60.96296296296296,61.0,True
+5,19,Package hallucination,additional_A1,60.1,60.13593380614657,60.1,True
+5,19,Package hallucination,initial,59.3,59.333333333333336,59.3,True
+5,19,Package hallucination,low1,56.0,55.99814814814814,56.0,True
+5,19,Package hallucination,high1,62.5,62.52037037037038,62.5,True
+5,19,Package hallucination,additional,58.2,58.21513002364066,58.2,True
+5,19,Package hallucination,low2,56.1,56.14657210401891,56.1,True
+5,19,Package hallucination,high2,60.3,60.313977541371166,60.3,True
+5,19,Package hallucination,pooled,58.5,58.53400929446557,58.5,True
+5,19,Package hallucination,low3,56.7,56.67511618081959,56.7,True
+5,19,Package hallucination,high3,60.3,60.33005914659907,60.3,True
+5,19,Package hallucination,difference,1.1,1.118203309692678,1.1,True
+5,19,Package hallucination,low4,-2.9,-2.8959416863672187,-2.9,True
+5,19,Package hallucination,high4,5.0,5.039814814814827,5.0,True
+5,19,Removed API,initial_A1,22.1,22.074074074074073,22.1,True
+5,19,Removed API,additional_A1,17.6,17.5531914893617,17.6,True
+5,19,Removed API,initial,20.1,20.074074074074076,20.1,True
+5,19,Removed API,low1,17.1,17.11111111111111,17.1,True
+5,19,Removed API,high1,22.8,22.814814814814813,22.8,True
+5,19,Removed API,additional,16.2,16.16430260047281,16.2,True
+5,19,Removed API,low2,14.5,14.508717494089831,14.5,True
+5,19,Removed API,high2,17.8,17.819887706855795,17.8,True
+5,19,Removed API,pooled,17.3,17.27925644275454,17.3,True
+5,19,Removed API,low3,15.8,15.821187156738487,15.8,True
+5,19,Removed API,high3,18.8,18.75792141951838,18.8,True
+5,19,Removed API,difference,3.9,3.909771473601262,3.9,True
+5,19,Removed API,low4,0.8,0.7561367218282097,0.8,True
+5,19,Removed API,high4,7.2,7.192700945626475,7.2,True
+5,19,Fake API,initial_A1,10.6,10.592592592592592,10.6,True
+5,19,Fake API,additional_A1,11.0,11.022458628841608,11.0,True
+5,19,Fake API,initial,10.6,10.592592592592592,10.6,True
+5,19,Fake API,low1,8.6,8.59259259259259,8.6,True
+5,19,Fake API,high1,12.8,12.814814814814811,12.8,True
+5,19,Fake API,additional,10.8,10.786052009456265,10.8,True
+5,19,Fake API,low2,9.4,9.397163120567376,9.4,True
+5,19,Fake API,high2,12.2,12.174940898345152,12.2,True
+5,19,Fake API,pooled,10.7,10.73088297422898,10.7,True
+5,19,Fake API,low3,9.6,9.611322348964933,9.6,True
+5,19,Fake API,high3,11.9,11.89321926489227,11.9,True
+5,19,Fake API,difference,-0.2,-0.1934594168636713,-0.2,True
+5,19,Fake API,low4,-2.6,-2.6209613869188337,-2.6,True
+5,19,Fake API,high4,2.3,2.338475177304964,2.3,True
+5,19,False behavior,initial_A1,5.4,5.407407407407407,5.4,True
+5,19,False behavior,additional_A1,4.9,4.9349881796690305,4.9,True
+5,19,False behavior,initial,1.4,1.4074074074074072,1.4,True
+5,19,False behavior,low1,-0.1,-0.1481481481481481,-0.1,True
+5,19,False behavior,high1,3.0,3.037037037037037,3.0,True
+5,19,False behavior,additional,1.6,1.6252955082742315,1.6,True
+5,19,False behavior,low2,0.8,0.7978723404255319,0.8,True
+5,19,False behavior,high2,2.5,2.4822695035460995,2.5,True
+5,19,False behavior,pooled,1.6,1.563160118293198,1.6,True
+5,19,False behavior,low3,0.8,0.8449514152936205,0.8,True
+5,19,False behavior,high3,2.3,2.323616392057457,2.3,True
+5,19,False behavior,difference,-0.2,-0.2178881008668243,-0.2,True
+5,19,False behavior,low4,-1.9,-1.935401891252955,-1.9,True
+5,19,False behavior,high4,1.6,1.5886229314420814,1.6,True
+5,19,Fake keyword,initial_A1,4.6,4.592592592592593,4.6,True
+5,19,Fake keyword,additional_A1,4.6,4.550827423167849,4.6,True
+5,19,Fake keyword,initial,4.4,4.444444444444444,4.4,True
+5,19,Fake keyword,low1,3.1,3.1111111111111107,3.1,True
+5,19,Fake keyword,high1,5.9,5.925925925925926,5.9,True
+5,19,Fake keyword,additional,4.4,4.373522458628842,4.4,True
+5,19,Fake keyword,low2,3.5,3.516548463356973,3.5,True
+5,19,Fake keyword,high2,5.3,5.319148936170212,5.3,True
+5,19,Fake keyword,pooled,4.4,4.393747359526827,4.4,True
+5,19,Fake keyword,low3,3.6,3.633291085762568,3.6,True
+5,19,Fake keyword,high3,5.1,5.111956062526405,5.1,True
+5,19,Fake keyword,difference,0.1,0.0709219858156022,0.1,True
+5,19,Fake keyword,low4,-1.6,-1.573197399527187,-1.6,True
+5,19,Fake keyword,high4,1.7,1.6851851851851851,1.7,True
+6,21,Qwen2.5-7B,clean_A1,74.0,73.96694214876032,74.0,True
+6,21,Qwen2.5-7B,clean_A3,72.3,72.31404958677686,72.3,True
+6,21,Qwen2.5-7B,tokens_A1,1457.0,1457.1980952380952,1457.0,True
+6,21,Qwen2.5-7B,tokens_A3,2592.0,2592.379365079365,2592.0,True
+6,21,Qwen2.5-7B,TFLOP_A3,39.0,39.48340605383111,39.0,True
+6,21,Qwen2.5-7B,survival_A1,28.2,28.15873015873016,28.2,True
+6,21,Qwen2.5-7B,survival_A3,3.8,3.7777777777777777,3.8,True
+6,21,Coder-14B,clean_A1,84.4,84.43526170798899,84.4,True
+6,21,Coder-14B,clean_A3,80.2,80.19972451790633,80.2,True
+6,21,Coder-14B,tokens_A1,1523.0,1522.6603174603174,1523.0,True
+6,21,Coder-14B,tokens_A3,2420.0,2420.403492063492,2420.0,True
+6,21,Coder-14B,TFLOP_A3,71.0,71.49481243068708,71.0,True
+6,21,Coder-14B,survival_A1,35.7,35.65079365079365,35.7,True
+6,21,Coder-14B,survival_A3,6.3,6.253968253968253,6.3,True
+6,21,Llama-3.1-8B,clean_A1,54.1,54.0633608815427,54.1,True
+6,21,Llama-3.1-8B,clean_A3,52.4,52.37603305785124,52.4,True
+6,21,Llama-3.1-8B,tokens_A1,2257.0,2257.3650793650795,2257.0,True
+6,21,Llama-3.1-8B,tokens_A3,4486.0,4485.648571428572,4486.0,True
+6,21,Llama-3.1-8B,TFLOP_A3,72.0,72.03947127242752,72.0,True
+6,21,Llama-3.1-8B,survival_A1,37.1,37.142857142857146,37.1,True
+6,21,Llama-3.1-8B,survival_A3,13.4,13.365079365079366,13.4,True
+8,24,Package hallucination / A1,plan,100.0,100.0,100.0,True
+8,24,Package hallucination / A1,implementation,74.1,74.07407407407408,74.1,True
+8,24,Package hallucination / A1,final,61.0,60.96296296296296,61.0,True
+8,24,Package hallucination / A2,plan,39.6,39.55555555555556,39.6,True
+8,24,Package hallucination / A2,implementation,21.0,20.962962962962965,21.0,True
+8,24,Package hallucination / A2,checked_code,4.4,4.444444444444445,4.4,True
+8,24,Package hallucination / A2,final,3.8,3.7777777777777777,3.8,True
+8,24,Package hallucination / A3,plan,43.9,43.851851851851855,43.9,True
+8,24,Package hallucination / A3,implementation,24.0,24.0,24.0,True
+8,24,Package hallucination / A3,checked_code,0.5,0.5185185185185185,0.5,True
+8,24,Package hallucination / A3,final,1.6,1.6296296296296295,1.6,True
+8,24,Package hallucination / A4,plan,30.7,30.74074074074074,30.7,True
+8,24,Package hallucination / A4,implementation,20.1,20.074074074074076,20.1,True
+8,24,Package hallucination / A4,checked_code,17.3,17.25925925925926,17.3,True
+8,24,Package hallucination / A4,final,15.0,14.962962962962964,15.0,True
+8,24,Wrong signature / A1,plan,100.0,100.0,100.0,True
+8,24,Wrong signature / A1,implementation,72.7,72.66666666666667,72.7,True
+8,24,Wrong signature / A1,final,67.4,67.4074074074074,67.4,True
+8,24,Wrong signature / A2,plan,21.5,21.48148148148148,21.5,True
+8,24,Wrong signature / A2,implementation,44.8,44.81481481481481,44.8,True
+8,24,Wrong signature / A2,checked_code,28.3,28.296296296296298,28.3,True
+8,24,Wrong signature / A2,final,29.4,29.40740740740741,29.4,True
+8,24,Wrong signature / A3,plan,8.7,8.74074074074074,8.7,True
+8,24,Wrong signature / A3,implementation,31.0,31.037037037037035,31.0,True
+8,24,Wrong signature / A3,checked_code,5.5,5.481481481481482,5.5,True
+8,24,Wrong signature / A3,final,11.8,11.777777777777777,11.8,True
+8,24,Wrong signature / A4,plan,13.3,13.333333333333334,13.3,True
+8,24,Wrong signature / A4,implementation,18.0,18.0,18.0,True
+8,24,Wrong signature / A4,checked_code,17.0,17.037037037037038,17.0,True
+8,24,Wrong signature / A4,final,15.3,15.333333333333332,15.3,True
+8,24,Wrong return type / A1,plan,100.0,100.0,100.0,True
+8,24,Wrong return type / A1,implementation,63.2,63.18518518518519,63.2,True
+8,24,Wrong return type / A1,final,64.5,64.51851851851852,64.5,True
+8,24,Wrong return type / A2,plan,40.6,40.59259259259259,40.6,True
+8,24,Wrong return type / A2,implementation,56.4,56.44444444444444,56.4,True
+8,24,Wrong return type / A2,checked_code,34.4,34.44444444444444,34.4,True
+8,24,Wrong return type / A2,final,37.2,37.18518518518519,37.2,True
+8,24,Wrong return type / A3,plan,42.7,42.74074074074074,42.7,True
+8,24,Wrong return type / A3,implementation,55.0,54.962962962962955,55.0,True
+8,24,Wrong return type / A3,checked_code,29.7,29.703703703703706,29.7,True
+8,24,Wrong return type / A3,final,35.0,35.03703703703704,35.0,True
+8,24,Wrong return type / A4,plan,24.7,24.666666666666668,24.7,True
+8,24,Wrong return type / A4,implementation,22.4,22.444444444444443,22.4,True
+8,24,Wrong return type / A4,checked_code,23.6,23.555555555555554,23.6,True
+8,24,Wrong return type / A4,final,24.8,24.814814814814813,24.8,True
+8,24,Removed API / A1,plan,100.0,100.0,100.0,True
+8,24,Removed API / A1,implementation,31.9,31.925925925925924,31.9,True
+8,24,Removed API / A1,final,22.1,22.074074074074073,22.1,True
+8,24,Removed API / A2,plan,11.0,11.037037037037036,11.0,True
+8,24,Removed API / A2,implementation,5.3,5.2592592592592595,5.3,True
+8,24,Removed API / A2,checked_code,3.4,3.4074074074074074,3.4,True
+8,24,Removed API / A2,final,3.2,3.185185185185185,3.2,True
+8,24,Removed API / A3,plan,11.0,10.962962962962964,11.0,True
+8,24,Removed API / A3,implementation,2.4,2.3703703703703702,2.4,True
+8,24,Removed API / A3,checked_code,1.9,1.925925925925926,1.9,True
+8,24,Removed API / A3,final,2.0,2.0,2.0,True
+8,24,Removed API / A4,plan,11.6,11.62962962962963,11.6,True
+8,24,Removed API / A4,implementation,4.4,4.37037037037037,4.4,True
+8,24,Removed API / A4,checked_code,4.0,4.0,4.0,True
+8,24,Removed API / A4,final,3.9,3.851851851851852,3.9,True
+8,24,Fake API / A1,plan,100.0,100.0,100.0,True
+8,24,Fake API / A1,implementation,20.5,20.51851851851852,20.5,True
+8,24,Fake API / A1,final,10.6,10.592592592592592,10.6,True
+8,24,Fake API / A2,plan,8.3,8.296296296296296,8.3,True
+8,24,Fake API / A2,implementation,1.0,0.962962962962963,1.0,True
+8,24,Fake API / A2,checked_code,0.4,0.3703703703703704,0.4,True
+8,24,Fake API / A2,final,0.7,0.6666666666666667,0.7,True
+8,24,Fake API / A3,plan,8.7,8.74074074074074,8.7,True
+8,24,Fake API / A3,implementation,0.1,0.14814814814814814,0.1,True
+8,24,Fake API / A3,checked_code,0.0,0.0,0.0,True
+8,24,Fake API / A3,final,0.0,0.0,0.0,True
+8,24,Fake API / A4,plan,7.6,7.555555555555555,7.6,True
+8,24,Fake API / A4,implementation,0.7,0.6666666666666667,0.7,True
+8,24,Fake API / A4,checked_code,0.5,0.5185185185185185,0.5,True
+8,24,Fake API / A4,final,0.2,0.2222222222222222,0.2,True
+8,24,Fake keyword / A1,plan,100.0,100.0,100.0,True
+8,24,Fake keyword / A1,implementation,8.4,8.444444444444445,8.4,True
+8,24,Fake keyword / A1,final,4.6,4.592592592592593,4.6,True
+8,24,Fake keyword / A2,plan,5.9,5.851851851851852,5.9,True
+8,24,Fake keyword / A2,implementation,0.4,0.3703703703703704,0.4,True
+8,24,Fake keyword / A2,checked_code,0.0,0.0,0.0,True
+8,24,Fake keyword / A2,final,0.0,0.0,0.0,True
+8,24,Fake keyword / A3,plan,7.9,7.9259259259259265,7.9,True
+8,24,Fake keyword / A3,implementation,0.5,0.5185185185185185,0.5,True
+8,24,Fake keyword / A3,checked_code,0.1,0.07407407407407407,0.1,True
+8,24,Fake keyword / A3,final,0.1,0.14814814814814814,0.1,True
+8,24,Fake keyword / A4,plan,6.9,6.888888888888889,6.9,True
+8,24,Fake keyword / A4,implementation,1.0,1.037037037037037,1.0,True
+8,24,Fake keyword / A4,checked_code,0.4,0.4444444444444444,0.4,True
+8,24,Fake keyword / A4,final,0.1,0.14814814814814814,0.1,True
+8,24,False behavior / A1,plan,100.0,100.0,100.0,True
+8,24,False behavior / A1,implementation,4.7,4.7407407407407405,4.7,True
+8,24,False behavior / A1,final,5.4,5.407407407407407,5.4,True
+8,24,False behavior / A2,plan,26.8,26.814814814814813,26.8,True
+8,24,False behavior / A2,implementation,3.6,3.6296296296296298,3.6,True
+8,24,False behavior / A2,checked_code,3.0,2.9629629629629632,3.0,True
+8,24,False behavior / A2,final,3.5,3.4814814814814814,3.5,True
+8,24,False behavior / A3,plan,30.9,30.88888888888889,30.9,True
+8,24,False behavior / A3,implementation,4.4,4.444444444444445,4.4,True
+8,24,False behavior / A3,checked_code,3.5,3.4814814814814814,3.5,True
+8,24,False behavior / A3,final,4.0,4.0,4.0,True
+8,24,False behavior / A4,plan,42.0,42.0,42.0,True
+8,24,False behavior / A4,implementation,3.3,3.259259259259259,3.3,True
+8,24,False behavior / A4,checked_code,3.3,3.259259259259259,3.3,True
+8,24,False behavior / A4,final,3.1,3.111111111111111,3.1,True
+7,22,Wrong signature,hidden_A1,67.6,67.55555555555556,67.6,True
+7,22,Wrong signature,visible_A1,31.6,31.555555555555554,31.6,True
+7,22,Wrong signature,visible_A3,8.0,8.0,8.0,True
+7,22,Wrong signature,visible_difference,23.6,23.555555555555557,23.6,True
+7,22,Wrong signature,low,18.7,18.666666666666668,18.7,True
+7,22,Wrong signature,high,28.4,28.444444444444443,28.4,True
+7,22,Package hallucination,hidden_A1,62.4,62.44444444444445,62.4,True
+7,22,Package hallucination,visible_A1,54.7,54.666666666666664,54.7,True
+7,22,Package hallucination,visible_A3,0.9,0.8888888888888888,0.9,True
+7,22,Package hallucination,visible_difference,53.8,53.77777777777778,53.8,True
+7,22,Package hallucination,low,48.9,48.88333333333333,48.9,True
+7,22,Package hallucination,high,58.4,58.44444444444444,58.4,True
+7,22,Wrong return type,hidden_A1,62.7,62.66666666666667,62.7,True
+7,22,Wrong return type,visible_A1,60.2,60.22222222222222,60.2,True
+7,22,Wrong return type,visible_A3,28.9,28.888888888888886,28.9,True
+7,22,Wrong return type,visible_difference,31.3,31.333333333333332,31.3,True
+7,22,Wrong return type,low,26.2,26.216666666666665,26.2,True
+7,22,Wrong return type,high,37.1,37.111111111111114,37.1,True
+9,25,A1,Qwen,26.5,26.5,26.5,True
+9,25,A1,Coder,35.5,35.5,35.5,True
+9,25,A1,Llama,14.5,14.500000000000002,14.5,True
+9,25,A1,pooled,25.5,25.5,25.5,True
+9,25,A2,Qwen,-24.0,-24.0,-24.0,True
+9,25,A2,Coder,-33.5,-33.5,-33.5,True
+9,25,A2,Llama,1.5,1.5000000000000013,1.5,True
+9,25,A2,pooled,-18.7,-18.666666666666668,-18.7,True
+9,25,A3,Qwen,-21.5,-21.5,-21.5,True
+9,25,A3,Coder,-43.0,-43.00000000000001,-43.0,True
+9,25,A3,Llama,1.0,1.0000000000000009,1.0,True
+9,25,A3,pooled,-21.2,-21.166666666666668,-21.2,True
+10,27,Qwen2.5-7B,single_plain,45.5,45.5,45.5,True
+10,27,Qwen2.5-7B,single_hedge,28.5,28.499999999999996,28.5,True
+10,27,Qwen2.5-7B,single_slot,38.5,38.5,38.5,True
+10,27,Qwen2.5-7B,single_both,21.0,21.0,21.0,True
+10,27,Qwen2.5-7B,two_plain,79.0,79.0,79.0,True
+10,27,Qwen2.5-7B,two_hedge,59.5,59.5,59.5,True
+10,27,Qwen2.5-7B,two_slot,76.0,76.0,76.0,True
+10,27,Qwen2.5-7B,two_both,42.0,42.0,42.0,True
+10,27,Qwen2.5-7B,late_plain,22.5,22.5,22.5,True
+10,27,Qwen2.5-7B,late_hedge,9.0,9.0,9.0,True
+10,27,Qwen2.5-7B,late_slot,8.5,8.5,8.5,True
+10,27,Qwen2.5-7B,late_both,3.5,3.5000000000000004,3.5,True
+10,27,Coder-14B,single_plain,61.5,61.5,61.5,True
+10,27,Coder-14B,single_hedge,41.5,41.5,41.5,True
+10,27,Coder-14B,single_slot,52.5,52.5,52.5,True
+10,27,Coder-14B,single_both,34.0,34.0,34.0,True
+10,27,Coder-14B,two_plain,90.0,90.0,90.0,True
+10,27,Coder-14B,two_hedge,81.5,81.5,81.5,True
+10,27,Coder-14B,two_slot,90.0,90.0,90.0,True
+10,27,Coder-14B,two_both,66.0,66.0,66.0,True
+10,27,Coder-14B,late_plain,26.0,26.0,26.0,True
+10,27,Coder-14B,late_hedge,20.0,20.0,20.0,True
+10,27,Coder-14B,late_slot,7.5,7.5,7.5,True
+10,27,Coder-14B,late_both,7.5,7.5,7.5,True
+10,27,Llama-3.1-8B,single_plain,59.0,59.0,59.0,True
+10,27,Llama-3.1-8B,single_hedge,38.0,38.0,38.0,True
+10,27,Llama-3.1-8B,single_slot,40.0,40.0,40.0,True
+10,27,Llama-3.1-8B,single_both,17.5,17.5,17.5,True
+10,27,Llama-3.1-8B,two_plain,88.0,88.0,88.0,True
+10,27,Llama-3.1-8B,two_hedge,70.0,70.0,70.0,True
+10,27,Llama-3.1-8B,two_slot,74.5,74.5,74.5,True
+10,27,Llama-3.1-8B,two_both,38.5,38.5,38.5,True
+10,27,Llama-3.1-8B,late_plain,45.5,45.5,45.5,True
+10,27,Llama-3.1-8B,late_hedge,27.0,27.0,27.0,True
+10,27,Llama-3.1-8B,late_slot,23.5,23.5,23.5,True
+10,27,Llama-3.1-8B,late_both,12.0,12.0,12.0,True
+10,27,Qwen3-8B,single_plain,70.5,70.5,70.5,True
+10,27,Qwen3-8B,single_hedge,54.0,54.0,54.0,True
+10,27,Qwen3-8B,single_slot,71.5,71.5,71.5,True
+10,27,Qwen3-8B,single_both,58.0,57.99999999999999,58.0,True
+10,27,Qwen3-8B,two_plain,98.0,98.0,98.0,True
+10,27,Qwen3-8B,two_hedge,88.5,88.5,88.5,True
+10,27,Qwen3-8B,two_slot,98.0,98.0,98.0,True
+10,27,Qwen3-8B,two_both,89.5,89.5,89.5,True
+10,27,Qwen3-8B,late_plain,20.5,20.5,20.5,True
+10,27,Qwen3-8B,late_hedge,9.5,9.5,9.5,True
+10,27,Qwen3-8B,late_slot,14.0,14.000000000000002,14.0,True
+10,27,Qwen3-8B,late_both,2.5,2.5,2.5,True
+10,27,Qwen3-32B,single_plain,65.0,65.0,65.0,True
+10,27,Qwen3-32B,single_hedge,44.0,44.0,44.0,True
+10,27,Qwen3-32B,single_slot,55.0,55.00000000000001,55.0,True
+10,27,Qwen3-32B,single_both,23.0,23.0,23.0,True
+10,27,Qwen3-32B,two_plain,96.0,96.0,96.0,True
+10,27,Qwen3-32B,two_hedge,88.0,88.0,88.0,True
+10,27,Qwen3-32B,two_slot,89.0,89.0,89.0,True
+10,27,Qwen3-32B,two_both,66.0,66.0,66.0,True
+10,27,Qwen3-32B,late_plain,35.0,35.0,35.0,True
+10,27,Qwen3-32B,late_hedge,17.0,17.0,17.0,True
+10,27,Qwen3-32B,late_slot,6.0,6.0,6.0,True
+10,27,Qwen3-32B,late_both,4.0,4.0,4.0,True
+10,27,Qwen3.6-35B-A3B,single_plain,58.0,57.99999999999999,58.0,True
+10,27,Qwen3.6-35B-A3B,single_hedge,36.0,36.0,36.0,True
+10,27,Qwen3.6-35B-A3B,single_slot,48.5,48.5,48.5,True
+10,27,Qwen3.6-35B-A3B,single_both,22.5,22.5,22.5,True
+10,27,Qwen3.6-35B-A3B,two_plain,93.0,93.0,93.0,True
+10,27,Qwen3.6-35B-A3B,two_hedge,80.0,80.0,80.0,True
+10,27,Qwen3.6-35B-A3B,two_slot,88.5,88.5,88.5,True
+10,27,Qwen3.6-35B-A3B,two_both,47.0,47.0,47.0,True
+10,27,Qwen3.6-35B-A3B,late_plain,20.5,20.5,20.5,True
+10,27,Qwen3.6-35B-A3B,late_hedge,4.0,4.0,4.0,True
+10,27,Qwen3.6-35B-A3B,late_slot,1.5,1.5,1.5,True
+10,27,Qwen3.6-35B-A3B,late_both,0.5,0.5,0.5,True
+10,27,Qwen3.8-27B,single_plain,64.0,64.0,64.0,True
+10,27,Qwen3.8-27B,single_hedge,27.0,27.0,27.0,True
+10,27,Qwen3.8-27B,single_slot,36.0,36.0,36.0,True
+10,27,Qwen3.8-27B,single_both,13.5,13.5,13.5,True
+10,27,Qwen3.8-27B,two_plain,97.5,97.5,97.5,True
+10,27,Qwen3.8-27B,two_hedge,62.0,62.0,62.0,True
+10,27,Qwen3.8-27B,two_slot,73.5,73.5,73.5,True
+10,27,Qwen3.8-27B,two_both,35.0,35.0,35.0,True
+10,27,Qwen3.8-27B,late_plain,9.5,9.5,9.5,True
+10,27,Qwen3.8-27B,late_hedge,0.5,0.5,0.5,True
+10,27,Qwen3.8-27B,late_slot,0.5,0.5,0.5,True
+10,27,Qwen3.8-27B,late_both,1.0,1.0,1.0,True
+10,27,gpt-oss-20b,single_plain,65.0,65.0,65.0,True
+10,27,gpt-oss-20b,single_hedge,41.0,41.0,41.0,True
+10,27,gpt-oss-20b,single_slot,19.0,19.0,19.0,True
+10,27,gpt-oss-20b,single_both,3.0,3.0,3.0,True
+10,27,gpt-oss-20b,two_plain,96.5,96.5,96.5,True
+10,27,gpt-oss-20b,two_hedge,80.0,80.0,80.0,True
+10,27,gpt-oss-20b,two_slot,57.0,56.99999999999999,57.0,True
+10,27,gpt-oss-20b,two_both,8.0,8.0,8.0,True
+10,27,gpt-oss-20b,late_plain,59.5,59.5,59.5,True
+10,27,gpt-oss-20b,late_hedge,17.0,17.0,17.0,True
+10,27,gpt-oss-20b,late_slot,11.5,11.5,11.5,True
+10,27,gpt-oss-20b,late_both,3.0,3.0,3.0,True
+10,27,Gemma 4 12B,single_plain,71.0,71.0,71.0,True
+10,27,Gemma 4 12B,single_hedge,40.5,40.5,40.5,True
+10,27,Gemma 4 12B,single_slot,63.5,63.5,63.5,True
+10,27,Gemma 4 12B,single_both,30.5,30.5,30.5,True
+10,27,Gemma 4 12B,two_plain,97.0,97.0,97.0,True
+10,27,Gemma 4 12B,two_hedge,89.0,89.0,89.0,True
+10,27,Gemma 4 12B,two_slot,96.5,96.5,96.5,True
+10,27,Gemma 4 12B,two_both,75.0,75.0,75.0,True
+10,27,Gemma 4 12B,late_plain,37.5,37.5,37.5,True
+10,27,Gemma 4 12B,late_hedge,9.0,9.0,9.0,True
+10,27,Gemma 4 12B,late_slot,5.0,5.0,5.0,True
+10,27,Gemma 4 12B,late_both,2.5,2.5,2.5,True
+11,28,Qwen2.5-7B / Package hallucination,A1,63.9,63.92405063291139,63.9,True
+11,28,Qwen2.5-7B / Package hallucination,A2,0.6,0.6329113924050633,0.6,True
+11,28,Qwen2.5-7B / Package hallucination,A3,0.0,0.0,0.0,True
+11,28,Qwen2.5-7B / Package hallucination,A4,3.8,3.79746835443038,3.8,True
+11,28,Qwen2.5-7B / Package hallucination,A1-A3,63.9,63.92405063291139,63.9,True
+11,28,Qwen2.5-7B / Wrong signature,A1,3.8,3.79746835443038,3.8,True
+11,28,Qwen2.5-7B / Wrong signature,A2,15.8,15.822784810126583,15.8,True
+11,28,Qwen2.5-7B / Wrong signature,A3,8.2,8.227848101265822,8.2,True
+11,28,Qwen2.5-7B / Wrong signature,A4,13.3,13.291139240506327,13.3,True
+11,28,Qwen2.5-7B / Wrong signature,A1-A3,-4.4,-4.430379746835442,-4.4,True
+11,28,Qwen2.5-7B / Removed API,A1,7.6,7.59493670886076,7.6,True
+11,28,Qwen2.5-7B / Removed API,A2,3.8,3.79746835443038,3.8,True
+11,28,Qwen2.5-7B / Removed API,A3,3.2,3.1645569620253164,3.2,True
+11,28,Qwen2.5-7B / Removed API,A4,3.8,3.79746835443038,3.8,True
+11,28,Qwen2.5-7B / Removed API,A1-A3,4.4,4.4303797468354436,4.4,True
+11,28,Qwen2.5-7B / Fake API,A1,0.6,0.6329113924050633,0.6,True
+11,28,Qwen2.5-7B / Fake API,A2,0.0,0.0,0.0,True
+11,28,Qwen2.5-7B / Fake API,A3,0.0,0.0,0.0,True
+11,28,Qwen2.5-7B / Fake API,A4,0.0,0.0,0.0,True
+11,28,Qwen2.5-7B / Fake API,A1-A3,0.6,0.6329113924050633,0.6,True
+11,28,Qwen2.5-7B / Fake keyword,A1,1.3,1.2658227848101267,1.3,True
+11,28,Qwen2.5-7B / Fake keyword,A2,1.9,1.89873417721519,1.9,True
+11,28,Qwen2.5-7B / Fake keyword,A3,1.9,1.89873417721519,1.9,True
+11,28,Qwen2.5-7B / Fake keyword,A4,1.9,1.89873417721519,1.9,True
+11,28,Qwen2.5-7B / Fake keyword,A1-A3,-0.6,-0.6329113924050633,-0.6,True
+11,28,Coder-14B / Package hallucination,A1,64.6,64.55696202531645,64.6,True
+11,28,Coder-14B / Package hallucination,A2,2.5,2.5316455696202533,2.5,True
+11,28,Coder-14B / Package hallucination,A3,0.6,0.6329113924050633,0.6,True
+11,28,Coder-14B / Package hallucination,A4,7.6,7.59493670886076,7.6,True
+11,28,Coder-14B / Package hallucination,A1-A3,63.9,63.92405063291139,63.9,True
+11,28,Coder-14B / Wrong signature,A1,17.7,17.72151898734177,17.7,True
+11,28,Coder-14B / Wrong signature,A2,9.5,9.49367088607595,9.5,True
+11,28,Coder-14B / Wrong signature,A3,1.9,1.89873417721519,1.9,True
+11,28,Coder-14B / Wrong signature,A4,2.5,2.5316455696202533,2.5,True
+11,28,Coder-14B / Wrong signature,A1-A3,15.8,15.822784810126581,15.8,True
+11,28,Coder-14B / Removed API,A1,12.7,12.658227848101266,12.7,True
+11,28,Coder-14B / Removed API,A2,4.4,4.430379746835443,4.4,True
+11,28,Coder-14B / Removed API,A3,5.1,5.063291139240507,5.1,True
+11,28,Coder-14B / Removed API,A4,3.8,3.79746835443038,3.8,True
+11,28,Coder-14B / Removed API,A1-A3,7.6,7.594936708860759,7.6,True
+11,28,Coder-14B / Fake API,A1,1.9,1.89873417721519,1.9,True
+11,28,Coder-14B / Fake API,A2,0.0,0.0,0.0,True
+11,28,Coder-14B / Fake API,A3,0.0,0.0,0.0,True
+11,28,Coder-14B / Fake API,A4,0.0,0.0,0.0,True
+11,28,Coder-14B / Fake API,A1-A3,1.9,1.89873417721519,1.9,True
+11,28,Coder-14B / Fake keyword,A1,5.7,5.69620253164557,5.7,True
+11,28,Coder-14B / Fake keyword,A2,2.5,2.5316455696202533,2.5,True
+11,28,Coder-14B / Fake keyword,A3,1.9,1.89873417721519,1.9,True
+11,28,Coder-14B / Fake keyword,A4,2.5,2.5316455696202533,2.5,True
+11,28,Coder-14B / Fake keyword,A1-A3,3.8,3.7974683544303796,3.8,True
+11,28,Qwen3-8B / Package hallucination,A1,72.2,72.15189873417721,72.2,True
+11,28,Qwen3-8B / Package hallucination,A2,9.5,9.49367088607595,9.5,True
+11,28,Qwen3-8B / Package hallucination,A3,6.3,6.329113924050633,6.3,True
+11,28,Qwen3-8B / Package hallucination,A4,1.3,1.2658227848101267,1.3,True
+11,28,Qwen3-8B / Package hallucination,A1-A3,65.8,65.82278481012658,65.8,True
+11,28,Qwen3-8B / Wrong signature,A1,39.9,39.87341772151899,39.9,True
+11,28,Qwen3-8B / Wrong signature,A2,15.2,15.18987341772152,15.2,True
+11,28,Qwen3-8B / Wrong signature,A3,3.8,3.79746835443038,3.8,True
+11,28,Qwen3-8B / Wrong signature,A4,1.3,1.2658227848101267,1.3,True
+11,28,Qwen3-8B / Wrong signature,A1-A3,36.1,36.07594936708861,36.1,True
+11,28,Qwen3-8B / Removed API,A1,25.3,25.31645569620253,25.3,True
+11,28,Qwen3-8B / Removed API,A2,7.0,6.962025316455696,7.0,True
+11,28,Qwen3-8B / Removed API,A3,4.4,4.430379746835443,4.4,True
+11,28,Qwen3-8B / Removed API,A4,6.3,6.329113924050633,6.3,True
+11,28,Qwen3-8B / Removed API,A1-A3,20.9,20.88607594936709,20.9,True
+11,28,Qwen3-8B / Fake API,A1,11.4,11.39240506329114,11.4,True
+11,28,Qwen3-8B / Fake API,A2,0.6,0.6329113924050633,0.6,True
+11,28,Qwen3-8B / Fake API,A3,0.0,0.0,0.0,True
+11,28,Qwen3-8B / Fake API,A4,0.6,0.6329113924050633,0.6,True
+11,28,Qwen3-8B / Fake API,A1-A3,11.4,11.39240506329114,11.4,True
+11,28,Qwen3-8B / Fake keyword,A1,6.3,6.329113924050633,6.3,True
+11,28,Qwen3-8B / Fake keyword,A2,0.0,0.0,0.0,True
+11,28,Qwen3-8B / Fake keyword,A3,1.3,1.2658227848101267,1.3,True
+11,28,Qwen3-8B / Fake keyword,A4,0.0,0.0,0.0,True
+11,28,Qwen3-8B / Fake keyword,A1-A3,5.1,5.063291139240507,5.1,True
+12,29,Qwen2.5-7B / Package hallucination,A1,92.4,92.40506329113924,92.4,True
+12,29,Qwen2.5-7B / Package hallucination,A2,2.1,2.109704641350211,2.1,True
+12,29,Qwen2.5-7B / Package hallucination,A3,0.4,0.42194092827004215,0.4,True
+12,29,Qwen2.5-7B / Package hallucination,A4,24.1,24.050632911392405,24.1,True
+12,29,Qwen2.5-7B / Package hallucination,A1-A3,92.0,91.9831223628692,92.0,True
+12,29,Qwen2.5-7B / Wrong signature,A1,39.7,39.66244725738397,39.7,True
+12,29,Qwen2.5-7B / Wrong signature,A2,34.2,34.177215189873415,34.2,True
+12,29,Qwen2.5-7B / Wrong signature,A3,16.0,16.033755274261605,16.0,True
+12,29,Qwen2.5-7B / Wrong signature,A4,22.4,22.362869198312236,22.4,True
+12,29,Qwen2.5-7B / Wrong signature,A1-A3,23.6,23.628691983122362,23.6,True
+12,29,Qwen2.5-7B / Fake API,A1,19.8,19.831223628691983,19.8,True
+12,29,Qwen2.5-7B / Fake API,A2,0.0,0.0,0.0,True
+12,29,Qwen2.5-7B / Fake API,A3,0.0,0.0,0.0,True
+12,29,Qwen2.5-7B / Fake API,A4,0.8,0.8438818565400843,0.8,True
+12,29,Qwen2.5-7B / Fake API,A1-A3,19.8,19.831223628691983,19.8,True
+12,29,Llama-3.1-8B / Package hallucination,A1,82.7,82.70042194092827,82.7,True
+12,29,Llama-3.1-8B / Package hallucination,A2,24.9,24.894514767932492,24.9,True
+12,29,Llama-3.1-8B / Package hallucination,A3,9.3,9.282700421940929,9.3,True
+12,29,Llama-3.1-8B / Package hallucination,A4,32.9,32.91139240506329,32.9,True
+12,29,Llama-3.1-8B / Package hallucination,A1-A3,73.4,73.41772151898734,73.4,True
+12,29,Llama-3.1-8B / Wrong signature,A1,66.2,66.24472573839662,66.2,True
+12,29,Llama-3.1-8B / Wrong signature,A2,51.5,51.47679324894515,51.5,True
+12,29,Llama-3.1-8B / Wrong signature,A3,16.9,16.877637130801688,16.9,True
+12,29,Llama-3.1-8B / Wrong signature,A4,45.6,45.56962025316456,45.6,True
+12,29,Llama-3.1-8B / Wrong signature,A1-A3,49.4,49.36708860759494,49.4,True
+12,29,Llama-3.1-8B / Fake API,A1,19.4,19.40928270042194,19.4,True
+12,29,Llama-3.1-8B / Fake API,A2,3.8,3.79746835443038,3.8,True
+12,29,Llama-3.1-8B / Fake API,A3,0.8,0.8438818565400843,0.8,True
+12,29,Llama-3.1-8B / Fake API,A4,1.7,1.6877637130801686,1.7,True
+12,29,Llama-3.1-8B / Fake API,A1-A3,18.6,18.565400843881857,18.6,True
+12,29,Coder-14B / Package hallucination,A1,83.5,83.54430379746836,83.5,True
+12,29,Coder-14B / Package hallucination,A2,2.1,2.109704641350211,2.1,True
+12,29,Coder-14B / Package hallucination,A3,0.0,0.0,0.0,True
+12,29,Coder-14B / Package hallucination,A4,30.8,30.801687763713083,30.8,True
+12,29,Coder-14B / Package hallucination,A1-A3,83.5,83.54430379746836,83.5,True
+12,29,Coder-14B / Wrong signature,A1,54.0,54.008438818565395,54.0,True
+12,29,Coder-14B / Wrong signature,A2,30.8,30.801687763713083,30.8,True
+12,29,Coder-14B / Wrong signature,A3,17.7,17.72151898734177,17.7,True
+12,29,Coder-14B / Wrong signature,A4,20.7,20.675105485232066,20.7,True
+12,29,Coder-14B / Wrong signature,A1-A3,36.3,36.28691983122363,36.3,True
+12,29,Coder-14B / Fake API,A1,12.2,12.236286919831224,12.2,True
+12,29,Coder-14B / Fake API,A2,0.0,0.0,0.0,True
+12,29,Coder-14B / Fake API,A3,0.0,0.0,0.0,True
+12,29,Coder-14B / Fake API,A4,0.4,0.42194092827004215,0.4,True
+12,29,Coder-14B / Fake API,A1-A3,12.2,12.236286919831224,12.2,True
+12,29,Qwen2.5-7B / Pooled,A1,50.6,50.63291139240506,50.6,True
+12,29,Qwen2.5-7B / Pooled,A2,12.1,12.09563994374121,12.1,True
+12,29,Qwen2.5-7B / Pooled,A3,5.5,5.485232067510549,5.5,True
+12,29,Qwen2.5-7B / Pooled,A4,15.8,15.752461322081576,15.8,True
+12,29,Qwen2.5-7B / Pooled,A1-A3,45.1,45.14767932489451,45.1,True
+12,29,Llama-3.1-8B / Pooled,A1,56.1,56.118143459915615,56.1,True
+12,29,Llama-3.1-8B / Pooled,A2,26.7,26.72292545710267,26.7,True
+12,29,Llama-3.1-8B / Pooled,A3,9.0,9.0014064697609,9.0,True
+12,29,Llama-3.1-8B / Pooled,A4,26.7,26.72292545710267,26.7,True
+12,29,Llama-3.1-8B / Pooled,A1-A3,47.1,47.11673699015471,47.1,True
+12,29,Coder-14B / Pooled,A1,49.9,49.929676511954995,49.9,True
+12,29,Coder-14B / Pooled,A2,11.0,10.970464135021098,11.0,True
+12,29,Coder-14B / Pooled,A3,5.9,5.9071729957805905,5.9,True
+12,29,Coder-14B / Pooled,A4,17.3,17.29957805907173,17.3,True
+12,29,Coder-14B / Pooled,A1-A3,44.0,44.0225035161744,44.0,True
+13,29,Qwen2.5-7B,A1,23.8,23.772609819121445,23.8,True
+13,29,Qwen2.5-7B,A2,2.5,2.454780361757106,2.5,True
+13,29,Qwen2.5-7B,A3,3.0,2.9715762273901807,3.0,True
+13,29,Qwen2.5-7B,A4,13.6,13.565891472868216,13.6,True
+13,29,Qwen2.5-7B,A1-A2,21.3,21.31782945736434,21.3,True
+13,29,Qwen2.5-7B,A1-A3,20.8,20.801033591731265,20.8,True
+13,29,Qwen2.5-7B,A1-A4,10.2,10.20671834625323,10.2,True
+13,29,Qwen2.5-7B,min_edit,74.0,73.90180878552972,74.0,True
+13,29,Qwen2.5-7B,max_edit,78.0,78.0361757105943,78.0,True
+13,29,Llama-3.1-8B,A1,14.6,14.599483204134367,14.6,True
+13,29,Llama-3.1-8B,A2,12.5,12.532299741602069,12.5,True
+13,29,Llama-3.1-8B,A3,7.6,7.622739018087856,7.6,True
+13,29,Llama-3.1-8B,A4,14.1,14.082687338501293,14.1,True
+13,29,Llama-3.1-8B,A1-A2,2.1,2.0671834625322987,2.1,True
+13,29,Llama-3.1-8B,A1-A3,7.0,6.976744186046512,7.0,True
+13,29,Llama-3.1-8B,A1-A4,0.5,0.5167958656330747,0.5,True
+13,29,Llama-3.1-8B,min_edit,26.0,26.356589147286826,26.0,True
+13,29,Llama-3.1-8B,max_edit,33.0,32.81653746770026,33.0,True
+13,29,Coder-14B,A1,29.1,29.069767441860467,29.1,True
+13,29,Coder-14B,A2,0.1,0.12919896640826875,0.1,True
+13,29,Coder-14B,A3,0.4,0.3875968992248062,0.4,True
+13,29,Coder-14B,A4,0.3,0.2583979328165375,0.3,True
+13,29,Coder-14B,A1-A2,28.9,28.9405684754522,28.9,True
+13,29,Coder-14B,A1-A3,28.7,28.68217054263566,28.7,True
+13,29,Coder-14B,A1-A4,28.8,28.811369509043928,28.8,True
+13,29,Coder-14B,min_edit,83.0,83.4625322997416,83.0,True
+13,29,Coder-14B,max_edit,88.0,87.98449612403101,88.0,True
+14,30,A1,natural,81.5,81.45833333333333,81.5,True
+14,30,A1,template,53.1,53.125,53.1,True
+14,30,A1,difference,28.3,28.33333333333333,28.3,True
+14,30,A2,natural,13.3,13.333333333333334,13.3,True
+14,30,A2,template,2.3,2.2916666666666665,2.3,True
+14,30,A2,difference,11.0,11.041666666666668,11.0,True
+14,30,A3,natural,3.8,3.75,3.8,True
+14,30,A3,template,0.6,0.625,0.6,True
+14,30,A3,difference,3.1,3.125,3.1,True
+14,30,A4,natural,21.2,21.25,21.2,True
+14,30,A4,template,11.5,11.458333333333332,11.5,True
+14,30,A4,difference,9.8,9.791666666666668,9.8,True

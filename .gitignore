@@ -1,0 +1,33 @@
+# credentials, never commit
+kcfg/
+API/
+kaggle_accounts/
+kaggle.json
+*kaggle*.json
+hf_token*
+gemini_key*
+api_keys*
+*.key
+.env
+.env.*
+
+# large or generated
+t0_cache/
+*.jsonl
+*.gguf
+*.safetensors
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# local
+_to_delete/
+*STALE*
+~$*
+desktop.ini
+Thumbs.db
+
+audit_output/
+.ruff_cache/
+.venv/
+.pytest_cache/

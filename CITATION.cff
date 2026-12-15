@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite the paper."
+title: "Error Propagation and Hand-off Verification in LLM-Based Multi-Agent Code Generation (replication package)"
+type: software
+version: "1.0.0"
+date-released: "2026-12-10"
+license: MIT
+authors:
+  - family-names: Ahmed
+    given-names: Abdallah
+    affiliation: "Najran University"
+  - family-names: Sabaa
+    given-names: Mohamed
+    affiliation: "Najran University"
+  - family-names: Khanfor
+    given-names: Abdullah
+    affiliation: "Najran University"
+keywords:
+  - large language models
+  - multi-agent systems
+  - code generation
+  - error propagation

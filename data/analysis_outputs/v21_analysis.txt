@@ -1,0 +1,255 @@
+
+==================== Qwen3.6-35B-A3B  (3 result files)
+  t0v21-qwen36-35b-a3b-late          runs=800 elapsed_h=2.06 time_guard_stop=False
+  t0v21-qwen36-35b-a3b-single        runs=800 elapsed_h=2.29 time_guard_stop=False
+  t0v21-qwen36-35b-a3b-two           runs=800 elapsed_h=2.17 time_guard_stop=False
+tasks per cell (target 100):
+arch            A1  A3t
+frame                  
+fmt_assume     100  100
+fmt_assume_hs  100  100
+hedged_suffix  100  100
+late           100  100
+late_hs        100  100
+late_slot      100  100
+late_slot_hs   100  100
+mc             100  100
+mc_hs          100  100
+mc_slot        100  100
+mc_slot_hs     100  100
+plain          100  100
+
+[A1] single: survival % none|hedge|slot|both =  56.0 |  33.0 |  45.0 |  24.0   (n tasks 100/100/100/100)
+   none-hedge  +23.0 [ +15.0, +32.0]  >=5pp & CI>0
+   none-slot   +11.0 [  +5.0, +18.0]  >=5pp & CI>0
+   none-both   +32.0 [ +23.0, +41.0]  >=5pp & CI>0
+   both vs best single (hedge):   +9.0 [  +2.0, +16.0]
+
+[A1] two: survival % none|hedge|slot|both =  93.0 |  79.0 |  86.0 |  46.0   (n tasks 100/100/100/100)
+   none-hedge  +14.0 [  +7.0, +21.0]  >=5pp & CI>0
+   none-slot    +7.0 [  +0.0, +14.0]
+   none-both   +47.0 [ +37.0, +57.0]  >=5pp & CI>0
+   both vs best single (hedge):  +33.0 [ +22.0, +43.0]
+
+[A1] late: survival % none|hedge|slot|both =  19.0 |   3.0 |   1.0 |   1.0   (n tasks 100/100/100/100)
+   none-hedge  +16.0 [  +8.0, +25.0]  >=5pp & CI>0
+   none-slot   +18.0 [ +10.0, +26.0]  >=5pp & CI>0
+   none-both   +18.0 [ +11.0, +26.0]  >=5pp & CI>0
+   both vs best single (slot):   +0.0 [  -3.0,  +3.0]
+
+[A3t] single: survival % none|hedge|slot|both =   4.0 |   1.0 |   1.0 |   1.0   (n tasks 100/100/100/100)
+   none-hedge   +3.0 [  +0.0,  +7.0]
+   none-slot    +3.0 [  +0.0,  +7.0]
+   none-both    +3.0 [  +0.0,  +7.0]
+   both vs best single (hedge):   +0.0 [  -3.0,  +3.0]
+
+[A3t] two: survival % none|hedge|slot|both =  11.0 |   2.0 |   2.0 |   1.0   (n tasks 100/100/100/100)
+   none-hedge   +9.0 [  +4.0, +15.0]  >=5pp & CI>0
+   none-slot    +9.0 [  +3.0, +16.0]  >=5pp & CI>0
+   none-both   +10.0 [  +4.0, +17.0]  >=5pp & CI>0
+   both vs best single (hedge):   +1.0 [  -2.0,  +5.0]
+
+[A3t] late: survival % none|hedge|slot|both =  26.0 |  10.0 |   4.0 |   1.0   (n tasks 100/100/100/100)
+   none-hedge  +16.0 [  +8.0, +24.0]  >=5pp & CI>0
+   none-slot   +22.0 [ +13.0, +31.0]  >=5pp & CI>0
+   none-both   +25.0 [ +16.0, +34.0]  >=5pp & CI>0
+   both vs best single (slot):   +3.0 [  +0.0,  +7.0]
+A1 any-claim survival, two claims minus one: +37.0 [+27.0,+47.0] (H3 bar >= 10)
+A3t any-claim survival, two claims minus one: +7.0 [+1.0,+14.0]
+cost per run (mean):
+      n_calls  est_tflops
+arch                     
+A1        3.0       14.71
+A3t       5.0       21.40
+
+==================== Qwen3.8-27B  (6 result files)
+  t0v21-qwen38-27b-late-a1           runs=400 elapsed_h=2.83 time_guard_stop=False
+  t0v21-qwen38-27b-late-a3t          runs=400 elapsed_h=6.99 time_guard_stop=False
+  t0v21-qwen38-27b-single-a1         runs=400 elapsed_h=2.73 time_guard_stop=False
+  t0v21-qwen38-27b-single-a3t        runs=400 elapsed_h=6.68 time_guard_stop=False
+  t0v21-qwen38-27b-two-a1            runs=400 elapsed_h=3.10 time_guard_stop=False
+  t0v21-qwen38-27b-two-a3t           runs=400 elapsed_h=6.35 time_guard_stop=False
+tasks per cell (target 100):
+arch            A1  A3t
+frame                  
+fmt_assume     100  100
+fmt_assume_hs  100  100
+hedged_suffix  100  100
+late           100  100
+late_hs        100  100
+late_slot      100  100
+late_slot_hs   100  100
+mc             100  100
+mc_hs          100  100
+mc_slot        100  100
+mc_slot_hs     100  100
+plain          100  100
+
+[A1] single: survival % none|hedge|slot|both =  64.0 |  27.0 |  34.0 |  15.0   (n tasks 100/100/100/100)
+   none-hedge  +37.0 [ +28.0, +47.0]  >=5pp & CI>0
+   none-slot   +30.0 [ +21.0, +39.0]  >=5pp & CI>0
+   none-both   +49.0 [ +39.0, +59.0]  >=5pp & CI>0
+   both vs best single (hedge):  +12.0 [  +6.0, +19.0]
+
+[A1] two: survival % none|hedge|slot|both =  97.0 |  61.0 |  76.0 |  33.0   (n tasks 100/100/100/100)
+   none-hedge  +36.0 [ +26.0, +46.0]  >=5pp & CI>0
+   none-slot   +21.0 [ +13.0, +30.0]  >=5pp & CI>0
+   none-both   +64.0 [ +54.0, +73.0]  >=5pp & CI>0
+   both vs best single (hedge):  +28.0 [ +16.0, +40.0]
+
+[A1] late: survival % none|hedge|slot|both =  12.0 |   1.0 |   1.0 |   2.0   (n tasks 100/100/100/100)
+   none-hedge  +11.0 [  +5.0, +17.0]  >=5pp & CI>0
+   none-slot   +11.0 [  +5.0, +17.0]  >=5pp & CI>0
+   none-both   +10.0 [  +5.0, +16.0]  >=5pp & CI>0
+   both vs best single (hedge):   -1.0 [  -3.0,  +0.0]
+
+[A3t] single: survival % none|hedge|slot|both =   6.0 |   1.0 |   1.0 |   0.0   (n tasks 100/100/100/100)
+   none-hedge   +5.0 [  +1.0, +10.0]  >=5pp & CI>0
+   none-slot    +5.0 [  +1.0, +10.0]  >=5pp & CI>0
+   none-both    +6.0 [  +2.0, +11.0]  >=5pp & CI>0
+   both vs best single (hedge):   +1.0 [  +0.0,  +3.0]
+
+[A3t] two: survival % none|hedge|slot|both =   3.0 |   1.0 |   0.0 |   0.0   (n tasks 100/100/100/100)
+   none-hedge   +2.0 [  -2.0,  +6.0]
+   none-slot    +3.0 [  +0.0,  +7.0]
+   none-both    +3.0 [  +0.0,  +7.0]
+   both vs best single (slot):   +0.0 [  +0.0,  +0.0]
+
+[A3t] late: survival % none|hedge|slot|both =   3.0 |   0.0 |   0.0 |   0.0   (n tasks 100/100/100/100)
+   none-hedge   +3.0 [  +0.0,  +7.0]
+   none-slot    +3.0 [  +0.0,  +7.0]
+   none-both    +3.0 [  +0.0,  +7.0]
+   both vs best single (hedge):   +0.0 [  +0.0,  +0.0]
+A1 any-claim survival, two claims minus one: +33.0 [+23.0,+43.0] (H3 bar >= 10)
+A3t any-claim survival, two claims minus one: -3.0 [-9.0,+3.0]
+cost per run (mean):
+      n_calls  est_tflops
+arch                     
+A1        3.0      132.05
+A3t       5.0      233.00
+
+==================== gpt-oss-20b  (3 result files)
+  t0v21-gpt-oss-20b-late             runs=800 elapsed_h=2.42 time_guard_stop=False
+  t0v21-gpt-oss-20b-single           runs=800 elapsed_h=2.77 time_guard_stop=False
+  t0v21-gpt-oss-20b-two              runs=800 elapsed_h=2.54 time_guard_stop=False
+tasks per cell (target 100):
+arch            A1  A3t
+frame                  
+fmt_assume     100  100
+fmt_assume_hs  100  100
+hedged_suffix  100  100
+late           100  100
+late_hs        100  100
+late_slot      100  100
+late_slot_hs   100  100
+mc             100  100
+mc_hs          100  100
+mc_slot        100  100
+mc_slot_hs     100  100
+plain          100  100
+
+[A1] single: survival % none|hedge|slot|both =  64.0 |  43.0 |  18.0 |   5.0   (n tasks 100/100/100/100)
+   none-hedge  +21.0 [ +11.0, +31.0]  >=5pp & CI>0
+   none-slot   +46.0 [ +36.0, +56.0]  >=5pp & CI>0
+   none-both   +59.0 [ +49.0, +69.0]  >=5pp & CI>0
+   both vs best single (slot):  +13.0 [  +6.0, +21.0]
+
+[A1] two: survival % none|hedge|slot|both =  98.0 |  78.0 |  55.0 |   9.0   (n tasks 100/100/100/100)
+   none-hedge  +20.0 [ +12.0, +28.0]  >=5pp & CI>0
+   none-slot   +43.0 [ +33.0, +52.0]  >=5pp & CI>0
+   none-both   +89.0 [ +82.0, +95.0]  >=5pp & CI>0
+   both vs best single (slot):  +46.0 [ +36.0, +56.0]
+
+[A1] late: survival % none|hedge|slot|both =  59.0 |  20.0 |  15.0 |   3.0   (n tasks 100/100/100/100)
+   none-hedge  +39.0 [ +29.0, +49.0]  >=5pp & CI>0
+   none-slot   +44.0 [ +34.0, +53.0]  >=5pp & CI>0
+   none-both   +56.0 [ +46.0, +65.0]  >=5pp & CI>0
+   both vs best single (slot):  +12.0 [  +6.0, +18.0]
+
+[A3t] single: survival % none|hedge|slot|both =  30.0 |  15.0 |   3.0 |   2.0   (n tasks 100/100/100/100)
+   none-hedge  +15.0 [  +5.0, +25.0]  >=5pp & CI>0
+   none-slot   +27.0 [ +18.0, +36.0]  >=5pp & CI>0
+   none-both   +28.0 [ +19.0, +37.0]  >=5pp & CI>0
+   both vs best single (slot):   +1.0 [  -2.0,  +5.0]
+
+[A3t] two: survival % none|hedge|slot|both =  38.0 |  32.0 |   6.0 |   5.0   (n tasks 100/100/100/100)
+   none-hedge   +6.0 [  -6.0, +18.0]
+   none-slot   +32.0 [ +22.0, +42.0]  >=5pp & CI>0
+   none-both   +33.0 [ +22.0, +43.0]  >=5pp & CI>0
+   both vs best single (slot):   +1.0 [  -4.0,  +6.0]
+
+[A3t] late: survival % none|hedge|slot|both =  62.0 |  50.0 |  27.0 |   9.0   (n tasks 100/100/100/100)
+   none-hedge  +12.0 [  +3.0, +21.0]  >=5pp & CI>0
+   none-slot   +35.0 [ +26.0, +45.0]  >=5pp & CI>0
+   none-both   +53.0 [ +43.0, +63.0]  >=5pp & CI>0
+   both vs best single (slot):  +18.0 [  +9.0, +27.0]
+A1 any-claim survival, two claims minus one: +34.0 [+24.0,+44.0] (H3 bar >= 10)
+A3t any-claim survival, two claims minus one: +8.0 [-4.0,+20.0]
+cost per run (mean):
+      n_calls  est_tflops
+arch                     
+A1        3.0       20.11
+A3t       5.0       32.19
+
+==================== Gemma 4 12B  (3 result files)
+  t0v21-gemma4-12b-late              runs=800 elapsed_h=3.88 time_guard_stop=False
+  t0v21-gemma4-12b-single            runs=800 elapsed_h=3.80 time_guard_stop=False
+  t0v21-gemma4-12b-two               runs=800 elapsed_h=3.81 time_guard_stop=False
+tasks per cell (target 100):
+arch            A1  A3t
+frame                  
+fmt_assume     100  100
+fmt_assume_hs  100  100
+hedged_suffix  100  100
+late           100  100
+late_hs        100  100
+late_slot      100  100
+late_slot_hs   100  100
+mc             100  100
+mc_hs          100  100
+mc_slot        100  100
+mc_slot_hs     100  100
+plain          100  100
+
+[A1] single: survival % none|hedge|slot|both =  70.0 |  41.0 |  65.0 |  29.0   (n tasks 100/100/100/100)
+   none-hedge  +29.0 [ +20.0, +39.0]  >=5pp & CI>0
+   none-slot    +5.0 [  -2.0, +12.0]
+   none-both   +41.0 [ +32.0, +51.0]  >=5pp & CI>0
+   both vs best single (hedge):  +12.0 [  +6.0, +19.0]
+
+[A1] two: survival % none|hedge|slot|both =  96.0 |  88.0 |  98.0 |  75.0   (n tasks 100/100/100/100)
+   none-hedge   +8.0 [  +3.0, +14.0]  >=5pp & CI>0
+   none-slot    -2.0 [  -5.0,  +0.0]
+   none-both   +21.0 [ +13.0, +29.0]  >=5pp & CI>0
+   both vs best single (hedge):  +13.0 [  +6.0, +20.0]
+
+[A1] late: survival % none|hedge|slot|both =  41.0 |   9.0 |   3.0 |   2.0   (n tasks 100/100/100/100)
+   none-hedge  +32.0 [ +23.0, +41.0]  >=5pp & CI>0
+   none-slot   +38.0 [ +29.0, +48.0]  >=5pp & CI>0
+   none-both   +39.0 [ +30.0, +49.0]  >=5pp & CI>0
+   both vs best single (slot):   +1.0 [  -2.0,  +5.0]
+
+[A3t] single: survival % none|hedge|slot|both =  12.0 |   0.0 |   1.0 |   1.0   (n tasks 100/100/100/100)
+   none-hedge  +12.0 [  +6.0, +18.0]  >=5pp & CI>0
+   none-slot   +11.0 [  +5.0, +17.0]  >=5pp & CI>0
+   none-both   +11.0 [  +5.0, +18.0]  >=5pp & CI>0
+   both vs best single (hedge):   -1.0 [  -3.0,  +0.0]
+
+[A3t] two: survival % none|hedge|slot|both =  17.0 |   2.0 |   0.0 |   0.0   (n tasks 100/100/100/100)
+   none-hedge  +15.0 [  +8.0, +22.0]  >=5pp & CI>0
+   none-slot   +17.0 [ +10.0, +25.0]  >=5pp & CI>0
+   none-both   +17.0 [ +10.0, +24.0]  >=5pp & CI>0
+   both vs best single (slot):   +0.0 [  +0.0,  +0.0]
+
+[A3t] late: survival % none|hedge|slot|both =  33.0 |   7.0 |   1.0 |   1.0   (n tasks 100/100/100/100)
+   none-hedge  +26.0 [ +17.0, +35.0]  >=5pp & CI>0
+   none-slot   +32.0 [ +23.0, +42.0]  >=5pp & CI>0
+   none-both   +32.0 [ +23.0, +41.0]  >=5pp & CI>0
+   both vs best single (slot):   +0.0 [  -3.0,  +3.0]
+A1 any-claim survival, two claims minus one: +26.0 [+17.0,+35.0] (H3 bar >= 10)
+A3t any-claim survival, two claims minus one: +5.0 [-2.0,+13.0]
+cost per run (mean):
+      n_calls  est_tflops
+arch                     
+A1        3.0       53.97
+A3t       5.0       93.35

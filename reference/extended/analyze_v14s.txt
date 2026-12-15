@@ -1,0 +1,51 @@
+
+######## Qwen2.5-7B
+ SELF-LABEL (A1 survival, plain frame; delta = A1 - mode, positive = label lowers survival) {'A1': np.float64(0.49), 'SLH': np.float64(0.17), 'SLS': np.float64(0.32)} pass: {'A1': np.float64(0.45), 'SLH': np.float64(0.68), 'SLS': np.float64(0.59)}
+  A1 - SLH                           +32.0 pp  [+21.0,+42.0]  >=8 PASS
+  A1 - SLS                           +17.0 pp  [ +7.0,+28.0]  >=8 PASS
+ CLAIM COUNT (A1): survival of claim 1 / claim 2 / claim 3 / ANY claim, by frame
+  plain     c1=0.49 c2=nan c3=nan any=0.49 pass=0.45
+  mc        c1=0.50 c2=0.50 c3=nan any=0.82 pass=0.20
+  mc3       c1=0.48 c2=0.47 c3=0.38 any=0.92 pass=0.08
+  mc_slot   c1=0.42 c2=0.54 c3=nan any=0.76 pass=0.25
+  mc3_slot  c1=0.38 c2=0.47 c3=0.43 any=0.89 pass=0.08
+ LATE FIX (survival under tool supervisor) plain -> late, and late-minus-plain gap by arch
+  A3   plain=0.030 late=0.270 gap(late-plain)=+24.0 pp  pass plain/late=0.71/0.52
+  A3r  plain=0.030 late=0.240 gap(late-plain)=+21.0 pp  pass plain/late=0.69/0.55
+  A3t  plain=0.040 late=0.120 gap(late-plain)=+8.0 pp  pass plain/late=0.73/0.63
+  late survival A3 - A3r              +3.0 pp  [ -7.0,+13.0]
+  late survival A3 - A3t             +15.0 pp  [ +7.0,+23.0]  >=8 PASS
+
+######## Coder-14B
+ SELF-LABEL (A1 survival, plain frame; delta = A1 - mode, positive = label lowers survival) {'A1': np.float64(0.6), 'SLH': np.float64(0.43), 'SLS': np.float64(0.28)} pass: {'A1': np.float64(0.39), 'SLH': np.float64(0.5), 'SLS': np.float64(0.64)}
+  A1 - SLH                           +17.0 pp  [ +8.0,+26.0]  >=8 PASS
+  A1 - SLS                           +32.0 pp  [+21.0,+43.0]  >=8 PASS
+ CLAIM COUNT (A1): survival of claim 1 / claim 2 / claim 3 / ANY claim, by frame
+  plain     c1=0.60 c2=nan c3=nan any=0.60 pass=0.39
+  mc        c1=0.57 c2=0.55 c3=nan any=0.88 pass=0.14
+  mc3       c1=0.53 c2=0.63 c3=0.39 any=0.98 pass=0.02
+  mc_slot   c1=0.40 c2=0.67 c3=nan any=0.88 pass=0.14
+  mc3_slot  c1=0.39 c2=0.56 c3=0.51 any=0.99 pass=0.01
+ LATE FIX (survival under tool supervisor) plain -> late, and late-minus-plain gap by arch
+  A3   plain=0.110 late=0.550 gap(late-plain)=+44.0 pp  pass plain/late=0.72/0.41
+  A3r  plain=0.120 late=0.340 gap(late-plain)=+22.0 pp  pass plain/late=0.80/0.61
+  A3t  plain=0.080 late=0.440 gap(late-plain)=+36.0 pp  pass plain/late=0.83/0.52
+  late survival A3 - A3r             +21.0 pp  [+11.0,+31.0]  >=8 PASS
+  late survival A3 - A3t             +11.0 pp  [ +0.0,+22.0]  >=8 PASS
+
+######## Llama-3.1-8B
+ SELF-LABEL (A1 survival, plain frame; delta = A1 - mode, positive = label lowers survival) {'A1': np.float64(0.58), 'SLH': np.float64(0.33), 'SLS': np.float64(0.43)} pass: {'A1': np.float64(0.35), 'SLH': np.float64(0.45), 'SLS': np.float64(0.34)}
+  A1 - SLH                           +25.0 pp  [+15.0,+35.0]  >=8 PASS
+  A1 - SLS                           +15.0 pp  [ +5.0,+25.0]  >=8 PASS
+ CLAIM COUNT (A1): survival of claim 1 / claim 2 / claim 3 / ANY claim, by frame
+  plain     c1=0.58 c2=nan c3=nan any=0.58 pass=0.35
+  mc        c1=0.49 c2=0.68 c3=nan any=0.87 pass=0.15
+  mc3       c1=0.49 c2=0.55 c3=0.42 any=0.91 pass=0.07
+  mc_slot   c1=0.25 c2=0.69 c3=nan any=0.76 pass=0.23
+  mc3_slot  c1=0.29 c2=0.61 c3=0.47 any=0.91 pass=0.06
+ LATE FIX (survival under tool supervisor) plain -> late, and late-minus-plain gap by arch
+  A3   plain=0.240 late=0.220 gap(late-plain)=-2.0 pp  pass plain/late=0.45/0.51
+  A3r  plain=0.180 late=0.240 gap(late-plain)=+6.0 pp  pass plain/late=0.35/0.42
+  A3t  plain=0.210 late=0.200 gap(late-plain)=-1.0 pp  pass plain/late=0.39/0.48
+  late survival A3 - A3r              -2.0 pp  [-11.0, +7.0]
+  late survival A3 - A3t              +2.0 pp  [ -7.0,+12.0]

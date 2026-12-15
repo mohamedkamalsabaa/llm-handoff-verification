@@ -1,0 +1,13 @@
+Condition,Model,survives,task_pass
+One claim,Coder 14B,60.0,39.0
+One claim,Llama 8B,57.99999999999999,35.0
+One claim,Qwen 7B,49.0,45.0
+Three claims,Coder 14B,98.0,2.0
+Three claims,Llama 8B,91.0,7.000000000000001
+Three claims,Qwen 7B,92.0,8.0
+Two + slot,Coder 14B,88.0,14.000000000000002
+Two + slot,Llama 8B,76.0,23.0
+Two + slot,Qwen 7B,76.0,25.0
+Two claims,Coder 14B,88.0,14.000000000000002
+Two claims,Llama 8B,87.0,15.0
+Two claims,Qwen 7B,82.0,20.0

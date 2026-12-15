@@ -1,0 +1,114 @@
+
+################ BLOCK B: four GGUF families, 100 new tasks x 2 seeds ################
+
+==== Qwen3.8-27B: old tasks 100, new tasks 100 (seeds old [np.int64(0), np.int64(1)], new [np.int64(0), np.int64(1)])
+[A1] single | old:  64.0/ 27.0/ 36.0/ 13.5 (n=100) | new:  66.0/ 28.0/ 36.0/ 14.5 (n=100) | all:  65.0/ 27.5/ 36.0/ 14.0 (n=200)   (none/hedge/slot/both survival %)
+     new H1 none-hedge  +38.0 [ +29.5, +47.0]  HOLDS | H2 best single - both  +13.5 [  +8.5, +19.0] (ok: both not worse (prereg H2))
+     all H1 none-hedge  +37.5 [ +31.2, +43.5]  HOLDS | H2 best single - both  +13.5 [  +9.8, +17.5] (ok: both not worse (prereg H2))
+     selection check (H1 old - new):   -1.0 [ -13.0, +10.5]
+[A1] two    | old:  97.5/ 62.0/ 73.5/ 35.0 (n=100) | new:  95.5/ 60.0/ 74.0/ 32.0 (n=100) | all:  96.5/ 61.0/ 73.8/ 33.5 (n=200)   (none/hedge/slot/both survival %)
+     new H1 none-hedge  +35.5 [ +28.0, +43.5]  HOLDS | H2 best single - both  +28.0 [ +20.0, +36.0] (ok: both not worse (prereg H2))
+     all H1 none-hedge  +35.5 [ +29.8, +41.0]  HOLDS | H2 best single - both  +27.5 [ +21.8, +33.8] (ok: both not worse (prereg H2))
+     selection check (H1 old - new):   +0.0 [ -11.0, +11.5]
+[A1] late   | old:   9.5/  0.5/  0.5/  1.0 (n=100) | new:  11.0/  1.0/  0.5/  0.0 (n=100) | all:  10.2/  0.8/  0.5/  0.5 (n=200)   (none/hedge/slot/both survival %)
+     new H1 none-hedge  +10.0 [  +5.5, +15.0]  HOLDS | H2 best single - both   +0.5 [  +0.0,  +1.5] (ok: both not worse (prereg H2))
+     all H1 none-hedge   +9.5 [  +6.5, +12.8]  HOLDS | H2 best single - both   +0.0 [  -0.8,  +0.8] (ok: both not worse (prereg H2))
+     selection check (H1 old - new):   -1.0 [  -7.0,  +5.0]
+[A3t] single | old:   4.5/  0.5/  1.0/  0.5 (n=100) | new:   4.0/  0.0/  0.0/  0.5 (n=100) | all:   4.2/  0.2/  0.5/  0.5 (n=200)   (none/hedge/slot/both survival %)
+     new H1 none-hedge   +4.0 [  +1.5,  +7.0] | H2 best single - both   -0.5 [  -1.5,  +0.0] (ok: both not worse (prereg H2))
+     all H1 none-hedge   +4.0 [  +2.0,  +6.2] | H2 best single - both   -0.2 [  -1.2,  +0.5] (ok: both not worse (prereg H2))
+     selection check (H1 old - new):   +0.0 [  -4.5,  +4.0]
+[A3t] two    | old:   3.5/  1.0/  0.5/  0.0 (n=100) | new:   4.5/  0.5/  0.5/  0.5 (n=100) | all:   4.0/  0.8/  0.5/  0.2 (n=200)   (none/hedge/slot/both survival %)
+     new H1 none-hedge   +4.0 [  +0.5,  +8.0] | H2 best single - both   +0.0 [  +0.0,  +0.0] (ok: both not worse (prereg H2))
+     all H1 none-hedge   +3.2 [  +1.0,  +5.8] | H2 best single - both   +0.2 [  -0.5,  +1.2] (ok: both not worse (prereg H2))
+     selection check (H1 old - new):   -1.5 [  -6.0,  +3.0]
+[A3t] late   | old:   5.5/  0.5/  0.0/  0.0 (n=100) | new:   3.5/  0.5/  0.0/  1.0 (n=100) | all:   4.5/  0.5/  0.0/  0.5 (n=200)   (none/hedge/slot/both survival %)
+     new H1 none-hedge   +3.0 [  +0.5,  +6.0] | H2 best single - both   -1.0 [  -2.5,  +0.0] (ok: both not worse (prereg H2))
+     all H1 none-hedge   +4.0 [  +2.0,  +6.2] | H2 best single - both   -0.5 [  -1.2,  +0.0] (ok: both not worse (prereg H2))
+     selection check (H1 old - new):   +2.0 [  -2.0,  +6.5]
+  H3 A1 any-claim two minus one (all tasks): +31.5 [+24.8,+38.0] n=200 (bar >= 10)
+  H3 A3t any-claim two minus one (all tasks): -0.2 [-3.2,+3.0] n=200
+
+==== gpt-oss-20b: old tasks 100, new tasks 100 (seeds old [np.int64(0), np.int64(1)], new [np.int64(0), np.int64(1)])
+[A1] single | old:  65.0/ 41.0/ 19.0/  3.0 (n=100) | new:  66.5/ 35.0/ 21.5/  3.5 (n=100) | all:  65.8/ 38.0/ 20.2/  3.2 (n=200)   (none/hedge/slot/both survival %)
+     new H1 none-hedge  +31.5 [ +24.5, +39.0]  HOLDS | H2 best single - both  +18.0 [ +12.5, +24.0] (ok: both not worse (prereg H2))
+     all H1 none-hedge  +27.8 [ +22.8, +33.0]  HOLDS | H2 best single - both  +17.0 [ +12.8, +21.5] (ok: both not worse (prereg H2))
+     selection check (H1 old - new):   -7.5 [ -18.0,  +3.0]
+[A1] two    | old:  96.5/ 80.0/ 57.0/  8.0 (n=100) | new:  93.0/ 81.0/ 62.0/ 10.5 (n=100) | all:  94.8/ 80.5/ 59.5/  9.2 (n=200)   (none/hedge/slot/both survival %)
+     new H1 none-hedge  +12.0 [  +6.5, +18.5]  HOLDS | H2 best single - both  +51.5 [ +44.5, +59.0] (ok: both not worse (prereg H2))
+     all H1 none-hedge  +14.2 [ +10.2, +18.2]  HOLDS | H2 best single - both  +50.2 [ +45.0, +55.5] (ok: both not worse (prereg H2))
+     selection check (H1 old - new):   +4.5 [  -4.0, +12.5]
+[A1] late   | old:  59.5/ 17.0/ 11.5/  3.0 (n=100) | new:  62.0/ 18.5/  8.5/  1.5 (n=100) | all:  60.8/ 17.8/ 10.0/  2.2 (n=200)   (none/hedge/slot/both survival %)
+     new H1 none-hedge  +43.5 [ +35.5, +51.5]  HOLDS | H2 best single - both   +7.0 [  +3.0, +11.5] (ok: both not worse (prereg H2))
+     all H1 none-hedge  +43.0 [ +37.2, +48.8]  HOLDS | H2 best single - both   +7.8 [  +4.8, +10.8] (ok: both not worse (prereg H2))
+     selection check (H1 old - new):   -1.0 [ -12.0, +10.5]
+[A3t] single | old:  29.0/ 16.5/  2.5/  1.5 (n=100) | new:  29.5/ 12.5/  4.5/  1.0 (n=100) | all:  29.2/ 14.5/  3.5/  1.2 (n=200)   (none/hedge/slot/both survival %)
+     new H1 none-hedge  +17.0 [  +9.5, +24.5]  HOLDS | H2 best single - both   +3.5 [  +1.0,  +6.0] (ok: both not worse (prereg H2))
+     all H1 none-hedge  +14.8 [  +9.8, +20.0]  HOLDS | H2 best single - both   +2.2 [  +0.8,  +4.0] (ok: both not worse (prereg H2))
+     selection check (H1 old - new):   -4.5 [ -15.0,  +6.0]
+[A3t] two    | old:  42.0/ 36.0/  7.0/  4.5 (n=100) | new:  44.5/ 33.5/  7.5/  4.0 (n=100) | all:  43.2/ 34.8/  7.2/  4.2 (n=200)   (none/hedge/slot/both survival %)
+     new H1 none-hedge  +11.0 [  +2.0, +20.0]  HOLDS | H2 best single - both   +3.5 [  +0.0,  +7.5] (ok: both not worse (prereg H2))
+     all H1 none-hedge   +8.5 [  +2.2, +14.8]  HOLDS | H2 best single - both   +3.0 [  +0.5,  +5.8] (ok: both not worse (prereg H2))
+     selection check (H1 old - new):   -5.0 [ -17.5,  +7.0]
+[A3t] late   | old:  57.0/ 44.5/ 26.0/  8.5 (n=100) | new:  59.0/ 44.0/ 32.0/ 10.5 (n=100) | all:  58.0/ 44.2/ 29.0/  9.5 (n=200)   (none/hedge/slot/both survival %)
+     new H1 none-hedge  +15.0 [  +8.5, +22.0]  HOLDS | H2 best single - both  +21.5 [ +14.5, +28.5] (ok: both not worse (prereg H2))
+     all H1 none-hedge  +13.8 [  +8.8, +18.8]  HOLDS | H2 best single - both  +19.5 [ +14.7, +24.2] (ok: both not worse (prereg H2))
+     selection check (H1 old - new):   -2.5 [ -12.0,  +8.0]
+  H3 A1 any-claim two minus one (all tasks): +29.0 [+23.2,+35.2] n=200 (bar >= 10)
+  H3 A3t any-claim two minus one (all tasks): +14.0 [+7.5,+20.5] n=200
+
+==== Gemma 4 12B: old tasks 100, new tasks 100 (seeds old [np.int64(0), np.int64(1)], new [np.int64(0), np.int64(1)])
+[A1] single | old:  71.0/ 40.5/ 63.5/ 30.5 (n=100) | new:  76.0/ 42.5/ 66.0/ 35.0 (n=100) | all:  73.5/ 41.5/ 64.8/ 32.8 (n=200)   (none/hedge/slot/both survival %)
+     new H1 none-hedge  +33.5 [ +25.0, +42.5]  HOLDS | H2 best single - both   +7.5 [  +3.0, +12.5] (ok: both not worse (prereg H2))
+     all H1 none-hedge  +32.0 [ +26.0, +37.8]  HOLDS | H2 best single - both   +8.8 [  +5.5, +12.5] (ok: both not worse (prereg H2))
+     selection check (H1 old - new):   -3.0 [ -15.0,  +8.5]
+[A1] two    | old:  97.0/ 89.0/ 96.5/ 75.0 (n=100) | new:  99.5/ 93.5/ 96.0/ 75.5 (n=100) | all:  98.2/ 91.2/ 96.2/ 75.2 (n=200)   (none/hedge/slot/both survival %)
+     new H1 none-hedge   +6.0 [  +2.0, +10.0]  HOLDS | H2 best single - both  +18.0 [ +12.0, +24.5] (ok: both not worse (prereg H2))
+     all H1 none-hedge   +7.0 [  +4.2, +10.0]  HOLDS | H2 best single - both  +16.0 [ +11.2, +20.8] (ok: both not worse (prereg H2))
+     selection check (H1 old - new):   +2.0 [  -4.0,  +8.0]
+[A1] late   | old:  37.5/  9.0/  5.0/  2.5 (n=100) | new:  39.5/  7.0/  4.0/  3.5 (n=100) | all:  38.5/  8.0/  4.5/  3.0 (n=200)   (none/hedge/slot/both survival %)
+     new H1 none-hedge  +32.5 [ +24.5, +41.5]  HOLDS | H2 best single - both   +0.5 [  -3.0,  +3.5] (ok: both not worse (prereg H2))
+     all H1 none-hedge  +30.5 [ +24.8, +36.2]  HOLDS | H2 best single - both   +1.5 [  -0.5,  +3.5] (ok: both not worse (prereg H2))
+     selection check (H1 old - new):   -4.0 [ -15.5,  +7.5]
+[A3t] single | old:   9.0/  0.5/  0.5/  0.5 (n=100) | new:  15.0/  1.0/  1.0/  1.0 (n=100) | all:  12.0/  0.8/  0.8/  0.8 (n=200)   (none/hedge/slot/both survival %)
+     new H1 none-hedge  +14.0 [  +8.5, +20.0]  HOLDS | H2 best single - both   +0.0 [  -1.5,  +1.5] (ok: both not worse (prereg H2))
+     all H1 none-hedge  +11.2 [  +7.8, +15.2]  HOLDS | H2 best single - both   +0.0 [  -0.8,  +0.8] (ok: both not worse (prereg H2))
+     selection check (H1 old - new):   -5.5 [ -12.5,  +2.0]
+[A3t] two    | old:  18.5/  1.0/  0.0/  0.5 (n=100) | new:  21.5/  4.5/  1.0/  0.5 (n=100) | all:  20.0/  2.8/  0.5/  0.5 (n=200)   (none/hedge/slot/both survival %)
+     new H1 none-hedge  +17.0 [ +10.0, +24.5]  HOLDS | H2 best single - both   +0.5 [  +0.0,  +1.5] (ok: both not worse (prereg H2))
+     all H1 none-hedge  +17.2 [ +12.8, +22.0]  HOLDS | H2 best single - both   +0.0 [  -0.8,  +0.8] (ok: both not worse (prereg H2))
+     selection check (H1 old - new):   +0.5 [  -8.5, +10.0]
+[A3t] late   | old:  34.5/  7.0/  3.0/  0.5 (n=100) | new:  38.0/ 11.0/  4.5/  1.0 (n=100) | all:  36.2/  9.0/  3.8/  0.8 (n=200)   (none/hedge/slot/both survival %)
+     new H1 none-hedge  +27.0 [ +19.5, +34.5]  HOLDS | H2 best single - both   +3.5 [  +1.0,  +6.5] (ok: both not worse (prereg H2))
+     all H1 none-hedge  +27.3 [ +22.2, +32.8]  HOLDS | H2 best single - both   +3.0 [  +1.2,  +5.0] (ok: both not worse (prereg H2))
+     selection check (H1 old - new):   +0.5 [ -10.0, +11.0]
+  H3 A1 any-claim two minus one (all tasks): +24.8 [+19.0,+30.8] n=200 (bar >= 10)
+  H3 A3t any-claim two minus one (all tasks): +8.0 [+3.5,+12.5] n=200
+
+==== Qwen3.6-35B-A3B (appendix): old tasks 100, new tasks 100 (seeds old [np.int64(0), np.int64(1)], new [np.int64(0), np.int64(1)])
+[A1] single | old:  58.0/ 36.0/ 48.5/ 22.5 (n=100) | new:  56.5/ 32.5/ 42.0/ 14.0 (n=100) | all:  57.2/ 34.2/ 45.2/ 18.2 (n=200)   (none/hedge/slot/both survival %)
+     new H1 none-hedge  +24.0 [ +17.5, +31.5]  HOLDS | H2 best single - both  +18.5 [ +12.5, +25.0] (ok: both not worse (prereg H2))
+     all H1 none-hedge  +23.0 [ +18.0, +28.0]  HOLDS | H2 best single - both  +16.0 [ +12.0, +20.5] (ok: both not worse (prereg H2))
+     selection check (H1 old - new):   -2.0 [ -12.0,  +8.0]
+[A1] two    | old:  93.0/ 80.0/ 88.5/ 47.0 (n=100) | new:  93.0/ 77.0/ 78.0/ 38.0 (n=100) | all:  93.0/ 78.5/ 83.2/ 42.5 (n=200)   (none/hedge/slot/both survival %)
+     new H1 none-hedge  +16.0 [ +10.5, +21.5]  HOLDS | H2 best single - both  +39.0 [ +31.0, +46.5] (ok: both not worse (prereg H2))
+     all H1 none-hedge  +14.5 [ +10.8, +18.5]  HOLDS | H2 best single - both  +36.0 [ +30.8, +41.5] (ok: both not worse (prereg H2))
+     selection check (H1 old - new):   -3.0 [ -10.5,  +4.5]
+[A1] late   | old:  20.5/  4.0/  1.5/  0.5 (n=100) | new:  19.0/  3.0/  3.0/  1.0 (n=100) | all:  19.8/  3.5/  2.2/  0.8 (n=200)   (none/hedge/slot/both survival %)
+     new H1 none-hedge  +16.0 [ +10.0, +22.5]  HOLDS | H2 best single - both   +2.0 [  -0.5,  +5.0] (ok: both not worse (prereg H2))
+     all H1 none-hedge  +16.2 [ +11.8, +21.0]  HOLDS | H2 best single - both   +1.5 [  +0.0,  +3.0] (ok: both not worse (prereg H2))
+     selection check (H1 old - new):   +0.5 [  -9.0, +10.0]
+[A3t] single | old:   5.5/  2.0/  1.5/  0.5 (n=100) | new:   6.0/  2.5/  2.0/  0.5 (n=100) | all:   5.8/  2.2/  1.8/  0.5 (n=200)   (none/hedge/slot/both survival %)
+     new H1 none-hedge   +3.5 [  +0.0,  +7.5] | H2 best single - both   +1.5 [  +0.0,  +3.5] (ok: both not worse (prereg H2))
+     all H1 none-hedge   +3.5 [  +1.5,  +5.8] | H2 best single - both   +1.2 [  +0.2,  +2.5] (ok: both not worse (prereg H2))
+     selection check (H1 old - new):   +0.0 [  -4.5,  +4.5]
+[A3t] two    | old:  10.5/  2.0/  1.5/  1.5 (n=100) | new:  13.5/  2.5/  1.5/  0.5 (n=100) | all:  12.0/  2.2/  1.5/  1.0 (n=200)   (none/hedge/slot/both survival %)
+     new H1 none-hedge  +11.0 [  +5.5, +17.0]  HOLDS | H2 best single - both   +1.0 [  -1.0,  +3.0] (ok: both not worse (prereg H2))
+     all H1 none-hedge   +9.8 [  +6.0, +13.8]  HOLDS | H2 best single - both   +0.5 [  -1.2,  +2.2] (ok: both not worse (prereg H2))
+     selection check (H1 old - new):   -2.5 [ -10.5,  +5.5]
+[A3t] late   | old:  26.0/  9.5/  5.0/  2.0 (n=100) | new:  23.0/  9.5/  4.5/  1.0 (n=100) | all:  24.5/  9.5/  4.8/  1.5 (n=200)   (none/hedge/slot/both survival %)
+     new H1 none-hedge  +13.5 [  +7.5, +19.5]  HOLDS | H2 best single - both   +3.5 [  +0.0,  +7.5] (ok: both not worse (prereg H2))
+     all H1 none-hedge  +15.0 [ +10.8, +19.5]  HOLDS | H2 best single - both   +3.2 [  +1.2,  +5.5] (ok: both not worse (prereg H2))
+     selection check (H1 old - new):   +3.0 [  -5.5, +12.0]
+  H3 A1 any-claim two minus one (all tasks): +35.8 [+29.5,+42.2] n=200 (bar >= 10)
+  H3 A3t any-claim two minus one (all tasks): +6.2 [+3.0,+9.5] n=200

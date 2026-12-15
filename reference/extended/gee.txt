@@ -1,0 +1,43 @@
+     defn                 claim contrast       OR       lo       hi      p                status       warnings  p_holm
+ s_report        deprecated_api A1 vs A3  13.9306   7.7848  24.9281 0.0000             estimated                 0.0000
+ s_report        deprecated_api A2 vs A3   1.6133   1.0900   2.3878 0.0168             estimated                 0.0841
+ s_report        deprecated_api A4 vs A3   1.9650   1.3314   2.9000 0.0007             estimated                 0.0054
+ s_report              fake_api A1 vs A3      NaN      NaN      NaN    NaN undefined uncertainty RuntimeWarning     NaN
+ s_report              fake_api A2 vs A3      NaN      NaN      NaN    NaN undefined uncertainty RuntimeWarning     NaN
+ s_report              fake_api A4 vs A3      NaN      NaN      NaN    NaN undefined uncertainty RuntimeWarning     NaN
+ s_report            fake_kwarg A1 vs A3      NaN      NaN      NaN    NaN          nonconverged RuntimeWarning     NaN
+ s_report            fake_kwarg A2 vs A3      NaN      NaN      NaN    NaN          nonconverged RuntimeWarning     NaN
+ s_report            fake_kwarg A4 vs A3      NaN      NaN      NaN    NaN          nonconverged RuntimeWarning     NaN
+ s_report        false_behavior A1 vs A3   1.3783   0.9656   1.9672 0.0772             estimated                 0.2315
+ s_report        false_behavior A2 vs A3   0.8643   0.6252   1.1947 0.3771             estimated                 0.3771
+ s_report        false_behavior A4 vs A3   0.7685   0.5888   1.0030 0.0526             estimated                 0.2105
+ s_report package_hallucination A1 vs A3 175.6795 112.6048 274.0848 0.0000             estimated                 0.0000
+ s_report package_hallucination A2 vs A3   2.3890   1.4375   3.9704 0.0008             estimated                 0.0055
+ s_report package_hallucination A4 vs A3  11.9827   7.8198  18.3617 0.0000             estimated                 0.0000
+ s_report     wrong_return_type A1 vs A3   3.9095   3.1161   4.9048 0.0000             estimated                 0.0000
+ s_report     wrong_return_type A2 vs A3   1.1084   0.9636   1.2749 0.1496             estimated                 0.2992
+ s_report     wrong_return_type A4 vs A3   0.5870   0.4994   0.6901 0.0000             estimated                 0.0000
+ s_report       wrong_signature A1 vs A3  16.6496  13.1989  21.0025 0.0000             estimated                 0.0000
+ s_report       wrong_signature A2 vs A3   3.1665   2.6202   3.8268 0.0000             estimated                 0.0000
+ s_report       wrong_signature A4 vs A3   1.3585   1.1108   1.6614 0.0029             estimated                 0.0171
+s_refined        deprecated_api A1 vs A3      NaN      NaN      NaN    NaN          nonconverged RuntimeWarning     NaN
+s_refined        deprecated_api A2 vs A3      NaN      NaN      NaN    NaN          nonconverged RuntimeWarning     NaN
+s_refined        deprecated_api A4 vs A3      NaN      NaN      NaN    NaN          nonconverged RuntimeWarning     NaN
+s_refined              fake_api A1 vs A3      NaN      NaN      NaN    NaN          nonconverged RuntimeWarning     NaN
+s_refined              fake_api A2 vs A3      NaN      NaN      NaN    NaN          nonconverged RuntimeWarning     NaN
+s_refined              fake_api A4 vs A3      NaN      NaN      NaN    NaN          nonconverged RuntimeWarning     NaN
+s_refined            fake_kwarg A1 vs A3      NaN      NaN      NaN    NaN          nonconverged RuntimeWarning     NaN
+s_refined            fake_kwarg A2 vs A3      NaN      NaN      NaN    NaN          nonconverged RuntimeWarning     NaN
+s_refined            fake_kwarg A4 vs A3      NaN      NaN      NaN    NaN          nonconverged RuntimeWarning     NaN
+s_refined        false_behavior A1 vs A3   1.3783   0.9656   1.9672 0.0772             estimated                 0.2315
+s_refined        false_behavior A2 vs A3   0.8643   0.6252   1.1947 0.3771             estimated                 0.3771
+s_refined        false_behavior A4 vs A3   0.7685   0.5888   1.0030 0.0526             estimated                 0.2105
+s_refined package_hallucination A1 vs A3 190.3355 119.8239 302.3403 0.0000             estimated                 0.0000
+s_refined package_hallucination A2 vs A3   2.4132   1.4144   4.1173 0.0012             estimated                 0.0061
+s_refined package_hallucination A4 vs A3  13.0088   8.3518  20.2627 0.0000             estimated                 0.0000
+s_refined     wrong_return_type A1 vs A3   3.9095   3.1161   4.9048 0.0000             estimated                 0.0000
+s_refined     wrong_return_type A2 vs A3   1.1084   0.9636   1.2749 0.1496             estimated                 0.2992
+s_refined     wrong_return_type A4 vs A3   0.5870   0.4994   0.6901 0.0000             estimated                 0.0000
+s_refined       wrong_signature A1 vs A3  34.3446  25.9637  45.4308 0.0000             estimated                 0.0000
+s_refined       wrong_signature A2 vs A3   3.3053   2.6251   4.1617 0.0000             estimated                 0.0000
+s_refined       wrong_signature A4 vs A3   1.9161   1.4878   2.4677 0.0000             estimated                 0.0000

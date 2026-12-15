@@ -1,0 +1,57 @@
+######## J1 self-label controls (survival; positive delta = lower survival than the comparator)
+
+Qwen2.5-7B humaneval: n_runs=1500 seeds=[np.int64(0), np.int64(1)]
+  survival: {'A1': np.float64(0.483), 'SLC': np.float64(0.28), 'SLR': np.float64(0.06), 'SLH': np.float64(0.19), 'SLS': np.float64(0.333)} | pass: {'A1': np.float64(0.42), 'SLC': np.float64(0.57), 'SLR': np.float64(0.7), 'SLH': np.float64(0.61), 'SLS': np.float64(0.52)}
+  A1 - SLR                       +42.3 pp [+35.3,+49.0]  >=5 PASS
+  SLC - SLH                       +9.0 pp [ +3.0,+15.3]  >=5 PASS
+  SLC - SLS                       -5.3 pp [-12.7, +2.0]
+  A1 - SLC                       +20.3 pp [+13.7,+27.0]  >=5 PASS
+
+Coder-14B humaneval: n_runs=1500 seeds=[np.int64(0), np.int64(1)]
+  survival: {'A1': np.float64(0.597), 'SLC': np.float64(0.227), 'SLR': np.float64(0.067), 'SLH': np.float64(0.377), 'SLS': np.float64(0.253)} | pass: {'A1': np.float64(0.4), 'SLC': np.float64(0.7), 'SLR': np.float64(0.84), 'SLH': np.float64(0.55), 'SLS': np.float64(0.67)}
+  A1 - SLR                       +53.0 pp [+45.7,+60.7]  >=5 PASS
+  SLC - SLH                      -15.0 pp [-20.7, -9.7]
+  SLC - SLS                       -2.7 pp [ -7.7, +2.3]
+  A1 - SLC                       +37.0 pp [+29.7,+44.3]  >=5 PASS
+
+Llama-3.1-8B humaneval: n_runs=1500 seeds=[np.int64(0), np.int64(1)]
+  survival: {'A1': np.float64(0.607), 'SLC': np.float64(0.483), 'SLR': np.float64(0.26), 'SLH': np.float64(0.383), 'SLS': np.float64(0.393)} | pass: {'A1': np.float64(0.3), 'SLC': np.float64(0.31), 'SLR': np.float64(0.44), 'SLH': np.float64(0.43), 'SLS': np.float64(0.33)}
+  A1 - SLR                       +34.7 pp [+27.7,+41.7]  >=5 PASS
+  SLC - SLH                      +10.0 pp [ +3.3,+16.7]  >=5 PASS
+  SLC - SLS                       +9.0 pp [ +2.0,+15.7]  >=5 PASS
+  A1 - SLC                       +12.3 pp [ +5.7,+18.7]  >=5 PASS
+
+Qwen2.5-7B mbpp: n_runs=1500 seeds=[np.int64(0), np.int64(1)]
+  survival: {'A1': np.float64(0.45), 'SLC': np.float64(0.28), 'SLR': np.float64(0.083), 'SLH': np.float64(0.163), 'SLS': np.float64(0.363)} | pass: {'A1': np.float64(0.46), 'SLC': np.float64(0.57), 'SLR': np.float64(0.71), 'SLH': np.float64(0.67), 'SLS': np.float64(0.53)}
+  A1 - SLR                       +36.7 pp [+30.3,+43.7]  >=5 PASS
+  SLC - SLH                      +11.7 pp [ +6.0,+17.3]  >=5 PASS
+  SLC - SLS                       -8.3 pp [-16.0, -0.7]
+  A1 - SLC                       +17.0 pp [ +9.0,+25.0]  >=5 PASS
+
+Coder-14B mbpp: n_runs=1500 seeds=[np.int64(0), np.int64(1)]
+  survival: {'A1': np.float64(0.583), 'SLC': np.float64(0.233), 'SLR': np.float64(0.067), 'SLH': np.float64(0.383), 'SLS': np.float64(0.227)} | pass: {'A1': np.float64(0.38), 'SLC': np.float64(0.63), 'SLR': np.float64(0.77), 'SLH': np.float64(0.51), 'SLS': np.float64(0.64)}
+  A1 - SLR                       +51.7 pp [+44.7,+58.7]  >=5 PASS
+  SLC - SLH                      -15.0 pp [-21.7, -8.3]
+  SLC - SLS                       +0.7 pp [ -4.7, +5.7]
+  A1 - SLC                       +35.0 pp [+28.0,+42.0]  >=5 PASS
+
+Llama-3.1-8B mbpp: n_runs=1500 seeds=[np.int64(0), np.int64(1)]
+  survival: {'A1': np.float64(0.607), 'SLC': np.float64(0.487), 'SLR': np.float64(0.27), 'SLH': np.float64(0.403), 'SLS': np.float64(0.4)} | pass: {'A1': np.float64(0.3), 'SLC': np.float64(0.29), 'SLR': np.float64(0.41), 'SLH': np.float64(0.34), 'SLS': np.float64(0.34)}
+  A1 - SLR                       +33.7 pp [+26.3,+40.7]  >=5 PASS
+  SLC - SLH                       +8.3 pp [ +2.0,+14.7]  >=5 PASS
+  SLC - SLS                       +8.7 pp [ +2.3,+15.0]  >=5 PASS
+  A1 - SLC                       +12.0 pp [ +6.0,+18.0]  >=5 PASS
+
+######## J2 A3 vs A3t (late frame)
+
+Qwen2.5-7B: n_runs=1200 seeds=[np.int64(0), np.int64(1)]
+  survival: {'A3/plain': np.float64(0.043), 'A3/late': np.float64(0.263), 'A3t/plain': np.float64(0.043), 'A3t/late': np.float64(0.203)}
+  late A3 - A3t                   +6.0 pp [ +0.7,+11.7]  >=5 PASS
+
+Coder-14B: n_runs=1200 seeds=[np.int64(0), np.int64(1)]
+  survival: {'A3/plain': np.float64(0.097), 'A3/late': np.float64(0.51), 'A3t/plain': np.float64(0.1), 'A3t/late': np.float64(0.45)}
+  late A3 - A3t                   +6.0 pp [ -0.0,+12.0]
+
+Llama-3.1-8B: n_runs=1200 seeds=[np.int64(0), np.int64(1)]
+  survival: {'A3/plain': np.float64(0.23), 'A3/late': np.float64(0.223), 'A3t/plain': np.float64(0.2), 'A3t/late': np.float64(0.17)}
+  late A3 - A3t                   +5.3 pp [ +0.0,+10.7]

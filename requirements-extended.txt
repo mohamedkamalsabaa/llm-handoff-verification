@@ -1,0 +1,4 @@
+-r requirements.txt
+statsmodels==0.14.6
+patsy==1.0.3
+scipy==1.17.0
